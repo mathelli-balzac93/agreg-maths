@@ -1,0 +1,95 @@
+# Calcul différentiel | analyse
+
+QCM: Quel est le gradient de $f(x,y)=x^2y+e^{xy}$ ?
+- $(2xy,\ x^2)$
++ $(2xy+ye^{xy},\ x^2+xe^{xy})$
+- $(2x+e^{xy},\ y+e^{xy})$
+- $(2xy+e^{xy},\ x^2+e^{xy})$
+E: On dérive par rapport à $x$ à $y$ fixé, puis l'inverse. Le facteur $y$ (resp. $x$) vient de la dérivée de la fonction composée $e^{xy}$.
+
+QCM: Le point $(0,0)$ est, pour $f(x,y)=x^2-y^2$, …
+- un minimum local
+- un maximum local
++ un point col (ni l'un ni l'autre)
+- un point non critique
+E: Le gradient est nul en $(0,0)$, mais $f(x,0)=x^2>0$ et $f(0,y)=-y^2<0$ : pas d'extremum. La hessienne $\mathrm{diag}(2,-2)$ a deux valeurs propres de signes opposés.
+
+QCM: Quelle est la différentielle en $A$ de $f:\mathcal M_n(\mathbb{R})\to\mathcal M_n(\mathbb{R})$, $f(M)=M^2$ ?
+- $H\mapsto2AH$
++ $H\mapsto AH+HA$
+- $H\mapsto H^2$
+- $H\mapsto2HA$
+E: $(A+H)^2=A^2+AH+HA+H^2$ et $\|H^2\|\le\|H\|^2=o(\|H\|)$. On ne peut écrire $2AH$ que si $A$ et $H$ commutent.
+
+QCM: Quelle est la différentielle du déterminant en $I_n$ ?
+- $H\mapsto\det H$
++ $H\mapsto\mathrm{tr}\,H$
+- $H\mapsto nH$
+- $H\mapsto0$
+E: $\det(I+H)=1+\mathrm{tr}\,H+o(\|H\|)$. En $A$ inversible : $d(\det)_A(H)=\det(A)\,\mathrm{tr}(A^{-1}H)=\mathrm{tr}({}^t\mathrm{com}(A)H)$.
+
+QCM: Si $f$ est de classe $C^2$, que vaut $\frac{d}{dt}f(x+th)$ ?
+- $f'(x)$
++ $df_{x+th}(h)=\langle\nabla f(x+th),h\rangle$
+- $\|\nabla f(x+th)\|$
+- $h\,f(x+th)$
+E: Règle de la chaîne avec $t\mapsto x+th$, de dérivée $h$. C'est l'outil pour se ramener à une variable (accroissements finis, Taylor).
+
+QCM: Pour $f(x,y)=\frac{xy}{x^2+y^2}$ (et $f(0,0)=0$), que peut-on dire en $(0,0)$ ?
+- $f$ est différentiable
++ $f$ a des dérivées partielles mais n'est pas continue
+- $f$ est continue mais n'a pas de dérivées partielles
+- $f$ est de classe $C^1$
+E: $f(x,0)=f(0,y)=0$ donne $\partial_xf(0,0)=\partial_yf(0,0)=0$, mais $f(t,t)=\frac12$ ne tend pas vers $0$. L'existence des dérivées partielles n'implique même pas la continuité.
+
+VF: Une fonction différentiable en un point y est continue.
+R: V
+E: $f(a+h)=f(a)+df_a(h)+o(\|h\|)\to f(a)$, car $df_a$ est linéaire continue (dimension finie).
+
+VF: Si les dérivées partielles de $f$ existent et sont continues sur un ouvert, alors $f$ est de classe $C^1$.
+R: V
+E: C'est le théorème qui fait le lien entre dérivées partielles et différentiabilité ; la continuité des partielles est indispensable (voir $\frac{xy}{x^2+y^2}$).
+
+VF: Pour toute fonction $f$ admettant des dérivées partielles secondes, $\partial_x\partial_yf=\partial_y\partial_xf$.
+R: F
+E: Il faut $f$ de classe $C^2$ (Schwarz). Contre-exemple classique : $f(x,y)=xy\frac{x^2-y^2}{x^2+y^2}$, dont les dérivées croisées en $(0,0)$ valent $1$ et $-1$.
+
+VF: Si $\nabla f(a)=0$ et la hessienne en $a$ est définie positive, $a$ est un minimum local strict.
+R: V
+E: Taylor-Young à l'ordre $2$ : $f(a+h)-f(a)=\frac12{}^thH h+o(\|h\|^2)\ge\frac\lambda2\|h\|^2+o(\|h\|^2)$, où $\lambda>0$ est la plus petite valeur propre.
+
+VF: Si $\nabla f(a)=0$ et la hessienne est positive (non définie), $a$ est un minimum local.
+R: F
+E: On ne peut pas conclure à l'ordre $2$. $f(x,y)=x^2+y^3$ : hessienne $\mathrm{diag}(2,0)$ en $0$, mais $f(0,y)=y^3$ change de signe.
+
+VF: Sur un ouvert connexe, une fonction différentiable de différentielle nulle est constante.
+R: V
+E: Elle est localement constante (inégalité des accroissements finis sur des boules), et un ouvert connexe ne se découpe pas en deux ouverts disjoints. Sur un ouvert non connexe, faux.
+
+TROU: Une condition nécessaire pour que $f$ différentiable ait un extremum local en un point intérieur $a$ est ___.
+- $f(a)=0$
++ $df_a=0$
+- la hessienne est définie positive
+- $f$ est convexe
+E: Point critique. Ce n'est pas suffisant ($x^3$, $x^2-y^2$), et la condition ne vaut pas au bord du domaine.
+
+TROU: Théorème d'inversion locale : si $f$ est $C^1$ et ___, alors $f$ est un $C^1$-difféomorphisme d'un voisinage de $a$ sur un voisinage de $f(a)$.
+- $f(a)=0$
++ $df_a$ est inversible
+- $f$ est injective
+- $\nabla f(a)\ne0$
+E: Pour $f:\mathbb{R}^n\to\mathbb{R}^n$, cela revient à un jacobien non nul en $a$. Le résultat est local : $(x,y)\mapsto e^x(\cos y,\sin y)$ a un jacobien partout non nul sans être injective.
+
+TROU: La règle de la chaîne s'écrit $d(g\circ f)_a=$ ___.
+- $dg_a\circ df_a$
++ $dg_{f(a)}\circ df_a$
+- $df_a\circ dg_{f(a)}$
+- $dg_{f(a)}+df_a$
+E: Matriciellement, la jacobienne de la composée est le produit des jacobiennes, $J_{g\circ f}(a)=J_g(f(a))J_f(a)$.
+
+TROU: En un point critique d'une fonction $C^2$ de deux variables, avec $r=\partial_{xx}f$, $s=\partial_{xy}f$, $t=\partial_{yy}f$, si $rt-s^2>0$ et $r>0$, c'est ___.
+- un point col
++ un minimum local
+- un maximum local
+- un cas douteux
+E: La hessienne est alors définie positive (déterminant et trace positifs). Si $rt-s^2<0$, c'est un col ; si $rt-s^2=0$, on ne peut pas conclure.

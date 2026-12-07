@@ -1,0 +1,102 @@
+# Séries entières | analyse
+
+QCM: Quel est le rayon de convergence de $\sum n^2x^n$ ?
+- $0$
++ $1$
+- $2$
+- $+\infty$
+E: $\frac{(n+1)^2}{n^2}\to1$ (d'Alembert). Multiplier les coefficients par un polynôme en $n$ ne change pas le rayon.
+
+QCM: Quel est le rayon de convergence de $\sum\frac{x^n}{n!}$ ?
+- $1$
+- $e$
++ $+\infty$
+- $0$
+E: Le rapport $\frac{1}{n+1}\to0$. La somme est $e^x$, pour tout $x$ réel ou complexe.
+
+QCM: Quel est le rayon de convergence de $\sum n!\,x^n$ ?
++ $0$
+- $1$
+- $+\infty$
+- $\frac1e$
+E: Pour $x\ne0$, $n!|x|^n\to+\infty$ : la série diverge grossièrement. Une série entière de rayon nul ne définit une fonction qu'en $0$.
+
+QCM: Quel est le rayon de $\sum2^nx^{2n}$ ?
+- $2$
+- $\frac12$
++ $\frac1{\sqrt2}$
+- $\sqrt2$
+E: On pose $y=x^2$ : $\sum(2y)^n$ converge ssi $|y|<\frac12$, soit $|x|<\frac1{\sqrt2}$. Attention : d'Alembert sur les coefficients « $a_n$ » ne s'applique pas directement quand un coefficient sur deux est nul.
+
+QCM: Quel est le développement en série entière de $\arctan x$ sur $]-1,1[$ ?
+- $\sum\frac{x^n}{n}$
++ $\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}$
+- $\sum_{n\ge0}\frac{(-1)^nx^{2n}}{(2n)!}$
+- $\sum_{n\ge0}(-1)^nx^{2n}$
+E: On intègre $\frac1{1+x^2}=\sum(-1)^nx^{2n}$. En $x=1$ (Abel radial) : $\frac\pi4=1-\frac13+\frac15-\cdots$ (Leibniz).
+
+QCM: Que vaut $\sum_{n\ge1}nx^{n}$ pour $|x|<1$ ?
+- $\frac1{(1-x)^2}$
++ $\frac{x}{(1-x)^2}$
+- $\frac{x}{1-x}$
+- $\ln\frac1{1-x}$
+E: On dérive $\sum x^n=\frac1{1-x}$ : $\sum nx^{n-1}=\frac1{(1-x)^2}$, puis on multiplie par $x$.
+
+QCM: Quel est le DSE de $(1+x)^\alpha$ ($\alpha\notin\mathbb{N}$) et son rayon ?
+- $\sum\alpha^nx^n$, rayon $1$
++ $\sum\binom{\alpha}{n}x^n$, rayon $1$
+- $\sum\frac{\alpha^n}{n!}x^n$, rayon $+\infty$
+- $\sum\binom{\alpha}{n}x^n$, rayon $+\infty$
+E: Avec $\binom\alpha n=\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}$. On le prouve via l'équation différentielle $(1+x)y'=\alpha y$, $y(0)=1$.
+
+VF: Une série entière converge normalement sur son disque ouvert de convergence.
+R: F
+E: Seulement sur tout disque fermé de rayon $r<R$. $\sum x^n$ ne converge pas uniformément sur $]-1,1[$.
+
+VF: La somme d'une série entière de rayon $R>0$ est de classe $C^\infty$ sur $]-R,R[$, et ses dérivées s'obtiennent terme à terme.
+R: V
+E: La série dérivée a le même rayon, et on applique le théorème de dérivation sur tout $[-r,r]$, $r<R$. On en déduit $a_n=\frac{f^{(n)}(0)}{n!}$.
+
+VF: Toute fonction de classe $C^\infty$ sur $\mathbb{R}$ est développable en série entière au voisinage de $0$.
+R: F
+E: $f(x)=e^{-1/x^2}$ (et $f(0)=0$) est $C^\infty$ avec toutes ses dérivées nulles en $0$ : sa série de Taylor est nulle, alors que $f\ne0$.
+
+VF: Au bord du disque de convergence, une série entière peut converger en certains points et diverger en d'autres.
+R: V
+E: $\sum\frac{x^n}n$, de rayon $1$, converge en $-1$ (série harmonique alternée) et diverge en $1$.
+
+VF: Le rayon de convergence de $\sum a_nx^n$ et celui de $\sum na_nx^{n}$ sont égaux.
+R: V
+E: Pour $|x|<r<R$, $n|a_n||x|^n=|a_n|r^n\cdot n\left(\frac{|x|}r\right)^n$, produit d'un terme borné et du terme d'une série convergente. L'autre inégalité est immédiate.
+
+VF: Si $\sum a_nx^n$ a pour rayon $R$, alors $\sum a_n^2x^n$ a pour rayon $R^2$.
+R: V
+E: Avec la formule d'Hadamard : $\limsup|a_n^2|^{1/n}=\left(\limsup|a_n|^{1/n}\right)^2$, donc $\frac1{R'}=\frac1{R^2}$.
+
+TROU: Le rayon de convergence $R$ de $\sum a_nz^n$ est défini comme $\sup\{r\ge0,\ $ ___ $\}$.
+- $\sum a_nr^n$ converge absolument
++ $(a_nr^n)$ est bornée
+- $a_nr^n\to+\infty$
+- $|a_n|\le r^n$
+E: Lemme d'Abel : si $(a_nr_0^n)$ est bornée, la série converge absolument pour $|z|<r_0$. Les trois définitions usuelles (bornée, tend vers $0$, converge) donnent le même $R$.
+
+TROU: Formule d'Hadamard : $\frac1R=$ ___.
+- $\lim|a_n|$
++ $\limsup|a_n|^{1/n}$
+- $\liminf|a_n|^{1/n}$
+- $\sup|a_n|$
+E: Avec les conventions $\frac10=+\infty$ et $\frac1{+\infty}=0$. La règle de d'Alembert, quand le rapport $\left|\frac{a_{n+1}}{a_n}\right|$ a une limite, donne le même résultat.
+
+TROU: Si $f(x)=\sum a_nx^n$ sur $]-R,R[$, alors $a_n=$ ___.
+- $f^{(n)}(0)$
++ $\frac{f^{(n)}(0)}{n!}$
+- $\frac{f(0)}{n!}$
+- $\int_0^1f(t)t^n\,dt$
+E: On dérive $n$ fois terme à terme puis on évalue en $0$. D'où l'unicité du développement en série entière.
+
+TROU: Pour $|x|<1$, $\ln(1-x)=$ ___.
+- $\sum_{n\ge1}\frac{x^n}{n}$
++ $-\sum_{n\ge1}\frac{x^n}{n}$
+- $\sum_{n\ge1}\frac{(-1)^nx^n}{n}$
+- $-\sum_{n\ge0}x^n$
+E: On intègre $\frac{-1}{1-x}=-\sum x^n$ de $0$ à $x$.

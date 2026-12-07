@@ -1,0 +1,102 @@
+# Probabilités et variables aléatoires discrètes | probas
+
+QCM: On lance deux dés équilibrés. Quelle est la probabilité que la somme vaille $7$ ?
+- $\frac1{12}$
++ $\frac16$
+- $\frac7{36}$
+- $\frac1{11}$
+E: $6$ couples sur $36$ équiprobables : $(1,6),(2,5),\dots,(6,1)$. Les sommes ne sont pas équiprobables, d'où le piège $\frac1{11}$.
+
+QCM: Si $X\sim\mathcal B(n,p)$, que valent $E(X)$ et $V(X)$ ?
+- $np$ et $np^2$
++ $np$ et $np(1-p)$
+- $p$ et $p(1-p)$
+- $np$ et $n^2p(1-p)$
+E: $X$ est somme de $n$ variables de Bernoulli indépendantes : linéarité pour l'espérance, additivité de la variance par indépendance.
+
+QCM: Si $X\sim\mathcal G(p)$ (rang du premier succès), que vaut $E(X)$ ?
+- $p$
++ $\frac1p$
+- $\frac{1-p}p$
+- $\frac1{p^2}$
+E: $E(X)=\sum_{k\ge1}kp(1-p)^{k-1}=\frac{p}{(1-(1-p))^2}=\frac1p$. Et $V(X)=\frac{1-p}{p^2}$.
+
+QCM: Si $X\sim\mathcal P(\lambda)$ et $Y\sim\mathcal P(\mu)$ sont indépendantes, quelle est la loi de $X+Y$ ?
+- $\mathcal P(\lambda\mu)$
++ $\mathcal P(\lambda+\mu)$
+- $\mathcal B(2,\lambda+\mu)$
+- on ne peut pas savoir
+E: Produit de convolution et formule du binôme, ou fonctions génératrices : $G_{X+Y}(s)=e^{\lambda(s-1)}e^{\mu(s-1)}$.
+
+QCM: Un test détecte une maladie (prévalence $1\,\%$) avec une sensibilité de $99\,\%$ et un taux de faux positifs de $5\,\%$. Sachant que le test est positif, la probabilité d'être malade est environ…
+- $99\,\%$
+- $95\,\%$
++ $17\,\%$
+- $1\,\%$
+E: Bayes : $\frac{0{,}01\times0{,}99}{0{,}01\times0{,}99+0{,}99\times0{,}05}=\frac{0{,}0099}{0{,}0594}=\frac16$. La rareté de la maladie rend les faux positifs majoritaires.
+
+QCM: Quelle est la fonction génératrice de $X\sim\mathcal B(n,p)$ ?
+- $(ps)^n$
++ $(1-p+ps)^n$
+- $e^{np(s-1)}$
+- $\frac{ps}{1-(1-p)s}$
+E: $G_X(s)=E(s^X)$, produit des fonctions génératrices des Bernoulli, $1-p+ps$. Les deux dernières sont celles des lois de Poisson et géométrique.
+
+QCM: On tire $5$ cartes dans un jeu de $32$. Combien de mains contiennent exactement $2$ as ?
+- $\binom42\binom{32}{3}$
++ $\binom42\binom{28}{3}$
+- $\binom{32}{5}-\binom{28}{5}$
+- $4\times3\times\binom{28}3$
+E: On choisit $2$ as parmi $4$, puis $3$ cartes parmi les $28$ autres. La troisième option compte les mains avec au moins un as.
+
+VF: Des événements deux à deux indépendants sont mutuellement indépendants.
+R: F
+E: Deux lancers de pièce, $A$ : « pile au 1er », $B$ : « pile au 2e », $C$ : « les deux résultats sont égaux ». Ils sont deux à deux indépendants, mais $P(A\cap B\cap C)=\frac14\ne\frac18$.
+
+VF: Si $\mathrm{Cov}(X,Y)=0$, alors $X$ et $Y$ sont indépendantes.
+R: F
+E: $X$ uniforme sur $\{-1,0,1\}$ et $Y=X^2$ : $\mathrm{Cov}(X,Y)=E(X^3)-E(X)E(X^2)=0$, mais $Y$ est une fonction de $X$. L'indépendance implique la non-corrélation, pas l'inverse.
+
+VF: Pour toutes variables $X,Y$ admettant une espérance, $E(X+Y)=E(X)+E(Y)$, même si elles ne sont pas indépendantes.
+R: V
+E: La linéarité de l'espérance ne demande aucune indépendance. C'est le ressort du calcul du nombre moyen de points fixes d'une permutation aléatoire (il vaut $1$).
+
+VF: La loi géométrique est sans mémoire : $P(X>m+n\mid X>m)=P(X>n)$.
+R: V
+E: $P(X>k)=(1-p)^k$, et le quotient donne $(1-p)^n$. C'est la seule loi sur $\mathbb{N}^*$ sans mémoire (l'analogue continu est la loi exponentielle).
+
+VF: Si $X$ et $Y$ sont indépendantes, $V(X+Y)=V(X)+V(Y)$.
+R: V
+E: $V(X+Y)=V(X)+V(Y)+2\mathrm{Cov}(X,Y)$ et la covariance est nulle. En revanche $V(X-Y)=V(X)+V(Y)$ aussi, pas $V(X)-V(Y)$.
+
+VF: Si $X_n\sim\mathcal B(n,\frac\lambda n)$, alors $P(X_n=k)\to e^{-\lambda}\frac{\lambda^k}{k!}$.
+R: V
+E: C'est l'approximation de la loi binomiale par la loi de Poisson (loi des événements rares) : $\binom nk\frac{\lambda^k}{n^k}\to\frac{\lambda^k}{k!}$ et $(1-\frac\lambda n)^{n-k}\to e^{-\lambda}$.
+
+TROU: Formule des probabilités totales : si $(A_i)$ est un système complet d'événements, $P(B)=\sum_i$ ___.
+- $P(B\mid A_i)$
++ $P(B\mid A_i)P(A_i)$
+- $P(A_i\mid B)P(B)$
+- $P(A_i)$
+E: Combinée avec $P(A_j\cap B)=P(B\mid A_j)P(A_j)$, elle donne la formule de Bayes pour $P(A_j\mid B)$.
+
+TROU: Inégalité de Bienaymé-Tchebychev : pour $a>0$, $P(|X-E(X)|\ge a)\le$ ___.
+- $\frac{E(X)}a$
++ $\frac{V(X)}{a^2}$
+- $\frac{V(X)}a$
+- $e^{-a}$
+E: C'est l'inégalité de Markov appliquée à $(X-E(X))^2$. Elle mène à la loi faible des grands nombres.
+
+TROU: Pour $X$ à valeurs dans $\mathbb{N}$ de fonction génératrice $G_X$, $E(X)=$ ___ (si elle existe).
+- $G_X(0)$
++ $G_X'(1)$
+- $G_X(1)$
+- $G_X''(1)$
+E: $G_X'(s)=\sum kP(X=k)s^{k-1}$. Et $V(X)=G_X''(1)+G_X'(1)-G_X'(1)^2$.
+
+TROU: Si $X\sim\mathcal P(\lambda)$, alors $E(X)=V(X)=$ ___.
+- $\lambda^2$
++ $\lambda$
+- $\sqrt\lambda$
+- $e^{\lambda}$
+E: $G_X(s)=e^{\lambda(s-1)}$ donne $G'(1)=\lambda$ et $G''(1)=\lambda^2$, d'où $V(X)=\lambda^2+\lambda-\lambda^2=\lambda$.

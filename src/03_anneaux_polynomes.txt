@@ -1,0 +1,145 @@
+# Anneaux, corps et polynômes | algebre
+
+QCM: Quel est le reste de la division euclidienne de $X^{10}$ par $X^2-1$ ?
+- $X$
++ $1$
+- $X+1$
+- $0$
+E: Le reste $R=aX+b$ vérifie $R(1)=1^{10}=1$ et $R(-1)=(-1)^{10}=1$, d'où $a=0$, $b=1$. Méthode générale : évaluer en les racines du diviseur.
+
+QCM: Quelle est la multiplicité de $1$ comme racine de $P=X^4-2X^3+2X-1$ ?
+- $1$
+- $2$
++ $3$
+- $4$
+E: $P(1)=0$, $P'=4X^3-6X^2+2$ donne $P'(1)=0$, $P''=12X^2-12X$ donne $P''(1)=0$, $P'''=24X-12$ donne $P'''(1)=12\neq0$. En effet $P=(X-1)^3(X+1)$.
+
+QCM: Que vaut la somme des carrés des racines complexes de $X^3-2X^2+3X-5$ ?
+- $4$
++ $-2$
+- $10$
+- $-6$
+E: Relations coefficients-racines : $\sigma_1=2$, $\sigma_2=3$. Donc $\sum x_i^2=\sigma_1^2-2\sigma_2=4-6=-2$. Une somme de carrés de complexes peut être négative.
+
+QCM: Lequel de ces polynômes est irréductible dans $\mathbb{R}[X]$ ?
+- $X^4+1$
++ $X^2+X+1$
+- $X^3+1$
+- $X^2-2$
+E: Dans $\mathbb{R}[X]$, les irréductibles sont les polynômes de degré $1$ et ceux de degré $2$ à discriminant négatif : $X^2+X+1$ a $\Delta=-3$. $X^4+1=(X^2+\sqrt2X+1)(X^2-\sqrt2X+1)$.
+
+QCM: Combien de polynômes unitaires irréductibles de degré $2$ y a-t-il dans $\mathbb{F}_2[X]$ ?
++ $1$
+- $2$
+- $3$
+- $4$
+E: Les unitaires de degré $2$ sont $X^2$, $X^2+1=(X+1)^2$, $X^2+X=X(X+1)$ et $X^2+X+1$ ; seul le dernier n'a pas de racine dans $\mathbb{F}_2$. Il permet de construire $\mathbb{F}_4=\mathbb{F}_2[X]/(X^2+X+1)$.
+
+QCM: Que vaut $\gcd(X^4-1,\,X^6-1)$ dans $\mathbb{Q}[X]$ ?
+- $X-1$
++ $X^2-1$
+- $X^2+1$
+- $1$
+E: Pour tous $m,n$, $\gcd(X^m-1,X^n-1)=X^{\gcd(m,n)}-1$, ici $X^2-1$. On le vérifie avec les racines : racines $4$-ièmes et $6$-ièmes de l'unité communes à $\pm1$.
+
+QCM: Quels sont les éléments inversibles de l'anneau $\mathbb{Z}[i]$ des entiers de Gauss ?
+- $\pm1$
++ $\pm1,\pm i$
+- tous les éléments non nuls
+- $\pm1,\pm i,\pm1\pm i$
+E: Avec la norme multiplicative $N(a+ib)=a^2+b^2$, $z$ inversible implique $N(z)N(z^{-1})=1$, donc $N(z)=1$ : $z\in\{\pm1,\pm i\}$.
+
+QCM: Dans $\mathbb{Z}/6\mathbb{Z}$, lequel de ces éléments est un diviseur de zéro ?
+- $\bar1$
++ $\bar3$
+- $\bar5$
+- aucun
+E: $\bar3\cdot\bar2=\bar6=\bar0$. Dans $\mathbb{Z}/n\mathbb{Z}$, un élément non nul est soit inversible (premier avec $n$), soit diviseur de zéro.
+
+QCM: Un idéal $I$ d'un anneau commutatif $A$ est premier si et seulement si…
+- $A/I$ est un corps
++ $A/I$ est intègre
+- $I$ est engendré par un nombre premier
+- $I$ est maximal
+E: Par définition, $I\ne A$ est premier si $ab\in I\Rightarrow a\in I$ ou $b\in I$, ce qui traduit l'intégrité de $A/I$. Maximal équivaut à « $A/I$ est un corps » : tout idéal maximal est premier, la réciproque est fausse ($(0)$ dans $\mathbb{Z}$).
+
+QCM: Combien de racines le polynôme $X^2-1$ a-t-il dans $\mathbb{Z}/8\mathbb{Z}$ ?
+- $2$
++ $4$
+- $1$
+- $8$
+E: $1,3,5,7$ vérifient tous $x^2\equiv1\pmod8$. Un polynôme de degré $n$ a au plus $n$ racines seulement sur un anneau **intègre** ; $\mathbb{Z}/8\mathbb{Z}$ ne l'est pas.
+
+VF: Un polynôme de $\mathbb{R}[X]$ de degré impair a au moins une racine réelle.
+R: V
+E: La fonction polynomiale tend vers $\pm\infty$ avec des signes opposés en $\pm\infty$ ; le théorème des valeurs intermédiaires donne une racine. Algébriquement : les racines non réelles vont par paires conjuguées.
+
+VF: L'anneau $\mathbb{Z}[X]$ est principal.
+R: F
+E: L'idéal $(2,X)$ n'est pas principal : un générateur $P$ diviserait $2$ et $X$, donc $P=\pm1$, mais $1\notin(2,X)$ (le coefficient constant d'un élément de $(2,X)$ est pair). $K[X]$ est principal quand $K$ est un corps.
+
+VF: Si $P\in\mathbb{Q}[X]$ est irréductible dans $\mathbb{Q}[X]$, alors il n'a pas de racine rationnelle.
+R: F
+E: C'est vrai si $\deg P\ge2$, mais un polynôme de degré $1$ comme $X-\frac12$ est irréductible et a une racine rationnelle. La réciproque est fausse aussi : $(X^2+1)^2$ n'a pas de racine rationnelle et n'est pas irréductible.
+
+VF: Tout polynôme non constant de $\mathbb{C}[X]$ est scindé.
+R: V
+E: C'est le théorème de d'Alembert-Gauss : $\mathbb{C}$ est algébriquement clos, et par récurrence sur le degré tout polynôme se factorise en produit de facteurs de degré $1$.
+
+VF: Le polynôme $X^4+1$ est irréductible dans $\mathbb{Q}[X]$.
+R: V
+E: Il n'a pas de racine rationnelle, et une factorisation en deux facteurs de degré $2$ unitaires à coefficients rationnels mènerait à $\sqrt2\in\mathbb{Q}$ ou $\sqrt{-2}\in\mathbb{Q}$. Pourtant il est réductible modulo tout nombre premier.
+
+VF: Si $P$ et $P'$ sont premiers entre eux, alors $P$ n'a que des racines simples dans $\mathbb{C}$.
+R: V
+E: Une racine multiple $a$ de $P$ est aussi racine de $P'$, donc $X-a$ diviserait $\gcd(P,P')=1$. Réciproquement, sur $\mathbb{C}$, $P$ à racines simples implique $\gcd(P,P')=1$.
+
+VF: Le quotient $\mathbb{R}[X]/(X^2+1)$ est isomorphe à $\mathbb{C}$.
+R: V
+E: L'évaluation en $i$ est un morphisme surjectif $\mathbb{R}[X]\to\mathbb{C}$ de noyau $(X^2+1)$ (le polynôme minimal de $i$ sur $\mathbb{R}$). On conclut par le premier théorème d'isomorphisme.
+
+VF: Un anneau intègre fini est un corps.
+R: V
+E: Pour $a\ne0$, la multiplication $x\mapsto ax$ est injective (intégrité), donc bijective sur l'ensemble fini $A$ : il existe $x$ avec $ax=1$.
+
+TROU: Si $P\in\mathbb{Z}[X]$ admet une racine rationnelle $\frac pq$ (fraction irréductible), alors $p$ divise ___ et $q$ divise le coefficient dominant.
+- le coefficient dominant
++ le coefficient constant
+- le degré de $P$
+- $P(1)$
+E: On multiplie $P(p/q)=0$ par $q^n$ : $a_np^n+\dots+a_0q^n=0$. Donc $p\mid a_0q^n$, d'où $p\mid a_0$ (Gauss), et de même $q\mid a_np^n$, d'où $q\mid a_n$.
+
+TROU: Dans $K[X]$ ($K$ corps), si $P$ est irréductible, l'anneau quotient $K[X]/(P)$ est ___.
+- intègre mais pas un corps
++ un corps
+- un anneau principal non intègre
+- isomorphe à $K$
+E: $K[X]$ est principal, donc $(P)$ irréductible est maximal. Le corps obtenu est une extension de degré $\deg P$ de $K$, et la classe de $X$ y est une racine de $P$.
+
+TROU: Formule de Taylor pour les polynômes : $P(X)=\sum_{k=0}^{n}$ ___ $(X-a)^k$.
+- $P^{(k)}(a)$
++ $\frac{P^{(k)}(a)}{k!}$
+- $\frac{P^{(k)}(0)}{k!}$
+- $k!\,P^{(k)}(a)$
+E: Valable en caractéristique nulle pour $\deg P\le n$, sans reste. Elle caractérise la multiplicité : $a$ est racine d'ordre $m$ ssi $P(a)=\dots=P^{(m-1)}(a)=0\neq P^{(m)}(a)$.
+
+TROU: Le produit des racines complexes (avec multiplicité) de $X^n+a_{n-1}X^{n-1}+\dots+a_0$ vaut ___.
+- $a_0$
++ $(-1)^na_0$
+- $-a_{n-1}$
+- $(-1)^{n-1}a_0$
+E: On développe $\prod(X-x_i)$ : le coefficient constant est $(-1)^n\prod x_i$. La somme des racines vaut $-a_{n-1}$.
+
+TROU: Critère d'Eisenstein : si $p$ premier divise tous les coefficients sauf le dominant, et si ___, alors le polynôme est irréductible dans $\mathbb{Q}[X]$.
+- $p$ divise le coefficient dominant
++ $p^2$ ne divise pas le coefficient constant
+- $p^2$ divise le coefficient constant
+- le degré est premier
+E: Exemple : $X^n-2$ est irréductible sur $\mathbb{Q}$ pour tout $n\ge1$ ($p=2$). Appliqué à $\Phi_p(X+1)$, il montre que les polynômes cyclotomiques d'indice premier sont irréductibles.
+
+TROU: Le cardinal d'un corps fini est toujours ___.
+- un nombre premier
++ une puissance d'un nombre premier
+- pair
+- un carré
+E: La caractéristique est un premier $p$, donc le corps est un espace vectoriel de dimension finie $n$ sur $\mathbb{F}_p$, de cardinal $p^n$. Pour chaque $p^n$ il existe un corps, unique à isomorphisme près.

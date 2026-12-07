@@ -1,0 +1,84 @@
+# Équations différentielles | analyse
+
+QCM: Quelles sont les solutions de $y'+2y=0$ sur $\mathbb{R}$ ?
+- $y=Ce^{2x}$
++ $y=Ce^{-2x}$
+- $y=Cx^{-2}$
+- $y=C\cos2x$
+E: $(ye^{2x})'=e^{2x}(y'+2y)=0$, donc $ye^{2x}$ est constante.
+
+QCM: Quelles sont les solutions réelles de $y''+4y=0$ ?
+- $Ae^{2x}+Be^{-2x}$
++ $A\cos2x+B\sin2x$
+- $(A+Bx)e^{2x}$
+- $A\cos4x+B\sin4x$
+E: L'équation caractéristique $r^2+4=0$ a pour racines $\pm2i$. Si les racines étaient réelles distinctes, on aurait des exponentielles ; une racine double donnerait $(A+Bx)e^{rx}$.
+
+QCM: Quelle est une solution particulière de $y''-3y'+2y=e^x$ ?
+- $e^x$
++ $-xe^x$
+- $xe^{2x}$
+- $\frac12e^x$
+E: $1$ est racine simple de $r^2-3r+2=(r-1)(r-2)$ : on cherche $y=axe^x$. On trouve $y''-3y'+2y=-ae^x$, donc $a=-1$.
+
+QCM: La solution maximale de $y'=y^2$, $y(0)=1$, est définie sur…
+- $\mathbb{R}$
++ $]-\infty,1[$
+- $]0,+\infty[$
+- $]-1,1[$
+E: $y=\frac1{1-x}$ explose en $x=1$. Une équation non linéaire peut avoir des solutions non globales, même avec un second membre $C^\infty$ : c'est le phénomène d'explosion en temps fini.
+
+QCM: Combien de solutions $y'=\sqrt{|y|}$, $y(0)=0$, admet-elle ?
+- une seule, $y=0$
++ une infinité
+- aucune
+- exactement deux
+E: Outre $y=0$, chaque fonction nulle sur $]-\infty,a]$ et égale à $\frac{(x-a)^2}4$ pour $x\ge a\ge0$ est solution. $\sqrt{|y|}$ n'est pas lipschitzienne en $0$ : Cauchy-Lipschitz ne s'applique pas.
+
+QCM: Quelle est la dimension de l'espace des solutions de $X'=A(t)X$, avec $A$ continue à valeurs dans $\mathcal M_n(\mathbb{R})$ ?
+- $1$
++ $n$
+- $n^2$
+- infinie
+E: L'application $X\mapsto X(t_0)$ est un isomorphisme vers $\mathbb{R}^n$, par le théorème de Cauchy-Lipschitz linéaire (existence et unicité globales).
+
+VF: Deux solutions distinctes de $y'=f(t,y)$, avec $f$ de classe $C^1$, ne peuvent pas se croiser.
+R: V
+E: Si elles prennent la même valeur en $t_0$, l'unicité de Cauchy-Lipschitz donne l'égalité sur l'intervalle commun. Les courbes intégrales forment une partition.
+
+VF: Les solutions d'une équation différentielle linéaire à coefficients continus sur un intervalle $I$ sont définies sur tout $I$.
+R: V
+E: C'est la version linéaire de Cauchy-Lipschitz : pas d'explosion, grâce au lemme de Gronwall. Pour $y'=a(t)y+b(t)$, la formule explicite le montre directement.
+
+VF: Pour $X'=AX$ avec $A$ constante, la solution telle que $X(0)=X_0$ est $X(t)=e^{tA}X_0$.
+R: V
+E: $\frac{d}{dt}e^{tA}=Ae^{tA}$ (série entière dérivée terme à terme), et l'unicité conclut.
+
+VF: Si $A(t)$ dépend de $t$, la solution de $X'=A(t)X$ est $X(t)=\exp\left(\int_0^tA\right)X_0$.
+R: F
+E: Vrai si les $A(t)$ commutent entre eux (en dimension $1$ notamment), faux en général car $\frac{d}{dt}e^{B(t)}\ne B'(t)e^{B(t)}$ quand $B$ et $B'$ ne commutent pas.
+
+VF: Si $\mathrm{Re}\,\lambda<0$ pour toutes les valeurs propres de $A$, toutes les solutions de $X'=AX$ tendent vers $0$.
+R: V
+E: Par la décomposition de Dunford, $e^{tA}=e^{tD}e^{tN}$ avec $e^{tN}$ polynomial en $t$ : on a $\|e^{tA}\|=O(t^ke^{-\alpha t})$ pour un $\alpha>0$.
+
+TROU: La méthode de variation de la constante pour $y'+a(x)y=b(x)$ consiste à chercher $y=$ ___, où $y_0$ est une solution de l'équation homogène qui ne s'annule pas.
+- $Cy_0$ avec $C$ constante
++ $C(x)y_0(x)$
+- $y_0+C$
+- $y_0^2$
+E: En reportant, $C'(x)y_0(x)=b(x)$ : on obtient $C$ par une primitive. En ordre $2$, on fait varier les deux constantes avec la condition $C_1'y_1+C_2'y_2=0$.
+
+TROU: Le wronskien $w=y_1y_2'-y_1'y_2$ de deux solutions de $y''+a(x)y'+b(x)y=0$ vérifie $w'=$ ___.
+- $0$
++ $-a(x)w$
+- $b(x)w$
+- $a(x)w$
+E: D'où $w(x)=w(x_0)e^{-\int_{x_0}^xa}$ : le wronskien est soit identiquement nul, soit jamais nul (formule de Liouville). Il est nul ssi les solutions sont liées.
+
+TROU: Théorème de Cauchy-Lipschitz : si $f$ est continue et ___ par rapport à $y$, le problème $y'=f(t,y)$, $y(t_0)=y_0$ admet une unique solution maximale.
+- bornée
++ localement lipschitzienne
+- dérivable en $t$
+- positive
+E: L'hypothèse est satisfaite dès que $f$ est $C^1$. La solution maximale, si elle n'est pas globale, sort de tout compact (théorème des bouts).

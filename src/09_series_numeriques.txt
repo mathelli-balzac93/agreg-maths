@@ -1,0 +1,117 @@
+# Séries numériques | analyse
+
+QCM: Pour quelles valeurs de $\alpha$ la série $\sum\frac1{n^\alpha}$ converge-t-elle ?
+- $\alpha\ge1$
++ $\alpha>1$
+- $\alpha>0$
+- $\alpha<1$
+E: Comparaison série-intégrale avec $\int_1^{+\infty}\frac{dt}{t^\alpha}$. Pour $\alpha=1$, la série harmonique diverge comme $\ln n$.
+
+QCM: Que vaut $\sum_{n=1}^{+\infty}\frac1{n(n+1)}$ ?
+- $\frac12$
++ $1$
+- $\frac{\pi^2}6$
+- $+\infty$
+E: $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$ : la somme partielle télescopique vaut $1-\frac1{N+1}\to1$.
+
+QCM: La série $\sum\frac{(-1)^n}{\sqrt n}$ est…
+- absolument convergente
++ convergente, mais pas absolument
+- grossièrement divergente
+- divergente, mais de terme général tendant vers $0$
+E: Critère des séries alternées : $\frac1{\sqrt n}$ décroît vers $0$. Mais $\sum\frac1{\sqrt n}$ diverge (Riemann avec $\alpha=\frac12$).
+
+QCM: Que vaut $\sum_{n=0}^{+\infty}\frac{1}{2^n}$ ?
+- $1$
++ $2$
+- $\frac32$
+- $+\infty$
+E: Série géométrique de raison $q=\frac12$ : $\sum_{n\ge0}q^n=\frac1{1-q}=2$.
+
+QCM: Quelle est la nature de $\sum\frac{n!}{n^n}$ ?
++ convergente
+- divergente
+- on ne peut pas conclure par d'Alembert
+- grossièrement divergente
+E: $\frac{u_{n+1}}{u_n}=\left(\frac n{n+1}\right)^n=\left(1+\frac1n\right)^{-n}\to\frac1e<1$ : la règle de d'Alembert donne la convergence.
+
+QCM: Que vaut $\sum_{n=1}^{+\infty}\frac1{n^2}$ ?
+- $\frac{\pi}{4}$
++ $\frac{\pi^2}{6}$
+- $\frac{\pi^2}{8}$
+- $\ln2$
+E: Problème de Bâle (Euler). Preuve classique : Parseval pour la fonction $x\mapsto x$ sur $]-\pi,\pi[$. On en déduit $\sum\frac1{(2n+1)^2}=\frac{\pi^2}8$.
+
+QCM: Que vaut $\sum_{n=1}^{+\infty}\frac{(-1)^{n+1}}{n}$ ?
+- $1$
++ $\ln2$
+- $\frac{\pi}{4}$
+- elle diverge
+E: On intègre $\sum_{k=0}^{n-1}(-t)^k=\frac{1-(-t)^n}{1+t}$ sur $[0,1]$ et le reste $\int_0^1\frac{t^n}{1+t}dt\le\frac1{n+1}$ tend vers $0$.
+
+QCM: Quelle est la nature de $\sum\frac{1}{n\ln n}$ ($n\ge2$) ?
+- convergente
++ divergente
+- semi-convergente
+- convergente si on regroupe les termes
+E: Série de Bertrand : $t\mapsto\frac1{t\ln t}$ est décroissante, de primitive $\ln\ln t\to+\infty$. En revanche $\sum\frac1{n(\ln n)^2}$ converge.
+
+VF: Si $u_n\to0$, alors $\sum u_n$ converge.
+R: F
+E: La série harmonique $\sum\frac1n$ diverge. La condition $u_n\to0$ est nécessaire, pas suffisante.
+
+VF: Si $u_n\sim v_n$ et $\sum v_n$ converge, alors $\sum u_n$ converge.
+R: F
+E: Vrai pour des séries à termes positifs, faux sinon : $u_n=\frac{(-1)^n}{\sqrt n}+\frac1n$ et $v_n=\frac{(-1)^n}{\sqrt n}$ sont équivalents, $\sum v_n$ converge et $\sum u_n$ diverge.
+
+VF: Une série absolument convergente est convergente.
+R: V
+E: Dans $\mathbb{R}$ ou $\mathbb{C}$ (et plus généralement dans un espace de Banach), par le critère de Cauchy : $\left|\sum_{p}^{q}u_n\right|\le\sum_p^q|u_n|$.
+
+VF: On peut changer l'ordre des termes d'une série semi-convergente sans changer sa somme.
+R: F
+E: Théorème de réarrangement de Riemann : on peut obtenir n'importe quelle somme réelle, ou la divergence. Seules les séries absolument convergentes sont commutativement convergentes.
+
+VF: Si $\frac{u_{n+1}}{u_n}\to1$ (termes strictement positifs), la série $\sum u_n$ diverge.
+R: F
+E: Le cas $\ell=1$ est le cas douteux de d'Alembert : $\sum\frac1{n^2}$ converge et $\sum\frac1n$ diverge, avec un rapport qui tend vers $1$ dans les deux cas.
+
+VF: Le reste d'une série alternée vérifiant le critère spécial est majoré en valeur absolue par son premier terme.
+R: V
+E: $|R_n|=\left|\sum_{k>n}u_k\right|\le|u_{n+1}|$, et $R_n$ est du signe de $u_{n+1}$. C'est ce qui permet d'estimer l'erreur commise.
+
+VF: Le produit de Cauchy de deux séries absolument convergentes est absolument convergent, de somme le produit des sommes.
+R: V
+E: Avec $w_n=\sum_{k=0}^nu_kv_{n-k}$ : $\sum|w_n|\le\left(\sum|u_n|\right)\left(\sum|v_n|\right)$. Application : $e^{a}e^{b}=e^{a+b}$. Pour des séries seulement convergentes, c'est faux.
+
+VF: Si $\sum u_n$ et $\sum v_n$ divergent, alors $\sum(u_n+v_n)$ diverge.
+R: F
+E: $u_n=1$ et $v_n=-1$ : les deux séries divergent mais la somme est nulle. En revanche, convergente plus divergente donne divergente.
+
+TROU: Comparaison série-intégrale : si $f$ est continue, positive et ___ sur $[1,+\infty[$, alors $\sum f(n)$ et $\int_1^{+\infty}f$ sont de même nature.
+- croissante
++ décroissante
+- intégrable
+- bornée
+E: On encadre $f(n+1)\le\int_n^{n+1}f\le f(n)$. Sans monotonie, c'est faux : on construit des $f$ continues positives intégrables avec des « pics » aux entiers.
+
+TROU: Règle de Cauchy : si $\sqrt[n]{|u_n|}\to\ell$ avec ___, la série converge absolument.
+- $\ell\le1$
++ $\ell<1$
+- $\ell=1$
+- $\ell>0$
+E: On compare à une série géométrique de raison $q\in]\ell,1[$. Si $\ell>1$, la série diverge grossièrement ; $\ell=1$ est le cas douteux.
+
+TROU: Une série $\sum u_n$ à termes positifs converge si et seulement si ses sommes partielles sont ___.
+- croissantes
++ majorées
+- positives
+- convergentes vers $0$
+E: Les sommes partielles d'une série à termes positifs croissent : elles convergent ssi elles sont majorées. C'est la base de tous les critères de comparaison.
+
+TROU: Formule de Stirling : $n!\sim$ ___.
+- $n^n$
++ $\sqrt{2\pi n}\left(\frac ne\right)^n$
+- $\left(\frac ne\right)^n$
+- $\sqrt n\,e^{-n}n^n$
+E: On montre que $\ln n!-\left(n+\frac12\right)\ln n+n$ converge (série de terme $O(1/n^2)$), puis on identifie la constante avec les intégrales de Wallis.

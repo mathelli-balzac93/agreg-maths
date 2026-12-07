@@ -1,0 +1,92 @@
+# Suites et séries de fonctions | analyse
+
+QCM: Vers quoi la suite $f_n(x)=x^n$ converge-t-elle simplement sur $[0,1]$ ?
+- vers $0$
++ vers la fonction nulle sur $[0,1[$ et valant $1$ en $1$
+- vers $1$
+- elle ne converge pas
+E: La limite est discontinue alors que les $f_n$ sont continues : la convergence ne peut pas être uniforme sur $[0,1]$. Elle l'est sur $[0,a]$ pour tout $a<1$.
+
+QCM: La suite $f_n(x)=\frac{x}{1+nx^2}$ converge uniformément vers $0$ sur $\mathbb{R}$ car…
+- elle converge simplement
++ $\sup_{\mathbb{R}}|f_n|=\frac1{2\sqrt n}\to0$
+- les $f_n$ sont continues
+- les $f_n$ sont impaires
+E: Le maximum est atteint en $x=\frac1{\sqrt n}$. La convergence uniforme se prouve toujours en majorant $\sup|f_n-f|$ par un terme qui tend vers $0$.
+
+QCM: Pour $f_n(x)=n^2x(1-x)^n$ sur $[0,1]$, que valent $\lim f_n(x)$ et $\lim\int_0^1f_n$ ?
+- $0$ et $0$
++ $0$ et $1$
+- $1$ et $1$
+- $0$ et $+\infty$
+E: Simplement, $f_n\to0$ (croissances comparées). Mais $\int_0^1f_n=\frac{n^2}{(n+1)(n+2)}\to1$ : on ne peut pas intervertir limite et intégrale sans hypothèse.
+
+QCM: La série $\sum\frac{\sin(nx)}{n^2}$ converge…
+- simplement mais pas uniformément sur $\mathbb{R}$
++ normalement sur $\mathbb{R}$
+- seulement pour $x\in\pi\mathbb{Z}$
+- uniformément sur tout segment ne contenant pas $0$, mais pas sur $\mathbb{R}$
+E: $\left|\frac{\sin nx}{n^2}\right|\le\frac1{n^2}$, terme d'une série convergente indépendant de $x$ : convergence normale, donc uniforme, et la somme est continue.
+
+QCM: Quelle est la somme de $\sum_{n\ge0}x^n$ sur $]-1,1[$, et la convergence est-elle uniforme sur $]-1,1[$ ?
+- $\frac1{1-x}$, convergence uniforme
++ $\frac1{1-x}$, convergence non uniforme
+- $\frac1{1+x}$, convergence uniforme
+- $\frac{x}{1-x}$, convergence normale
+E: Le reste vaut $\frac{x^{N+1}}{1-x}$, non borné sur $]-1,1[$. La convergence est normale sur tout $[-a,a]$ avec $a<1$.
+
+QCM: Que dit le théorème de Dini ?
+- la convergence simple implique la convergence uniforme
++ une suite croissante de fonctions continues sur un segment qui converge simplement vers une fonction continue converge uniformément
+- toute suite de fonctions continues bornées a une sous-suite uniformément convergente
+- la limite uniforme de fonctions dérivables est dérivable
+E: Les hypothèses comptent toutes : la suite $x^n$ (monotone) sur $[0,1]$ a une limite discontinue, et la conclusion tombe.
+
+VF: Une limite uniforme de fonctions continues est continue.
+R: V
+E: Argument en $\frac\varepsilon3$ : $|f(x)-f(a)|\le|f-f_n|(x)+|f_n(x)-f_n(a)|+|f_n-f|(a)$.
+
+VF: Une limite simple de fonctions continues est continue.
+R: F
+E: $x^n$ sur $[0,1]$ converge simplement vers une fonction discontinue en $1$.
+
+VF: Si $f_n\to f$ uniformément sur $[a,b]$, alors $\int_a^bf_n\to\int_a^bf$.
+R: V
+E: $\left|\int_a^b(f_n-f)\right|\le(b-a)\|f_n-f\|_\infty$. Faux sur un intervalle non borné : $f_n=\frac1n\mathbf 1_{[0,n]}$ tend uniformément vers $0$ sur $\mathbb{R}_+$ avec $\int f_n=1$.
+
+VF: Si $f_n\to f$ uniformément et que les $f_n$ sont dérivables, alors $f$ est dérivable et $f_n'\to f'$.
+R: F
+E: $f_n(x)=\sqrt{x^2+\frac1n}$ converge uniformément vers $|x|$, non dérivable en $0$. Le bon théorème demande la convergence uniforme des **dérivées** et la convergence en un point.
+
+VF: La convergence normale d'une série de fonctions implique sa convergence uniforme.
+R: V
+E: Le reste vérifie $\left|\sum_{k>n}f_k(x)\right|\le\sum_{k>n}\|f_k\|_\infty\to0$ uniformément en $x$. La réciproque est fausse (séries alternées).
+
+VF: Toute fonction continue sur $[a,b]$ est limite uniforme de fonctions polynomiales.
+R: V
+E: Théorème de Weierstrass ; preuve par les polynômes de Bernstein, ou par convolution avec des polynômes de Landau. Faux sur $\mathbb{R}$ tout entier.
+
+VF: La fonction $\zeta(x)=\sum_{n\ge1}\frac1{n^x}$ est continue sur $]1,+\infty[$.
+R: V
+E: Sur $[a,+\infty[$ avec $a>1$, $\frac1{n^x}\le\frac1{n^a}$ : convergence normale. La continuité étant locale, on conclut sur $]1,+\infty[$, alors que la convergence n'est pas normale sur $]1,+\infty[$ tout entier.
+
+TROU: Théorème de dérivation : si les $f_n$ sont $C^1$, si $(f_n(x_0))$ converge et si ___, alors $f=\lim f_n$ est $C^1$ et $f'=\lim f_n'$.
+- $f_n$ converge simplement
++ $(f_n')$ converge uniformément
+- $f_n$ converge uniformément
+- les $f_n'$ sont bornées
+E: Sur un intervalle, on écrit $f_n(x)=f_n(x_0)+\int_{x_0}^xf_n'$ et on passe à la limite. La version pour les séries demande la convergence uniforme de $\sum f_n'$.
+
+TROU: Pour prouver qu'une suite $(f_n)$ ne converge pas uniformément vers $f$, il suffit de trouver $x_n$ tel que ___.
+- $f_n(x_n)\to0$
++ $|f_n(x_n)-f(x_n)|$ ne tend pas vers $0$
+- $x_n\to0$
+- $f(x_n)\to0$
+E: Car $\|f_n-f\|_\infty\ge|f_n(x_n)-f(x_n)|$. Exemple : $x_n=1-\frac1n$ pour $x^n$ sur $[0,1[$ donne $(1-\frac1n)^n\to e^{-1}\ne0$.
+
+TROU: La convergence uniforme de $(f_n)$ vers $f$ sur $A$ signifie que ___ tend vers $0$.
+- $f_n(x)-f(x)$ pour chaque $x$
++ $\sup_{x\in A}|f_n(x)-f(x)|$
+- $\int_A|f_n-f|$
+- $f_n(0)-f(0)$
+E: Le rang à partir duquel $|f_n(x)-f(x)|\le\varepsilon$ doit être indépendant de $x$. La première option définit la convergence simple.

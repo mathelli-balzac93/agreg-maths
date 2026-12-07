@@ -1,0 +1,120 @@
+# Espaces euclidiens et formes quadratiques | algebre
+
+QCM: Quelle est la projection orthogonale de $v=(1,2,3)$ sur la droite engendrée par $u=(1,1,1)$ ?
+- $(1,1,1)$
++ $(2,2,2)$
+- $(6,6,6)$
+- $(1,2,3)$
+E: $p(v)=\frac{\langle v,u\rangle}{\|u\|^2}u=\frac63u=(2,2,2)$.
+
+QCM: Quelle est la signature de la forme quadratique $q(x,y)=xy$ sur $\mathbb{R}^2$ ?
+- $(2,0)$
++ $(1,1)$
+- $(0,2)$
+- $(1,0)$
+E: $xy=\frac14(x+y)^2-\frac14(x-y)^2$ (réduction de Gauss) : un carré positif et un négatif.
+
+QCM: Que vaut $\det Q$ pour $Q\in O_n(\mathbb{R})$ ?
+- $1$
++ $\pm1$
+- $0$
+- n'importe quel réel non nul
+E: ${}^tQQ=I_n$ donne $\det(Q)^2=1$. Les matrices de déterminant $1$ forment $SO_n(\mathbb{R})$ (rotations), celles de déterminant $-1$ contiennent les réflexions.
+
+QCM: Si $(e_1,e_2,e_3)$ est une base orthonormée et $x=2e_1-e_2+2e_3$, que vaut $\|x\|$ ?
+- $\sqrt5$
++ $3$
+- $9$
+- $5$
+E: En base orthonormée, $\|x\|^2=\sum x_i^2=4+1+4=9$ (Pythagore).
+
+QCM: Laquelle de ces matrices est la matrice d'un produit scalaire sur $\mathbb{R}^2$ ?
+- $\begin{pmatrix}1&2\\2&1\end{pmatrix}$
++ $\begin{pmatrix}2&1\\1&2\end{pmatrix}$
+- $\begin{pmatrix}1&1\\0&1\end{pmatrix}$
+- $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$
+E: Il faut symétrique définie positive. Valeurs propres : $1$ et $3$ pour $\begin{pmatrix}2&1\\1&2\end{pmatrix}$, mais $3$ et $-1$ pour la première. La troisième n'est pas symétrique.
+
+QCM: Que vaut l'angle d'une rotation de $\mathbb{R}^3$ de trace $0$ ?
+- $\pi/2$
++ $2\pi/3$
+- $\pi/3$
+- $\pi$
+E: Dans une base orthonormée adaptée, la trace d'une rotation d'angle $\theta$ vaut $1+2\cos\theta$. Ici $\cos\theta=-\frac12$, donc $\theta=\frac{2\pi}3$ (au signe près selon l'orientation de l'axe).
+
+QCM: La matrice de Gram $G=(\langle v_i,v_j\rangle)$ d'une famille $(v_1,\dots,v_p)$ est inversible si et seulement si…
+- les $v_i$ sont orthogonaux
++ la famille est libre
+- les $v_i$ sont unitaires
+- $p=n$
+E: $G={}^tMM$ où $M$ a pour colonnes les coordonnées des $v_i$ en base orthonormée ; $GX=0$ implique $\|MX\|^2=0$, donc $MX=0$. $\det G$ est le carré du volume du parallélotope.
+
+QCM: Quelle est la distance de $(1,0,0)$ au plan d'équation $x+y+z=0$ dans $\mathbb{R}^3$ ?
+- $1$
++ $\frac1{\sqrt3}$
+- $\frac13$
+- $\sqrt3$
+E: $d=\frac{|ax_0+by_0+cz_0|}{\sqrt{a^2+b^2+c^2}}=\frac1{\sqrt3}$ : c'est la norme de la projection sur la normale $(1,1,1)$.
+
+VF: Toute matrice symétrique réelle est diagonalisable dans une base orthonormée.
+R: V
+E: Théorème spectral : il existe $P\in O_n(\mathbb{R})$ avec ${}^tPAP$ diagonale. Les valeurs propres sont réelles et les sous-espaces propres orthogonaux.
+
+VF: Une matrice orthogonale est diagonalisable sur $\mathbb{R}$.
+R: F
+E: La rotation d'angle $\pi/2$ du plan est orthogonale sans valeur propre réelle. Une matrice orthogonale est seulement diagonalisable par blocs (blocs $1\times1$ égaux à $\pm1$ et blocs de rotation $2\times2$).
+
+VF: Si $u$ est un endomorphisme d'un espace euclidien vérifiant $\langle u(x),x\rangle=0$ pour tout $x$, alors $u=0$.
+R: F
+E: Une rotation d'angle $\pi/2$ du plan vérifie $\langle u(x),x\rangle=0$ pour tout $x$. La condition caractérise les endomorphismes antisymétriques. (Pour $u$ symétrique, elle donnerait bien $u=0$.)
+
+VF: Dans un espace euclidien, $\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2$.
+R: V
+E: Identité du parallélogramme : on développe les deux carrés, les termes $2\langle x,y\rangle$ se compensent. Une norme qui la vérifie vient d'un produit scalaire (Jordan-von Neumann).
+
+VF: Si $F$ est un sous-espace d'un espace euclidien $E$, alors $(F^\perp)^\perp=F$.
+R: V
+E: On a $F\subset(F^\perp)^\perp$ et, en dimension finie, $\dim F^\perp=n-\dim F$, donc les dimensions sont égales. En dimension infinie, on obtient seulement l'adhérence de $F$ (si l'espace est complet).
+
+VF: Une matrice symétrique réelle dont tous les coefficients sont positifs est positive (au sens des formes quadratiques).
+R: F
+E: $\begin{pmatrix}1&2\\2&1\end{pmatrix}$ a des coefficients positifs mais une valeur propre $-1$ : $q(1,-1)=1-4+1=-2<0$.
+
+VF: La matrice ${}^tAA$ est symétrique positive pour toute $A\in\mathcal M_{n,p}(\mathbb{R})$.
+R: V
+E: Elle est symétrique, et ${}^tX\,{}^tAAX=\|AX\|^2\ge0$. Elle est définie positive ssi $A$ est injective (rang $p$).
+
+TROU: Inégalité de Cauchy-Schwarz : $|\langle x,y\rangle|\le\|x\|\,\|y\|$, avec égalité si et seulement si ___.
+- $x\perp y$
++ $x$ et $y$ sont colinéaires
+- $\|x\|=\|y\|$
+- $x=y$
+E: Preuve : $t\mapsto\|x+ty\|^2$ est un trinôme positif, donc de discriminant négatif ; le cas d'égalité correspond à une racine double, c'est-à-dire $x+ty=0$.
+
+TROU: Le procédé de Gram-Schmidt transforme une famille libre $(v_1,\dots,v_p)$ en une famille orthonormée $(e_1,\dots,e_p)$ telle que, pour tout $k$, $\mathrm{Vect}(e_1,\dots,e_k)=$ ___.
+- $E$
++ $\mathrm{Vect}(v_1,\dots,v_k)$
+- $\mathrm{Vect}(v_k)$
+- $\mathrm{Vect}(v_1,\dots,v_k)^\perp$
+E: On pose $e_k=\frac{w_k}{\|w_k\|}$ avec $w_k=v_k-\sum_{i<k}\langle v_k,e_i\rangle e_i$. Matriciellement, c'est la décomposition $A=QR$.
+
+TROU: Pour une forme quadratique réelle, la signature $(p,q)$ ne dépend pas de la base choisie : c'est la loi d'inertie de ___.
+- Gauss
++ Sylvester
+- Cauchy
+- Hilbert
+E: $p$ est la dimension maximale d'un sous-espace sur lequel $q$ est définie positive. En pratique, on compte les signes des valeurs propres de la matrice, ou des carrés de la réduction de Gauss.
+
+TROU: La projection orthogonale $p_F(x)$ est l'unique point $y\in F$ qui minimise ___.
+- $\|y\|$
++ $\|x-y\|$
+- $\langle x,y\rangle$
+- $\|x+y\|$
+E: Pythagore : pour $y\in F$, $\|x-y\|^2=\|x-p_F(x)\|^2+\|p_F(x)-y\|^2$. C'est le principe des moindres carrés.
+
+TROU: Un endomorphisme $u$ d'un espace euclidien est une isométrie si et seulement si il envoie une base orthonormée sur ___.
+- une base quelconque
++ une base orthonormée
+- elle-même
+- une base orthogonale
+E: Les coordonnées sont alors conservées, donc les normes et les produits scalaires aussi. Matriciellement : $A$ orthogonale ssi ses colonnes forment une base orthonormée.

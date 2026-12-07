@@ -1,0 +1,120 @@
+# Géométrie affine, euclidienne et complexes | algebre
+
+QCM: Quelle transformation du plan correspond à $z\mapsto iz+1$ ?
+- une translation
++ une rotation d'angle $\pi/2$
+- une homothétie de rapport $i$
+- une réflexion
+E: $z\mapsto az+b$ avec $|a|=1$, $a\ne1$ est une rotation d'angle $\arg a=\pi/2$, de centre le point fixe $\omega=\frac{b}{1-a}=\frac1{1-i}=\frac{1+i}2$.
+
+QCM: Quelle est la composée de deux réflexions du plan d'axes sécants faisant un angle $\theta$ ?
+- une réflexion
++ une rotation d'angle $2\theta$
+- une rotation d'angle $\theta$
+- une translation
+E: Le centre est le point d'intersection des axes. Si les axes sont parallèles, la composée est une translation de vecteur deux fois le vecteur qui joint les axes.
+
+QCM: Que vaut la somme des racines $n$-ièmes de l'unité, pour $n\ge2$ ?
++ $0$
+- $1$
+- $n$
+- $-1$
+E: C'est la somme géométrique $\sum_{k=0}^{n-1}\omega^k=\frac{1-\omega^n}{1-\omega}=0$ avec $\omega=e^{2i\pi/n}\ne1$. Autre lecture : c'est l'opposé du coefficient de $X^{n-1}$ dans $X^n-1$.
+
+QCM: Le barycentre des points pondérés $(A,1)$, $(B,1)$, $(C,1)$ est…
+- l'orthocentre du triangle
++ le centre de gravité
+- le centre du cercle circonscrit
+- le centre du cercle inscrit
+E: $G=\frac{A+B+C}3$, situé aux deux tiers de chaque médiane à partir du sommet. Le centre du cercle inscrit est le barycentre de $(A,a),(B,b),(C,c)$, où $a,b,c$ sont les longueurs des côtés.
+
+QCM: Trois points d'affixes $a,b,c$ distinctes sont alignés si et seulement si…
+- $\frac{c-a}{b-a}\in i\mathbb{R}$
++ $\frac{c-a}{b-a}\in\mathbb{R}$
+- $|c-a|=|b-a|$
+- $a+b+c=0$
+E: L'argument de $\frac{c-a}{b-a}$ est l'angle $(\overrightarrow{AB},\overrightarrow{AC})$ ; alignement ssi cet angle vaut $0$ ou $\pi$. Un quotient imaginaire pur correspond à un angle droit.
+
+QCM: Combien d'isométries du plan conservent un triangle équilatéral ?
+- $3$
++ $6$
+- $12$
+- $2$
+E: Trois rotations (d'angles $0$, $\pm2\pi/3$ autour du centre) et trois réflexions (les médiatrices). C'est le groupe diédral $D_3\simeq\mathfrak S_3$.
+
+QCM: Que représente $|z_1-z_2|$ pour deux complexes $z_1,z_2$ ?
+- l'angle entre $z_1$ et $z_2$
++ la distance entre les points d'affixes $z_1$ et $z_2$
+- l'aire du triangle $0z_1z_2$
+- le produit des modules
+E: Le module d'une différence est la distance euclidienne. L'aire du triangle vaut $\frac12|\mathrm{Im}(\bar z_1z_2)|$.
+
+QCM: Quel est le rapport d'une similitude directe $z\mapsto(1+i)z$ ?
+- $1$
++ $\sqrt2$
+- $2$
+- $\frac{\pi}{4}$
+E: Le rapport est $|1+i|=\sqrt2$ et l'angle $\arg(1+i)=\pi/4$ : c'est la composée d'une rotation d'angle $\pi/4$ et d'une homothétie de rapport $\sqrt2$, de centre $0$.
+
+VF: Toute isométrie du plan qui fixe trois points non alignés est l'identité.
+R: V
+E: Un point est déterminé par ses distances à trois points non alignés (intersection de cercles), et ces distances sont conservées.
+
+VF: La composée de deux rotations du plan est toujours une rotation.
+R: F
+E: La partie linéaire est une rotation d'angle $\theta_1+\theta_2$ ; si $\theta_1+\theta_2\equiv0\pmod{2\pi}$, on obtient une translation (non triviale en général si les centres diffèrent).
+
+VF: Une application affine conserve les barycentres.
+R: V
+E: C'est même une caractérisation : $f$ est affine ssi $f\left(\sum\lambda_iA_i\right)=\sum\lambda_if(A_i)$ pour tous poids de somme $1$ (sur $\mathbb{R}$, il suffit des milieux si $f$ est continue).
+
+VF: Une isométrie de l'espace qui conserve l'orientation et fixe un point est une rotation autour d'un axe passant par ce point.
+R: V
+E: Sa partie linéaire est dans $SO_3(\mathbb{R})$, qui admet $1$ pour valeur propre (le polynôme caractéristique, de degré impair, a une racine réelle, et le produit des valeurs propres vaut $1$) : l'axe est l'espace propre associé.
+
+VF: Les médiatrices d'un triangle sont concourantes en le centre du cercle inscrit.
+R: F
+E: Elles se coupent au centre du cercle **circonscrit** (point équidistant des trois sommets). Le centre du cercle inscrit est l'intersection des bissectrices.
+
+VF: Une similitude conserve les rapports de longueurs et les angles non orientés.
+R: V
+E: Elle multiplie toutes les distances par le même rapport $k>0$. Les similitudes directes conservent aussi les angles orientés, les indirectes les changent en leurs opposés.
+
+VF: L'ensemble des points $M$ tels que $MA=2MB$ (avec $A\ne B$) est une droite.
+R: F
+E: Pour un rapport $k\ne1$, c'est un cercle (cercle d'Apollonius), centré sur la droite $(AB)$. Pour $k=1$, on obtient la médiatrice de $[AB]$.
+
+TROU: Une rotation du plan s'écrit en complexes $z\mapsto e^{i\theta}(z-\omega)+$ ___, où $\omega$ est son centre.
+- $0$
++ $\omega$
+- $e^{i\theta}\omega$
+- $\theta$
+E: On translate le centre en $0$, on tourne, puis on retranslate. Le centre est l'unique point fixe quand $\theta\not\equiv0\pmod{2\pi}$.
+
+TROU: La réflexion d'axe $\mathbb{R}$ s'écrit en complexes $z\mapsto$ ___.
+- $-z$
++ $\bar z$
+- $iz$
+- $-\bar z$
+E: La conjugaison fixe les réels et change $i$ en $-i$. $-\bar z$ est la réflexion d'axe $i\mathbb{R}$, $-z$ la symétrie centrale de centre $0$.
+
+TROU: Dans un triangle, le centre de gravité $G$, l'orthocentre $H$ et le centre du cercle circonscrit $O$ vérifient $\overrightarrow{OH}=$ ___.
+- $\overrightarrow{OG}$
++ $3\overrightarrow{OG}$
+- $2\overrightarrow{OG}$
+- $-\overrightarrow{OG}$
+E: C'est la droite d'Euler. En complexes, avec $O=0$ : $h=a+b+c$ et $g=\frac{a+b+c}3$.
+
+TROU: Une application affine de $\mathbb{R}^n$ est déterminée par l'image de ___.
+- un point
++ $n+1$ points affinement indépendants
+- $n$ points quelconques
+- une droite
+E: L'image d'un repère affine $(A_0,\dots,A_n)$ détermine la partie linéaire (images des vecteurs $\overrightarrow{A_0A_i}$) et le point image de $A_0$.
+
+TROU: Pour un triangle de côtés $a,b,c$ et d'angle $\hat A$ opposé au côté $a$, la loi des cosinus s'écrit $a^2=b^2+c^2-$ ___.
+- $bc\cos\hat A$
++ $2bc\cos\hat A$
+- $2bc\sin\hat A$
+- $2ab\cos\hat A$
+E: On développe $\|\vec b-\vec c\|^2$ (Al-Kashi). Pour $\hat A=\pi/2$, on retrouve Pythagore.

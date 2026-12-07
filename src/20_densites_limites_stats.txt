@@ -1,0 +1,95 @@
+# Lois à densité, théorèmes limites et statistique | probas
+
+QCM: Si $X$ suit la loi exponentielle de paramètre $\lambda$, que vaut $E(X)$ ?
+- $\lambda$
++ $\frac1\lambda$
+- $\frac1{\lambda^2}$
+- $e^{-\lambda}$
+E: $E(X)=\int_0^{+\infty}\lambda xe^{-\lambda x}dx=\frac1\lambda$, et $V(X)=\frac1{\lambda^2}$.
+
+QCM: Si $X\sim\mathcal N(0,1)$, quelle est la loi de $\sigma X+m$ ?
+- $\mathcal N(m,\sigma)$ au sens où la variance vaut $\sigma$
++ $\mathcal N(m,\sigma^2)$
+- $\mathcal N(\sigma m,1)$
+- $\mathcal N(0,\sigma^2)$
+E: Une transformation affine d'une gaussienne est gaussienne, d'espérance $m$ et de variance $\sigma^2$. Attention aux notations : $\mathcal N(m,\sigma^2)$ se paramètre par la variance.
+
+QCM: Si $U$ suit la loi uniforme sur $[0,1]$, quelle est la loi de $-\ln U$ ?
+- uniforme sur $[0,1]$
++ exponentielle de paramètre $1$
+- normale centrée réduite
+- de Poisson
+E: $P(-\ln U>t)=P(U<e^{-t})=e^{-t}$. C'est la méthode d'inversion pour simuler une loi exponentielle.
+
+QCM: Si $X\sim\mathcal N(0,1)$, que vaut approximativement $P(|X|\le1{,}96)$ ?
+- $0{,}68$
++ $0{,}95$
+- $0{,}99$
+- $0{,}90$
+E: Valeur de référence des intervalles de confiance à $95\,\%$. $P(|X|\le1)\approx0{,}68$ et $P(|X|\le2{,}58)\approx0{,}99$.
+
+QCM: Que dit la loi faible des grands nombres pour $(X_n)$ i.i.d. de variance finie ?
+- $\frac{S_n}n$ converge presque sûrement vers $0$
++ $\frac{S_n}n$ converge en probabilité vers $E(X_1)$
+- $\frac{S_n-nE(X_1)}{\sqrt n}$ converge en loi vers une gaussienne
+- $S_n$ converge vers $E(X_1)$
+E: Bienaymé-Tchebychev : $P\left(\left|\frac{S_n}n-m\right|\ge\varepsilon\right)\le\frac{\sigma^2}{n\varepsilon^2}$. La troisième option est le théorème central limite.
+
+QCM: Un estimateur sans biais de la variance d'un échantillon $X_1,\dots,X_n$ est…
+- $\frac1n\sum(X_i-\bar X)^2$
++ $\frac1{n-1}\sum(X_i-\bar X)^2$
+- $\frac1n\sum X_i^2$
+- $\bar X^2$
+E: $E\left(\sum(X_i-\bar X)^2\right)=(n-1)\sigma^2$, car on a « utilisé » un degré de liberté pour estimer la moyenne.
+
+QCM: Avec $n=100$ et une fréquence observée $f=0{,}4$, quel est l'intervalle de confiance asymptotique à $95\,\%$ usuel au lycée pour $p$ ?
+- $[0{,}39\,;0{,}41]$
++ $[0{,}3\,;0{,}5]$
+- $[0{,}2\,;0{,}6]$
+- $[0{,}35\,;0{,}45]$
+E: $\left[f-\frac1{\sqrt n},f+\frac1{\sqrt n}\right]$ avec $\frac1{\sqrt{100}}=0{,}1$. La version plus fine $f\pm1{,}96\sqrt{\frac{f(1-f)}n}$ donne environ $[0{,}304\,;0{,}496]$.
+
+VF: Une densité de probabilité est toujours majorée par $1$.
+R: F
+E: La loi uniforme sur $[0,\frac12]$ a pour densité $2$ sur cet intervalle. C'est l'intégrale de la densité qui vaut $1$, pas son maximum.
+
+VF: La loi exponentielle est sans mémoire.
+R: V
+E: $P(X>s+t\mid X>s)=\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=P(X>t)$. C'est la seule loi à densité sur $\mathbb{R}_+$ qui ait cette propriété.
+
+VF: Le théorème central limite affirme que $\frac{S_n-nm}{\sigma\sqrt n}$ converge en loi vers $\mathcal N(0,1)$, pour des variables i.i.d. de variance finie $\sigma^2>0$.
+R: V
+E: Il ne demande pas que les $X_i$ soient gaussiennes. Cas particulier : théorème de Moivre-Laplace pour la loi binomiale.
+
+VF: La somme de deux variables uniformes indépendantes sur $[0,1]$ est uniforme sur $[0,2]$.
+R: F
+E: Sa densité est le produit de convolution, une fonction « triangle » sur $[0,2]$ de maximum $1$ en $1$. Les sommes proches de $1$ sont plus probables que les extrêmes.
+
+VF: La convergence en probabilité implique la convergence en loi.
+R: V
+E: La réciproque est fausse en général : si $X\sim\mathcal N(0,1)$, la suite constante $X_n=-X$ converge en loi vers $X$ mais pas en probabilité. Elle est vraie si la limite est une constante.
+
+VF: Si $X$ admet une densité $f$, alors $P(X=a)=f(a)$.
+R: F
+E: Pour une variable à densité, $P(X=a)=\int_a^af=0$ pour tout $a$. $f(a)\,da$ s'interprète comme la probabilité d'être dans un petit intervalle autour de $a$.
+
+TROU: Si $X$ a pour densité $f$, alors $E(g(X))=$ ___ (sous réserve d'intégrabilité).
+- $g(E(X))$
++ $\int_{\mathbb{R}}g(x)f(x)\,dx$
+- $\int_{\mathbb{R}}g(x)\,dx$
+- $g\left(\int xf(x)dx\right)$
+E: C'est le théorème de transfert : pas besoin de la loi de $g(X)$. En général $E(g(X))\ne g(E(X))$ ; pour $g$ convexe, $g(E(X))\le E(g(X))$ (Jensen).
+
+TROU: La densité de la loi normale centrée réduite est $x\mapsto$ ___.
+- $e^{-x^2}$
++ $\frac1{\sqrt{2\pi}}e^{-x^2/2}$
+- $\frac1{2\pi}e^{-x^2/2}$
+- $\frac1{\sqrt\pi}e^{-x^2/2}$
+E: La constante vient de $\int_{\mathbb{R}}e^{-x^2/2}dx=\sqrt{2\pi}$ (intégrale de Gauss avec $x=\sqrt2u$).
+
+TROU: La fonction de répartition $F_X(x)=P(X\le x)$ est croissante, continue à droite, et tend vers ___ en $-\infty$ et vers $1$ en $+\infty$.
++ $0$
+- $-1$
+- $\frac12$
+- $-\infty$
+E: Ces propriétés caractérisent les fonctions de répartition. $F_X$ est continue en $x$ ssi $P(X=x)=0$.

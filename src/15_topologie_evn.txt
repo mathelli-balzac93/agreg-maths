@@ -1,0 +1,99 @@
+# Topologie et espaces vectoriels normés | analyse
+
+QCM: Sur $\mathbb{R}^n$, quelle est la meilleure constante $C$ telle que $\|x\|_2\le C\|x\|_\infty$ pour tout $x$ ?
+- $C=1$
++ $C=\sqrt n$
+- $C=n$
+- $C=n^2$
+E: $\|x\|_2^2=\sum x_i^2\le n\|x\|_\infty^2$, avec égalité pour $x=(1,\dots,1)$.
+
+QCM: Lequel de ces ensembles est compact ?
+- $\mathbb{R}$
+- $]0,1]$
++ $\{0\}\cup\left\{\frac1n,\ n\ge1\right\}$
+- $\mathbb{Q}\cap[0,1]$
+E: Il est fermé (il contient sa seule valeur d'adhérence $0$) et borné dans $\mathbb{R}$. $\mathbb{Q}\cap[0,1]$ est borné mais pas fermé.
+
+QCM: Quelle est la norme de la forme linéaire $\varphi(f)=f(0)$ sur $(C([0,1]),\|\cdot\|_\infty)$ ?
+- $0$
++ $1$
+- $+\infty$ (elle n'est pas continue)
+- $\frac12$
+E: $|f(0)|\le\|f\|_\infty$, avec égalité pour $f=1$. Pour la norme $\|f\|_1=\int_0^1|f|$, la même forme n'est pas continue.
+
+QCM: L'intérieur de $\mathbb{Q}$ dans $\mathbb{R}$ est…
++ vide
+- $\mathbb{Q}$
+- $\mathbb{R}$
+- $\mathbb{Z}$
+E: Tout intervalle ouvert non vide contient des irrationnels. L'adhérence de $\mathbb{Q}$, elle, est $\mathbb{R}$ (densité).
+
+QCM: Dans $\mathcal M_n(\mathbb{C})$, l'ensemble $GL_n(\mathbb{C})$ est…
+- fermé
++ ouvert et dense
+- compact
+- d'intérieur vide
+E: C'est l'image réciproque de $\mathbb{C}^*$ par l'application continue $\det$ : il est ouvert. Il est dense car $A-\lambda I$ est inversible pour $\lambda$ hors du spectre fini, avec $\lambda\to0$.
+
+QCM: Quel ensemble est connexe par arcs ?
+- $\mathbb{R}^*$
++ $\mathbb{R}^2\setminus\{0\}$
+- $GL_n(\mathbb{R})$
+- $\{x\in\mathbb{R},\ |x|\ge1\}$
+E: On contourne l'origine. $\mathbb{R}^*$ et $GL_n(\mathbb{R})$ ont deux composantes (signe, signe du déterminant) ; $GL_n(\mathbb{C})$, lui, est connexe par arcs.
+
+VF: En dimension finie, toutes les normes sont équivalentes.
+R: V
+E: On compare à $\|\cdot\|_\infty$ dans une base : la sphère unité est compacte et une norme y atteint un minimum strictement positif. Faux en dimension infinie : $\|\cdot\|_1$ et $\|\cdot\|_\infty$ sur $C([0,1])$.
+
+VF: La boule unité fermée d'un espace vectoriel normé est toujours compacte.
+R: F
+E: Théorème de Riesz : elle est compacte ssi l'espace est de dimension finie. Dans $\ell^2$, la suite $(e_n)$ des vecteurs de base n'a pas de sous-suite convergente ($\|e_n-e_m\|=\sqrt2$).
+
+VF: Une application linéaire entre espaces normés est continue si et seulement si elle est bornée sur la boule unité.
+R: V
+E: Continuité en $0$ équivaut à l'existence de $C$ avec $\|u(x)\|\le C\|x\|$, et la linéarité transporte la continuité partout. En dimension finie (au départ), toute application linéaire est continue.
+
+VF: L'image continue d'un fermé est fermée.
+R: F
+E: $f(x)=e^x$ envoie le fermé $\mathbb{R}$ sur $]0,+\infty[$, non fermé. L'image continue d'un **compact** est compacte, et l'image réciproque d'un fermé est fermée.
+
+VF: Un espace vectoriel normé de dimension finie est complet.
+R: V
+E: Par équivalence des normes, on se ramène à $(\mathbb{K}^n,\|\cdot\|_\infty)$, complet car $\mathbb{K}$ l'est. Conséquence : tout sous-espace de dimension finie d'un evn est fermé.
+
+VF: $(C([0,1]),\|\cdot\|_1)$ est un espace de Banach.
+R: F
+E: Des fonctions continues qui approchent l'indicatrice de $[\frac12,1]$ forment une suite de Cauchy pour $\|\cdot\|_1$ sans limite continue. Avec $\|\cdot\|_\infty$, l'espace est complet.
+
+VF: Une fonction continue sur un compact y est uniformément continue.
+R: V
+E: Théorème de Heine. Par l'absurde avec des suites $x_n,y_n$ à distance $\to0$ et $|f(x_n)-f(y_n)|\ge\varepsilon$, puis extraction.
+
+TROU: Une partie de $\mathbb{R}^n$ est compacte si et seulement si elle est ___.
+- bornée
++ fermée et bornée
+- fermée
+- connexe et bornée
+E: Borel-Lebesgue, ou Bolzano-Weierstrass en dimension finie. En dimension infinie, fermé borné ne suffit plus (Riesz).
+
+TROU: Théorème du point fixe de Banach : une application ___ d'un espace métrique complet dans lui-même admet un unique point fixe.
+- continue
++ contractante
+- lipschitzienne
+- bornée
+E: Contractante = $k$-lipschitzienne avec $k<1$. La suite des itérés est de Cauchy, $d(x_p,x_n)\le\frac{k^n}{1-k}d(x_0,x_1)$, et converge vers le point fixe.
+
+TROU: La norme d'opérateur d'une application linéaire continue $u$ est $\|u\|=\sup_{x\ne0}$ ___.
+- $\|u(x)\|$
++ $\frac{\|u(x)\|}{\|x\|}$
+- $\frac{\|x\|}{\|u(x)\|}$
+- $|\langle u(x),x\rangle|$
+E: C'est la plus petite constante $C$ avec $\|u(x)\|\le C\|x\|$. Elle est sous-multiplicative : $\|u\circ v\|\le\|u\|\,\|v\|$.
+
+TROU: Une suite d'un compact converge si et seulement si elle a ___.
+- une sous-suite convergente
++ une unique valeur d'adhérence
+- une limite finie
+- des termes bornés
+E: Si elle ne converge pas vers l'unique valeur d'adhérence $\ell$, une sous-suite reste à distance $\ge\varepsilon$ de $\ell$, et en extrayant on obtient une autre valeur d'adhérence.

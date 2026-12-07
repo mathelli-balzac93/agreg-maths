@@ -1,0 +1,117 @@
+# Nombres réels et suites | analyse
+
+QCM: Quelle est la limite de $\left(1+\frac1n\right)^n$ ?
+- $1$
++ $e$
+- $+\infty$
+- $\ln2$
+E: $n\ln(1+\frac1n)=n\left(\frac1n-\frac1{2n^2}+o(\frac1{n^2})\right)\to1$, puis on passe à l'exponentielle. Piège : on ne peut pas écrire « $1^\infty=1$ ».
+
+QCM: La suite définie par $u_0=1$ et $u_{n+1}=\sqrt{2+u_n}$ converge vers…
+- $\sqrt2$
++ $2$
+- $1+\sqrt2$
+- elle diverge
+E: Par récurrence $1\le u_n\le u_{n+1}\le2$ : la suite croît, majorée, converge vers un point fixe $\ell=\sqrt{2+\ell}$, d'où $\ell^2-\ell-2=0$ et $\ell=2$ (car $\ell\ge0$).
+
+QCM: Quel est un équivalent de $u_n=\sqrt{n+1}-\sqrt n$ ?
+- $\frac1n$
++ $\frac1{2\sqrt n}$
+- $\frac1{\sqrt n}$
+- $\sqrt n$
+E: Quantité conjuguée : $u_n=\frac1{\sqrt{n+1}+\sqrt n}\sim\frac1{2\sqrt n}$.
+
+QCM: Si $u_{n+1}=\sin(u_n)$ avec $u_0=1$, quel est le comportement de $(u_n)$ ?
+- elle diverge
++ elle tend vers $0$ comme $\sqrt{3/n}$
+- elle tend vers $0$ géométriquement
+- elle est constante
+E: Elle décroît vers le seul point fixe $0$ de $\sin$. Comme $\sin'(0)=1$, la convergence est lente : $\frac1{u_{n+1}^2}-\frac1{u_n^2}\to\frac13$, puis Cesàro donne $u_n\sim\sqrt{3/n}$.
+
+QCM: Quelle est la borne supérieure de $A=\left\{1-\frac1n,\ n\ge1\right\}$ ?
+- $0$
++ $1$, non atteinte
+- $1$, atteinte
+- $A$ n'est pas majoré
+E: $1$ majore $A$, et pour $\varepsilon>0$ il existe $n$ avec $1-\frac1n>1-\varepsilon$ : c'est le plus petit majorant. Il n'appartient pas à $A$, qui n'a donc pas de maximum.
+
+QCM: La suite $u_n=(-1)^n+\frac1n$ a pour valeurs d'adhérence…
+- $0$
++ $-1$ et $1$
+- $1$ seulement
+- aucune
+E: Les sous-suites paires et impaires tendent vers $1$ et $-1$ ; toute valeur d'adhérence est limite d'une sous-suite de l'une des deux.
+
+QCM: Que dit le théorème de Cesàro ?
+- si $\frac{u_1+\dots+u_n}n\to\ell$, alors $u_n\to\ell$
++ si $u_n\to\ell$, alors $\frac{u_1+\dots+u_n}n\to\ell$
+- si $u_n$ est bornée, sa moyenne converge
+- si $u_{n+1}-u_n\to0$, alors $u_n$ converge
+E: La réciproque est fausse : $u_n=(-1)^n$ a des moyennes qui tendent vers $0$. Cesàro sert aussi « en différences » : si $u_{n+1}-u_n\to\ell$, alors $\frac{u_n}n\to\ell$.
+
+QCM: La suite $u_n=\sum_{k=1}^n\frac1k-\ln n$ est…
+- divergente vers $+\infty$
++ convergente (vers la constante d'Euler $\gamma\approx0{,}577$)
+- divergente vers $-\infty$
+- non monotone et divergente
+E: $u_{n+1}-u_n=\frac1{n+1}-\ln\left(1+\frac1n\right)=O\left(\frac1{n^2}\right)<0$ : la suite décroît, et la comparaison série-intégrale montre qu'elle est minorée par $0$.
+
+VF: Toute suite réelle bornée admet une sous-suite convergente.
+R: V
+E: Théorème de Bolzano-Weierstrass : on peut par exemple extraire une sous-suite monotone (lemme des pics), qui converge car bornée. C'est la compacité des segments.
+
+VF: Une suite de Cauchy de rationnels converge dans $\mathbb{Q}$.
+R: F
+E: Les approximations décimales de $\sqrt2$ forment une suite de Cauchy de rationnels sans limite dans $\mathbb{Q}$. $\mathbb{R}$ est complet, $\mathbb{Q}$ ne l'est pas.
+
+VF: Si $u_{n+1}-u_n\to0$, alors $(u_n)$ converge.
+R: F
+E: $u_n=\ln n$ ou $u_n=\sqrt n$ : les écarts tendent vers $0$ mais la suite tend vers $+\infty$. Pour $u_n=\sum_{k\le n}\frac1k$ aussi.
+
+VF: Deux suites adjacentes convergent vers la même limite.
+R: V
+E: $(u_n)$ croît, $(v_n)$ décroît, $u_n\le v_n$ et $v_n-u_n\to0$ : chacune est monotone bornée, donc convergente, et les limites sont égales. C'est l'outil de la preuve de $e\notin\mathbb{Q}$.
+
+VF: Si $u_n\sim v_n$, alors $e^{u_n}\sim e^{v_n}$.
+R: F
+E: $u_n=n+1$ et $v_n=n$ : $u_n\sim v_n$ mais $e^{u_n}/e^{v_n}=e$. Il faudrait $u_n-v_n\to0$. On ne compose pas les équivalents à gauche par une fonction.
+
+VF: Toute partie non vide et majorée de $\mathbb{R}$ admet une borne supérieure.
+R: V
+E: C'est la propriété de la borne supérieure, qui caractérise $\mathbb{R}$ parmi les corps ordonnés (et équivaut au théorème des suites monotones bornées).
+
+VF: Si une suite monotone admet une sous-suite convergente, alors elle converge.
+R: V
+E: Si $(u_n)$ croît et $u_{\varphi(n)}\to\ell$, alors $u_n\le u_{\varphi(n)}\le\ell$ pour $\varphi(n)\ge n$ : la suite est majorée, croissante, donc converge, et sa limite est $\ell$.
+
+VF: L'ensemble $\mathbb{Q}$ est dénombrable et $\mathbb{R}$ ne l'est pas.
+R: V
+E: $\mathbb{Q}$ s'injecte dans $\mathbb{Z}\times\mathbb{N}^*$, dénombrable. Pour $\mathbb{R}$ : argument diagonal de Cantor sur les développements décimaux, ou segments emboîtés.
+
+TROU: Si $f:[a,b]\to[a,b]$ est $k$-lipschitzienne avec ___, alors la suite $u_{n+1}=f(u_n)$ converge vers l'unique point fixe de $f$.
+- $k\le1$
++ $k<1$
+- $k>1$
+- $k=1$
+E: Point fixe de Banach-Picard, avec $|u_n-\ell|\le k^n|u_0-\ell|$. Pour $k=1$, contre-exemple : $f(x)=1-x$ sur $[0,1]$ donne une suite $2$-périodique.
+
+TROU: Théorème des suites monotones : toute suite croissante et ___ converge.
+- minorée
++ majorée
+- bornée par $1$
+- à termes positifs
+E: Elle converge vers $\sup_nu_n$. Si elle n'est pas majorée, elle tend vers $+\infty$.
+
+TROU: Pour une suite récurrente $u_{n+1}=f(u_n)$ convergeant vers $\ell$ avec $f$ continue, on a nécessairement ___.
+- $f(\ell)=0$
++ $f(\ell)=\ell$
+- $f'(\ell)=0$
+- $|f'(\ell)|<1$
+E: On passe à la limite dans la relation de récurrence (continuité de $f$ en $\ell$). La condition $|f'(\ell)|<1$ rend le point fixe attractif, mais n'est pas nécessaire.
+
+TROU: Si $\left|\frac{u_{n+1}}{u_n}\right|\to\ell$ avec ___, alors $u_n\to0$.
+- $\ell\le1$
++ $\ell<1$
+- $\ell=1$
+- $\ell>0$
+E: À partir d'un rang, $|u_{n+1}|\le q|u_n|$ avec $\ell<q<1$, donc $|u_n|=O(q^n)$. Si $\ell=1$, on ne peut rien conclure : $u_n=1$ et $u_n=\frac1n$.

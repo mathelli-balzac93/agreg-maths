@@ -1,0 +1,145 @@
+# Groupes | algebre
+
+QCM: Quel est l'ordre de la permutation $\sigma=(1\,2\,3)(4\,5)$ dans $\mathfrak S_5$ ?
+- $3$
+- $5$
++ $6$
+- $2$
+E: Les cycles sont à supports disjoints, donc commutent : l'ordre est le ppcm des longueurs, $\mathrm{ppcm}(3,2)=6$.
+
+QCM: Quelle est la signature de $(1\,2\,3\,4)$ ?
+- $1$
++ $-1$
+- $4$
+- $0$
+E: Un cycle de longueur $k$ s'écrit avec $k-1$ transpositions : $(1\,2\,3\,4)=(1\,2)(2\,3)(3\,4)$, donc $\varepsilon=(-1)^{3}=-1$.
+
+QCM: Combien d'éléments d'ordre $2$ le groupe $\mathfrak S_4$ contient-il ?
+- $6$
++ $9$
+- $3$
+- $12$
+E: Les éléments d'ordre $2$ sont les transpositions ($\binom42=6$) et les doubles transpositions ($3$), soit $9$.
+
+QCM: Combien de sous-groupes le groupe cyclique $\mathbb{Z}/12\mathbb{Z}$ possède-t-il ?
+- $4$
++ $6$
+- $12$
+- $2$
+E: Dans un groupe cyclique d'ordre $n$, il y a exactement un sous-groupe d'ordre $d$ pour chaque diviseur $d$ de $n$. Les diviseurs de $12$ sont $1,2,3,4,6,12$.
+
+QCM: Quel est le centre du groupe diédral $D_4$ des isométries du carré (ordre $8$) ?
+- $\{\mathrm{id}\}$
++ $\{\mathrm{id},r^2\}$, où $r^2$ est la symétrie centrale
+- Le sous-groupe des rotations
+- $D_4$ tout entier
+E: La symétrie centrale commute avec toutes les isométries du carré ; une rotation d'angle $\pm\pi/2$ ne commute pas avec une réflexion ($srs=r^{-1}\neq r$). Le centre est d'ordre $2$.
+
+QCM: Un groupe d'ordre $15$ est nécessairement…
+- isomorphe à $\mathfrak S_3\times\mathbb{Z}/5\mathbb{Z}$
++ cyclique
+- non abélien
+- simple
+E: Par Sylow, $n_3\mid5$ et $n_3\equiv1\pmod3$ donc $n_3=1$ ; $n_5\mid3$ et $n_5\equiv1\pmod5$ donc $n_5=1$. Les deux sous-groupes sont distingués, d'intersection triviale : $G\simeq\mathbb{Z}/3\times\mathbb{Z}/5\simeq\mathbb{Z}/15$.
+
+QCM: Combien de morphismes de groupes de $\mathbb{Z}/6\mathbb{Z}$ dans $\mathbb{Z}/4\mathbb{Z}$ existe-t-il ?
+- $1$
++ $2$
+- $4$
+- $6$
+E: Un morphisme est déterminé par l'image $y$ de $\bar1$, qui doit vérifier $6y=0$ dans $\mathbb{Z}/4\mathbb{Z}$, soit $2y=0$ : $y\in\{0,2\}$. Il y en a $\gcd(6,4)=2$.
+
+QCM: Dans un groupe $G$ d'ordre $n$, l'ordre d'un élément…
+- est égal à $n$
++ divise $n$
+- est premier
+- est inférieur ou égal à $n/2$ si $G$ n'est pas cyclique, et on ne peut rien dire de plus
+E: L'ordre de $g$ est le cardinal du sous-groupe $\langle g\rangle$, qui divise $n$ par le théorème de Lagrange. La dernière option dit quelque chose de vrai mais beaucoup moins précis.
+
+QCM: Combien de classes de conjugaison le groupe $\mathfrak S_4$ possède-t-il ?
+- $4$
++ $5$
+- $6$
+- $24$
+E: Deux permutations sont conjuguées ssi elles ont le même type cyclique, et les types correspondent aux partitions de $4$ : $4$, $3+1$, $2+2$, $2+1+1$, $1+1+1+1$. Il y en a $5$.
+
+QCM: Si un groupe fini $G$ agit sur un ensemble $X$, que vaut le cardinal de l'orbite de $x$ ?
+- $|G|\cdot|\mathrm{Stab}(x)|$
++ $|G|/|\mathrm{Stab}(x)|$
+- $|X|/|G|$
+- $|\mathrm{Stab}(x)|$
+E: L'application $g\mathrm{Stab}(x)\mapsto g\cdot x$ est une bijection de $G/\mathrm{Stab}(x)$ sur l'orbite (formule orbite-stabilisateur).
+
+VF: Tout groupe d'ordre $4$ est cyclique.
+R: F
+E: Le groupe de Klein $(\mathbb{Z}/2\mathbb{Z})^2$ est d'ordre $4$ et tous ses éléments non neutres sont d'ordre $2$. À isomorphisme près, il y a exactement deux groupes d'ordre $4$.
+
+VF: Tout groupe d'ordre premier est cyclique.
+R: V
+E: Si $|G|=p$ et $g\neq e$, l'ordre de $g$ divise $p$ et n'est pas $1$ : il vaut $p$, donc $G=\langle g\rangle$.
+
+VF: Tout sous-groupe d'un groupe abélien est distingué.
+R: V
+E: $gHg^{-1}=H$ dès que $g$ commute avec tous les éléments de $H$.
+
+VF: Si $d$ divise l'ordre d'un groupe fini $G$, alors $G$ possède un sous-groupe d'ordre $d$.
+R: F
+E: La réciproque de Lagrange est fausse : $\mathfrak A_4$, d'ordre $12$, n'a pas de sous-groupe d'ordre $6$. Elle est vraie pour les groupes cycliques, et pour $d$ puissance d'un premier (Sylow).
+
+VF: Le groupe $\mathbb{Z}/2\mathbb{Z}\times\mathbb{Z}/3\mathbb{Z}$ est cyclique.
+R: V
+E: $(\bar1,\bar1)$ est d'ordre $\mathrm{ppcm}(2,3)=6$. Plus généralement $\mathbb{Z}/m\times\mathbb{Z}/n$ est cyclique ssi $\gcd(m,n)=1$.
+
+VF: Le groupe alterné $\mathfrak A_n$ est engendré par les $3$-cycles pour $n\ge3$.
+R: V
+E: Tout élément de $\mathfrak A_n$ est produit d'un nombre pair de transpositions, et un produit de deux transpositions est un produit de $3$-cycles : $(a\,b)(b\,c)=(a\,b\,c)$, $(a\,b)(c\,d)=(a\,b\,c)(b\,c\,d)$.
+
+VF: Le groupe $(\mathbb{Q},+)$ est de type fini.
+R: F
+E: Si $\frac{p_1}{q_1},\dots,\frac{p_k}{q_k}$ engendraient $\mathbb{Q}$, tout rationnel s'écrirait avec le dénominateur $q_1\cdots q_k$, ce qui est faux pour $\frac1{2q_1\cdots q_k}$.
+
+VF: L'image d'un sous-groupe distingué par un morphisme de groupes est toujours distinguée dans le groupe d'arrivée.
+R: F
+E: C'est vrai si le morphisme est surjectif, faux sinon : l'inclusion $i:H\to G$ d'un sous-groupe non distingué $H$ envoie $H$ (distingué dans lui-même) sur $H$, non distingué dans $G$. L'image **réciproque** d'un distingué, elle, est toujours distinguée.
+
+TROU: Si $f:G\to G'$ est un morphisme de groupes, alors $G/\ker f$ est isomorphe à ___.
+- $G'$
++ $\mathrm{Im} f$
+- $\ker f$
+- $G'/\mathrm{Im} f$
+E: Premier théorème d'isomorphisme : $\bar f(g\ker f)=f(g)$ est bien définie et injective, d'image $\mathrm{Im}f$. On n'obtient $G'$ que si $f$ est surjectif.
+
+TROU: Le centre $Z(G)$ d'un $p$-groupe non trivial est ___.
+- trivial
++ non trivial
+- égal à $G$
+- d'ordre $p$
+E: Équation aux classes : $|G|=|Z(G)|+\sum[G:C(x_i)]$, où chaque indice est une puissance de $p$ strictement supérieure à $1$. Donc $p$ divise $|Z(G)|\ge1$. Le centre n'est pas forcément d'ordre $p$, ni égal à $G$ ($D_4$, d'ordre $8$).
+
+TROU: Le noyau de la signature $\varepsilon:\mathfrak S_n\to\{\pm1\}$ est ___.
+- $\{\mathrm{id}\}$
++ le groupe alterné $\mathfrak A_n$
+- l'ensemble des transpositions
+- le centre de $\mathfrak S_n$
+E: Par définition $\mathfrak A_n=\ker\varepsilon$, sous-groupe distingué d'indice $2$ pour $n\ge2$, de cardinal $n!/2$.
+
+TROU: Formule de Burnside : le nombre d'orbites d'une action de $G$ fini sur $X$ fini est ___.
+- $|X|/|G|$
++ $\frac1{|G|}\sum_{g\in G}|\mathrm{Fix}(g)|$
+- $\sum_{x\in X}|\mathrm{Stab}(x)|$
+- $|G|-|X|$
+E: On compte les couples $(g,x)$ avec $g\cdot x=x$ de deux façons : $\sum_g|\mathrm{Fix}(g)|=\sum_x|\mathrm{Stab}(x)|=\sum_x|G|/|\mathrm{Orb}(x)|=|G|\times(\text{nombre d'orbites})$.
+
+TROU: Tout groupe d'ordre $n$ est isomorphe à un sous-groupe de ___.
+- $\mathbb{Z}/n\mathbb{Z}$
++ $\mathfrak S_n$
+- $GL_2(\mathbb{R})$
+- $\mathfrak A_n$
+E: Théorème de Cayley : l'action de $G$ sur lui-même par translation à gauche donne un morphisme injectif $G\to\mathfrak S(G)\simeq\mathfrak S_n$.
+
+TROU: L'ordre du groupe $GL_2(\mathbb{F}_p)$ est ___.
+- $p^4$
++ $(p^2-1)(p^2-p)$
+- $p^2-1$
+- $(p-1)^2$
+E: On choisit la première colonne non nulle ($p^2-1$ choix), puis la seconde hors de la droite engendrée par la première ($p^2-p$ choix). Pour $p=2$ : $6$, et $GL_2(\mathbb{F}_2)\simeq\mathfrak S_3$.

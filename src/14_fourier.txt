@@ -1,0 +1,84 @@
+# Séries de Fourier | analyse
+
+QCM: Pour $f$ $2\pi$-périodique, $c_n(f)=$…
+- $\frac1{2\pi}\int_0^{2\pi}f(t)e^{int}\,dt$
++ $\frac1{2\pi}\int_0^{2\pi}f(t)e^{-int}\,dt$
+- $\int_0^{2\pi}f(t)e^{-int}\,dt$
+- $\frac1\pi\int_0^{2\pi}f(t)\cos(nt)\,dt$
+E: C'est $\langle f,e_n\rangle$ pour le produit scalaire $\frac1{2\pi}\int_0^{2\pi}f\bar g$, avec $e_n(t)=e^{int}$. La dernière formule donne $a_n$.
+
+QCM: Si $f$ est paire, ses coefficients $b_n(f)$ sont…
+- tous égaux à $a_n(f)$
++ nuls
+- positifs
+- égaux à $a_0(f)$
+E: $b_n=\frac1\pi\int_{-\pi}^{\pi}f(t)\sin(nt)\,dt$ est l'intégrale d'une fonction impaire. La série de Fourier d'une fonction paire ne contient que des cosinus.
+
+QCM: Que dit l'égalité de Parseval pour $f$ continue par morceaux et $2\pi$-périodique ?
+- $\sum|c_n(f)|=\|f\|_\infty$
++ $\sum_{n\in\mathbb{Z}}|c_n(f)|^2=\frac1{2\pi}\int_0^{2\pi}|f|^2$
+- $\sum|c_n(f)|^2\le\frac1{2\pi}\int_0^{2\pi}|f|^2$ seulement
+- $c_n(f)\to0$
+E: L'inégalité (Bessel) est vraie pour tout système orthonormé ; l'égalité traduit la densité des polynômes trigonométriques (Fejér ou Weierstrass trigonométrique).
+
+QCM: Pour une fonction $f$ continue et $C^1$ par morceaux, $c_n(f')=$…
+- $c_n(f)$
++ $in\,c_n(f)$
+- $\frac{c_n(f)}{in}$
+- $-n^2c_n(f)$
+E: Par parties, en utilisant la périodicité et la continuité de $f$. D'où $c_n(f)=o\left(\frac1n\right)$ et la convergence normale de la série de Fourier.
+
+QCM: Vers quoi converge la série de Fourier du créneau ($f=1$ sur $]0,\pi[$, $f=-1$ sur $]-\pi,0[$) en $x=0$ ?
+- $1$
+- $-1$
++ $0$
+- elle diverge
+E: Dirichlet : la série converge vers $\frac{f(0^+)+f(0^-)}2=0$ en un point de discontinuité, pour $f$ $C^1$ par morceaux.
+
+QCM: Quelle valeur classique obtient-on en appliquant Parseval à $f(x)=x$ sur $]-\pi,\pi[$ ?
+- $\sum\frac1n=\ln2$
++ $\sum\frac1{n^2}=\frac{\pi^2}6$
+- $\sum\frac1{n^4}=\frac{\pi^4}{90}$
+- $\sum\frac{(-1)^n}{n}=-\ln2$
+E: $b_n=\frac{2(-1)^{n+1}}n$ et $\frac1\pi\int_{-\pi}^{\pi}x^2=\frac{2\pi^2}3$, d'où $\sum\frac4{n^2}=\frac{2\pi^2}3$. Avec $x^2$, on obtient $\zeta(4)=\frac{\pi^4}{90}$.
+
+VF: La série de Fourier d'une fonction continue $2\pi$-périodique converge toujours simplement vers elle.
+R: F
+E: Il existe des fonctions continues dont la série de Fourier diverge en un point (du Bois-Reymond). Elle converge en moyenne de Cesàro (Fejér) et en moyenne quadratique.
+
+VF: Si $f$ est continue, $C^1$ par morceaux et $2\pi$-périodique, sa série de Fourier converge normalement vers $f$.
+R: V
+E: $|c_n(f)|=\frac{|c_n(f')|}{|n|}\le\frac12\left(|c_n(f')|^2+\frac1{n^2}\right)$, sommable par Bessel. La somme est continue, a les mêmes coefficients que $f$, donc vaut $f$.
+
+VF: Deux fonctions continues $2\pi$-périodiques qui ont les mêmes coefficients de Fourier sont égales.
+R: V
+E: Leur différence $g$ a tous ses coefficients nuls, donc $\int|g|^2=0$ par Parseval, puis $g=0$ par continuité.
+
+VF: Les coefficients de Fourier d'une fonction continue par morceaux tendent vers $0$.
+R: V
+E: Lemme de Riemann-Lebesgue (ou conséquence directe de Bessel : $\sum|c_n|^2<\infty$).
+
+VF: Si $\sum|c_n(f)|$ converge, alors $f$ est de classe $C^1$.
+R: F
+E: On obtient seulement que $f$ est égale (là où elle est continue) à une somme normalement convergente, donc continue. Exemple : $\sum\frac{\cos nx}{n^2}$ est continue mais pas $C^1$ (sa dérivée formelle a des sauts).
+
+TROU: Dans la forme réelle, $f(x)\sim\frac{a_0}2+\sum_{n\ge1}\left(a_n\cos nx+b_n\sin nx\right)$ avec $a_n=$ ___.
+- $\frac1{2\pi}\int_0^{2\pi}f(t)\cos(nt)\,dt$
++ $\frac1\pi\int_0^{2\pi}f(t)\cos(nt)\,dt$
+- $\int_0^{2\pi}f(t)\cos(nt)\,dt$
+- $c_n+c_{-n}$ divisé par $2$
+E: On a $a_n=c_n+c_{-n}$ et $b_n=i(c_n-c_{-n})$. Le $\frac{a_0}{2}$ en tête vaut $c_0$, la moyenne de $f$.
+
+TROU: Le théorème de Fejér affirme que si $f$ est continue $2\pi$-périodique, les ___ de sa série de Fourier convergent uniformément vers $f$.
+- sommes partielles
++ moyennes de Cesàro des sommes partielles
+- coefficients
+- dérivées
+E: $\sigma_N(f)=f*K_N$, où le noyau de Fejér $K_N$ est positif, d'intégrale $1$, et se concentre en $0$. C'est la preuve la plus simple de la densité des polynômes trigonométriques.
+
+TROU: Si $f$ est de classe $C^k$ et $2\pi$-périodique, alors $c_n(f)=$ ___ quand $|n|\to\infty$.
+- $O(1)$
++ $o\left(\frac1{n^k}\right)$
+- $o(n^k)$
+- $O(e^{-n})$
+E: $c_n(f^{(k)})=(in)^kc_n(f)$ et $c_n(f^{(k)})\to0$ par Riemann-Lebesgue. Décroissance rapide des coefficients et régularité vont ensemble.

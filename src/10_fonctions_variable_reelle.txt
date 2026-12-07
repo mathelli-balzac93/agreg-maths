@@ -1,0 +1,113 @@
+# Fonctions d'une variable réelle : continuité, dérivation, Taylor, convexité | analyse
+
+QCM: Quel est le développement limité de $\ln(1+x)$ à l'ordre $3$ en $0$ ?
+- $x+\frac{x^2}2+\frac{x^3}3+o(x^3)$
++ $x-\frac{x^2}2+\frac{x^3}3+o(x^3)$
+- $x-\frac{x^2}2+\frac{x^3}6+o(x^3)$
+- $1+x-\frac{x^2}2+o(x^3)$
+E: On intègre $\frac1{1+x}=1-x+x^2+o(x^2)$ terme à terme, avec $\ln1=0$.
+
+QCM: Que vaut $\lim_{x\to0}\frac{\sin x-x}{x^3}$ ?
+- $0$
++ $-\frac16$
+- $\frac16$
+- $-\frac13$
+E: $\sin x=x-\frac{x^3}6+o(x^3)$.
+
+QCM: Que vaut $\lim_{x\to0}\frac{1-\cos x}{x^2}$ ?
+- $1$
++ $\frac12$
+- $0$
+- $2$
+E: $\cos x=1-\frac{x^2}2+o(x^2)$.
+
+QCM: La fonction $f(x)=x^2\sin\frac1x$ (et $f(0)=0$) est…
+- non dérivable en $0$
++ dérivable sur $\mathbb{R}$, mais $f'$ n'est pas continue en $0$
+- de classe $C^1$ sur $\mathbb{R}$
+- non continue en $0$
+E: $\frac{f(x)}x=x\sin\frac1x\to0$, donc $f'(0)=0$. Pour $x\neq0$, $f'(x)=2x\sin\frac1x-\cos\frac1x$, sans limite en $0$.
+
+QCM: Que dit le théorème de Rolle ?
+- si $f(a)=f(b)$, $f$ est constante
++ si $f$ est continue sur $[a,b]$, dérivable sur $]a,b[$ et $f(a)=f(b)$, alors $f'$ s'annule sur $]a,b[$
+- si $f'$ s'annule, alors $f(a)=f(b)$
+- si $f$ est dérivable, $f'$ est continue
+E: Preuve : $f$ atteint ses bornes sur le compact $[a,b]$ ; si $f$ n'est pas constante, un extremum est intérieur et la dérivée y est nulle. Faux pour une fonction à valeurs complexes : $e^{it}$ sur $[0,2\pi]$.
+
+QCM: Quel est le DL de $e^x$ à l'ordre $3$ en $0$ ?
+- $1+x+x^2+x^3+o(x^3)$
++ $1+x+\frac{x^2}2+\frac{x^3}6+o(x^3)$
+- $x+\frac{x^2}2+\frac{x^3}6+o(x^3)$
+- $1+x+\frac{x^2}2+\frac{x^3}3+o(x^3)$
+E: Taylor-Young : les coefficients sont $\frac{f^{(k)}(0)}{k!}=\frac1{k!}$.
+
+QCM: Pour une fonction convexe dérivable $f$, on a pour tous $x,a$…
+- $f(x)\le f(a)+f'(a)(x-a)$
++ $f(x)\ge f(a)+f'(a)(x-a)$
+- $f(x)=f(a)+f'(a)(x-a)$
+- $f'(x)\le f'(a)$
+E: Le graphe est au-dessus de ses tangentes. Exemple : $e^x\ge1+x$ et $\ln(1+x)\le x$ (concavité).
+
+QCM: Quelle fonction est uniformément continue sur $]0,1]$ ?
+- $x\mapsto\frac1x$
+- $x\mapsto\sin\frac1x$
++ $x\mapsto\sqrt x$
+- $x\mapsto\ln x$
+E: $\sqrt{\cdot}$ se prolonge par continuité au compact $[0,1]$ (Heine). Les autres n'admettent pas de limite finie en $0$, ce qui empêche l'uniforme continuité sur $]0,1]$.
+
+VF: Une fonction continue sur un segment est bornée et atteint ses bornes.
+R: V
+E: L'image continue d'un compact est compacte. Faux sur $]0,1]$ : $x\mapsto\frac1x$ n'est pas bornée.
+
+VF: Si $f$ est dérivable et $f'>0$ sur un intervalle, alors $f$ est strictement croissante.
+R: V
+E: Accroissements finis : $f(b)-f(a)=f'(c)(b-a)>0$. Il faut un intervalle : sur $\mathbb{R}^*$, $x\mapsto-\frac1x$ a une dérivée positive mais n'est pas croissante.
+
+VF: Une fonction dérivable sur un intervalle a une dérivée continue.
+R: F
+E: $x^2\sin\frac1x$ en est un contre-exemple. Une dérivée vérifie toutefois toujours la propriété des valeurs intermédiaires (théorème de Darboux).
+
+VF: Une fonction strictement croissante et dérivable a une dérivée strictement positive.
+R: F
+E: $x\mapsto x^3$ est strictement croissante et $f'(0)=0$. On a seulement $f'\ge0$, et $f'$ ne peut pas s'annuler sur un intervalle non trivial.
+
+VF: Une fonction convexe sur un intervalle ouvert est continue.
+R: V
+E: Les pentes $\frac{f(y)-f(x)}{y-x}$ sont croissantes, ce qui donne une dérivée à gauche et à droite en tout point intérieur, donc la continuité. C'est faux sur un segment : $f=0$ sur $[0,1[$ et $f(1)=1$ est convexe.
+
+VF: Une fonction continue et injective sur un intervalle est strictement monotone.
+R: V
+E: Sinon, on trouve $x<y<z$ avec $f(y)$ hors de l'intervalle d'extrémités $f(x),f(z)$, et le TVI donne deux antécédents d'une même valeur.
+
+VF: Si $f$ admet un DL à l'ordre $2$ en $a$, alors $f$ est deux fois dérivable en $a$.
+R: F
+E: $f(x)=x^3\sin\frac1x$ (et $f(0)=0$) a le DL $f(x)=o(x^2)$ mais $f'$ n'est pas dérivable en $0$. Un DL à l'ordre $1$ équivaut à la dérivabilité ; au-delà, non.
+
+TROU: Inégalité des accroissements finis : si $|f'|\le M$ sur $[a,b]$, alors $|f(b)-f(a)|\le$ ___.
+- $M$
++ $M|b-a|$
+- $M(b-a)^2$
+- $M/|b-a|$
+E: Elle vaut aussi pour les fonctions à valeurs complexes ou vectorielles, contrairement à l'égalité des accroissements finis.
+
+TROU: Taylor-Lagrange : si $f$ est $C^{n+1}$, $f(b)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(b-a)^k+$ ___ pour un $c$ entre $a$ et $b$.
+- $\frac{f^{(n)}(c)}{n!}(b-a)^n$
++ $\frac{f^{(n+1)}(c)}{(n+1)!}(b-a)^{n+1}$
+- $o\left((b-a)^n\right)$
+- $\int_a^bf^{(n+1)}(t)\,dt$
+E: C'est une égalité pour les fonctions réelles. Le reste intégral $\int_a^b\frac{(b-t)^n}{n!}f^{(n+1)}(t)dt$ est la version exacte valable aussi pour les fonctions vectorielles.
+
+TROU: Une fonction $f$ deux fois dérivable sur un intervalle est convexe si et seulement si ___.
+- $f'\ge0$
++ $f''\ge0$
+- $f\ge0$
+- $f''>0$
+E: Convexité équivaut à $f'$ croissante. La condition $f''>0$ est suffisante pour la stricte convexité, pas nécessaire ($x^4$).
+
+TROU: Théorème des valeurs intermédiaires : l'image d'un ___ par une fonction continue est un intervalle.
+- segment ouvert
++ intervalle
+- ensemble borné
+- ensemble fermé
+E: Les intervalles sont les connexes de $\mathbb{R}$. L'image d'un segment est un segment (TVI et théorème des bornes atteintes).

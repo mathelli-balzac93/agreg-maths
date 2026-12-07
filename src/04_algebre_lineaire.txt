@@ -1,0 +1,145 @@
+# Algèbre linéaire, matrices et déterminants | algebre
+
+QCM: Quel est le rang de la matrice $\begin{pmatrix}1&2&3\\2&4&6\\1&0&1\end{pmatrix}$ ?
+- $1$
++ $2$
+- $3$
+- $0$
+E: La deuxième ligne vaut deux fois la première, et la troisième n'est pas proportionnelle à la première : le rang est $2$.
+
+QCM: Soit $u$ un endomorphisme de $\mathbb{R}^5$ de rang $3$. Quelle est la dimension de $\ker u$ ?
+- $3$
++ $2$
+- $5$
+- $8$
+E: Théorème du rang : $\dim\ker u+\mathrm{rg}\,u=\dim E=5$.
+
+QCM: Si $A\in\mathcal M_3(\mathbb{R})$ et $\det A=2$, que vaut $\det(2A)$ ?
+- $4$
++ $16$
+- $8$
+- $6$
+E: Le déterminant est multilinéaire en les $n$ colonnes : $\det(\lambda A)=\lambda^n\det A=2^3\cdot2=16$.
+
+QCM: Que vaut le déterminant de Vandermonde $\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}$ ?
+- $abc$
++ $(b-a)(c-a)(c-b)$
+- $(a-b)(b-c)(c-a)^2$
+- $a+b+c$
+E: $V(x_1,\dots,x_n)=\prod_{i<j}(x_j-x_i)$. Il est nul ssi deux des réels sont égaux, ce qui sert pour l'interpolation de Lagrange.
+
+QCM: Quelle est la dimension de l'espace des matrices symétriques de $\mathcal M_n(\mathbb{R})$ ?
+- $n^2/2$
++ $n(n+1)/2$
+- $n(n-1)/2$
+- $n$
+E: Une matrice symétrique est déterminée par ses coefficients sur et au-dessus de la diagonale : $n+(n-1)+\dots+1$. Les antisymétriques sont de dimension $n(n-1)/2$, et $\mathcal M_n=\mathcal S_n\oplus\mathcal A_n$.
+
+QCM: Quelle est la trace de la projection $p$ sur un plan de $\mathbb{R}^3$ parallèlement à une droite ?
+- $0$
+- $1$
++ $2$
+- $3$
+E: Dans une base adaptée, $p$ a pour matrice $\mathrm{diag}(1,1,0)$. La trace d'un projecteur est égale à son rang.
+
+QCM: Dans quel cas deux matrices $A,B\in\mathcal M_{n,p}(K)$ sont-elles équivalentes ($B=PAQ$ avec $P,Q$ inversibles) ?
+- si elles ont la même trace
++ si elles ont le même rang
+- si elles ont le même déterminant
+- si elles ont le même polynôme caractéristique
+E: Toute matrice de rang $r$ est équivalente à $J_r=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$. Ne pas confondre avec la similitude, beaucoup plus fine.
+
+QCM: Combien de matrices de $\mathcal M_2(\mathbb{F}_2)$ sont inversibles ?
+- $4$
++ $6$
+- $8$
+- $16$
+E: $|GL_2(\mathbb{F}_2)|=(2^2-1)(2^2-2)=3\cdot2=6$ : première colonne non nulle, seconde hors de la droite engendrée par la première.
+
+QCM: Si $u\in\mathcal L(E)$ avec $\dim E=n$ vérifie $u^2=0$, alors…
+- $u=0$
++ $\mathrm{rg}\,u\le n/2$
+- $\mathrm{rg}\,u=n/2$
+- $u$ est inversible
+E: $u^2=0$ donne $\mathrm{Im}\,u\subset\ker u$, d'où $\mathrm{rg}\,u\le\dim\ker u=n-\mathrm{rg}\,u$. Exemple non nul : $\begin{pmatrix}0&1\\0&0\end{pmatrix}$.
+
+QCM: La comatrice $\mathrm{com}(A)$ vérifie ${}^t\mathrm{com}(A)\,A=$…
+- $I_n$
++ $\det(A)\,I_n$
+- $A^{-1}$
+- $\mathrm{tr}(A)\,I_n$
+E: C'est le développement du déterminant selon une colonne (et, hors diagonale, d'un déterminant à deux colonnes égales). Si $\det A\ne0$, on en déduit $A^{-1}=\frac1{\det A}{}^t\mathrm{com}(A)$.
+
+VF: Pour toutes matrices carrées $A,B$, $\det(A+B)=\det A+\det B$.
+R: F
+E: Contre-exemple : $A=B=I_2$ donne $\det(2I_2)=4\ne2$. Le déterminant est multiplicatif, $\det(AB)=\det A\det B$, pas additif.
+
+VF: Pour toutes matrices carrées $A,B$ de même taille, $\mathrm{tr}(AB)=\mathrm{tr}(BA)$.
+R: V
+E: $\mathrm{tr}(AB)=\sum_{i,j}a_{ij}b_{ji}=\mathrm{tr}(BA)$. En revanche $\mathrm{tr}(ABC)\ne\mathrm{tr}(BAC)$ en général : seules les permutations circulaires sont permises.
+
+VF: Il existe $A,B\in\mathcal M_n(\mathbb{R})$ telles que $AB-BA=I_n$.
+R: F
+E: La trace de $AB-BA$ est nulle, celle de $I_n$ vaut $n\ne0$. (En caractéristique $p$, c'est possible si $p\mid n$.)
+
+VF: En dimension finie, un endomorphisme injectif est surjectif.
+R: V
+E: Théorème du rang : $\ker u=\{0\}$ donne $\mathrm{rg}\,u=\dim E$. C'est faux en dimension infinie : la dérivation sur $\mathbb{R}[X]$ est surjective non injective, la multiplication par $X$ injective non surjective.
+
+VF: Une matrice et sa transposée ont toujours le même rang.
+R: V
+E: Le rang est la taille maximale d'un mineur non nul, invariant par transposition. On peut aussi dire : rang des lignes = rang des colonnes.
+
+VF: Si $F$ et $G$ sont deux sous-espaces de $E$, alors $F\cup G$ est un sous-espace vectoriel.
+R: F
+E: Seulement si $F\subset G$ ou $G\subset F$. Dans $\mathbb{R}^2$, la réunion des deux axes n'est pas stable par addition : $(1,0)+(0,1)\notin F\cup G$.
+
+VF: Toute matrice de $\mathcal M_n(K)$ est semblable à sa transposée.
+R: V
+E: Elles ont mêmes invariants de similitude (ou même réduite de Jordan sur une clôture algébrique, et une matrice de Jordan est semblable à sa transposée par la matrice de permutation qui renverse l'ordre). Le résultat est hors programme strict, mais classique à l'oral.
+
+VF: Si $E=F\oplus G$, alors toute base de $E$ contient une base de $F$.
+R: F
+E: Dans $\mathbb{R}^2=F\oplus G$ avec $F=\mathbb{R}(1,0)$, la base $((1,1),(1,-1))$ ne contient aucun vecteur de $F$. C'est la base qu'on construit qui s'adapte : on concatène une base de $F$ et une base de $G$.
+
+TROU: Formule de Grassmann : $\dim(F+G)=\dim F+\dim G-$ ___.
+- $\dim E$
++ $\dim(F\cap G)$
+- $\dim(F\oplus G)$
+- $\mathrm{rg}(F,G)$
+E: On complète une base de $F\cap G$ en une base de $F$ et en une base de $G$ ; la réunion est une base de $F+G$. En particulier la somme est directe ssi $F\cap G=\{0\}$.
+
+TROU: Si $A\in\mathcal M_n(K)$ et $P$ est inversible, alors $\det(P^{-1}AP)=$ ___.
+- $\det(P)^2\det A$
++ $\det A$
+- $\det(P)\det A$
+- $\det(A)^{-1}$
+E: Multiplicativité : $\det(P^{-1})\det A\det P=\det A$. Le déterminant, la trace et le polynôme caractéristique sont des invariants de similitude.
+
+TROU: Le rang d'une matrice est égal à la taille maximale d'un ___ non nul extrait de cette matrice.
+- coefficient
++ mineur (déterminant carré)
+- vecteur propre
+- bloc diagonal
+E: Si $r=\mathrm{rg}\,A$, on peut extraire $r$ colonnes libres puis $r$ lignes libres de cette sous-matrice : on obtient un mineur d'ordre $r$ non nul ; tout mineur d'ordre $>r$ est nul.
+
+TROU: Si $u\in\mathcal L(E,F)$ avec $\dim E=n$, alors $n=\dim\ker u+$ ___.
+- $\dim F$
++ $\mathrm{rg}\,u$
+- $\dim\ker u$
+- $\dim(F/\mathrm{Im}\,u)$
+E: Théorème du rang : un supplémentaire de $\ker u$ dans $E$ est isomorphe à $\mathrm{Im}\,u$ par restriction de $u$.
+
+TROU: Un système linéaire carré $AX=B$ admet une unique solution pour tout $B$ si et seulement si ___.
+- $B\neq0$
++ $\det A\neq0$
+- $A$ est symétrique
+- $\mathrm{tr}\,A\neq0$
+E: C'est l'inversibilité de $A$ ; la solution est alors $X=A^{-1}B$, et les formules de Cramer donnent $x_i=\det A_i/\det A$, où $A_i$ est obtenue en remplaçant la $i$-ième colonne par $B$.
+
+TROU: Le dual d'un espace $E$ de dimension finie $n$ a pour dimension ___.
+- $n^2$
++ $n$
+- $2n$
+- $1$
+E: $E^*=\mathcal L(E,K)$ est de dimension $n\times1$. Une base $(e_i)$ de $E$ a une base duale $(e_i^*)$ avec $e_i^*(e_j)=\delta_{ij}$. En dimension infinie, $E^*$ est « plus gros » que $E$.

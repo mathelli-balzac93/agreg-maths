@@ -1,0 +1,80 @@
+# Intégrales à paramètre et théorèmes de convergence | analyse
+
+QCM: Que vaut $\Gamma(n+1)$ pour $n\in\mathbb{N}$ ?
+- $n$
++ $n!$
+- $(n+1)!$
+- $\sqrt{2\pi n}$
+E: $\Gamma(x+1)=x\Gamma(x)$ par parties, et $\Gamma(1)=\int_0^{+\infty}e^{-t}dt=1$.
+
+QCM: Que vaut $\Gamma\left(\frac12\right)$ ?
+- $\frac12$
++ $\sqrt\pi$
+- $\frac{\sqrt\pi}2$
+- $1$
+E: Avec $t=u^2$ : $\Gamma(\frac12)=\int_0^{+\infty}t^{-1/2}e^{-t}dt=2\int_0^{+\infty}e^{-u^2}du=\sqrt\pi$.
+
+QCM: Que vaut $\lim_{n\to\infty}\int_0^{+\infty}\frac{dx}{1+x^n}$ ?
+- $0$
++ $1$
+- $+\infty$
+- $\frac12$
+E: Pour $x\in[0,1[$, l'intégrande tend vers $1$ ; pour $x>1$, vers $0$. Domination pour $n\ge2$ par $\mathbf 1_{[0,1]}+\frac1{x^2}\mathbf 1_{]1,+\infty[}$ : la limite vaut $\int_0^11=1$.
+
+QCM: Pour $F(x)=\int_0^1\frac{e^{-x(1+t^2)}}{1+t^2}\,dt$, que vaut $F'(x)$ ?
+- $\int_0^1\frac{e^{-x(1+t^2)}}{(1+t^2)^2}dt$
++ $-e^{-x}\int_0^1e^{-xt^2}dt$
+- $-\int_0^1\frac{e^{-x(1+t^2)}}{1+t^2}dt$
+- $0$
+E: On dérive sous l'intégrale ($[0,1]$ est un segment et la dérivée partielle est continue) : le facteur $1+t^2$ se simplifie. C'est le point de départ d'une preuve de l'intégrale de Gauss.
+
+QCM: Quelle hypothèse est essentielle dans le théorème de convergence dominée ?
+- les $f_n$ sont positives
++ $|f_n|\le g$ avec $g$ intégrable indépendante de $n$
+- les $f_n$ sont continues
+- la convergence est uniforme
+E: Avec la convergence simple (presque partout), cela donne $\int f_n\to\int f$. Les $f_n=n\mathbf 1_{]0,\frac1n]}$ tendent simplement vers $0$ avec $\int f_n=1$ : aucune domination n'est possible.
+
+QCM: Que vaut $\int_0^{+\infty}\frac{\sin x}{x}\,dx$ ?
+- $\pi$
++ $\frac\pi2$
+- $1$
+- $+\infty$
+E: Intégrale de Dirichlet, semi-convergente. Méthode classique : $F(x)=\int_0^{+\infty}\frac{\sin t}te^{-xt}dt$ vérifie $F'(x)=-\frac1{1+x^2}$ et $F(x)\to0$ en $+\infty$, puis on montre la continuité en $0$.
+
+VF: Le théorème de convergence monotone s'applique à une suite croissante de fonctions positives sans hypothèse de domination.
+R: V
+E: Beppo Levi : $\int\lim f_n=\lim\int f_n$, les deux membres pouvant valoir $+\infty$. Il sert notamment à intervertir somme et intégrale pour des séries de fonctions positives.
+
+VF: Si $\sum\int|f_n|<\infty$, alors $\int\sum f_n=\sum\int f_n$.
+R: V
+E: C'est le théorème d'intégration terme à terme. Exemple : $\int_0^1\frac{\ln x}{x-1}dx=\sum\frac1{n^2}$, en développant $\frac1{1-x}$.
+
+VF: La fonction $\Gamma$ est définie sur $]0,+\infty[$ et y est de classe $C^\infty$.
+R: V
+E: Domination locale sur $[a,b]\subset]0,+\infty[$ : $|\ln t|^kt^{x-1}e^{-t}\le|\ln t|^k(t^{a-1}+t^{b-1})e^{-t}$, intégrable. Elle est même log-convexe.
+
+VF: Pour dériver $F(x)=\int_If(x,t)\,dt$ sous l'intégrale, il suffit que $\frac{\partial f}{\partial x}$ existe.
+R: F
+E: Il faut aussi la continuité de $\frac{\partial f}{\partial x}$ en $x$ (ou des hypothèses de mesurabilité) et surtout une domination $\left|\frac{\partial f}{\partial x}(x,t)\right|\le g(t)$ intégrable, au moins localement en $x$.
+
+TROU: Théorème de continuité sous l'intégrale : si $f(\cdot,t)$ est continue pour tout $t$ et si ___, alors $x\mapsto\int_If(x,t)\,dt$ est continue.
+- $f$ est bornée
++ $|f(x,t)|\le g(t)$ avec $g$ intégrable sur $I$
+- $I$ est un segment
+- $f$ est positive
+E: Il suffit d'une domination locale (sur tout compact de la variable $x$), puisque la continuité est locale. Sur un segment avec $f$ continue sur le produit, la domination est automatique.
+
+TROU: Le lemme de Fatou affirme que pour des $f_n$ positives, $\int\liminf f_n$ ___ $\liminf\int f_n$.
+- $=$
++ $\le$
+- $\ge$
+- $<$
+E: L'inégalité peut être stricte : $f_n=\mathbf 1_{[n,n+1]}$ donne $0\le1$.
+
+TROU: Pour $x>0$, $\int_0^{+\infty}e^{-xt}\,dt=$ ___.
+- $x$
++ $\frac1x$
+- $e^{-x}$
+- $\frac1{x^2}$
+E: En dérivant $n$ fois sous l'intégrale (domination locale sur $[a,+\infty[$) : $\int_0^{+\infty}t^ne^{-xt}dt=\frac{n!}{x^{n+1}}$.

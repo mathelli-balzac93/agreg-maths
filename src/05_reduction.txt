@@ -1,0 +1,145 @@
+# Réduction des endomorphismes | algebre
+
+QCM: Quel est le polynôme caractéristique $\chi_A(X)=\det(XI-A)$ de $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ ?
+- $X^2+5X-2$
++ $X^2-5X-2$
+- $X^2-5X+2$
+- $X^2-4X+3$
+E: Pour une matrice $2\times2$, $\chi_A=X^2-\mathrm{tr}(A)X+\det A$, avec $\mathrm{tr}A=5$ et $\det A=4-6=-2$.
+
+QCM: Quel est le polynôme minimal de $A=\begin{pmatrix}2&1&0\\0&2&0\\0&0&2\end{pmatrix}$ ?
+- $(X-2)^3$
++ $(X-2)^2$
+- $X-2$
+- $X^3-8$
+E: $A-2I=N$ est non nulle mais $N^2=0$ : le minimal est $(X-2)^2$, alors que le caractéristique est $(X-2)^3$. Comme le minimal n'est pas scindé à racines simples, $A$ n'est pas diagonalisable.
+
+QCM: Parmi ces matrices réelles, laquelle n'est pas diagonalisable sur $\mathbb{R}$ ?
+- $\begin{pmatrix}1&1\\1&1\end{pmatrix}$
++ $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$
+- $\begin{pmatrix}1&0\\0&2\end{pmatrix}$
+- $\begin{pmatrix}2&1\\0&3\end{pmatrix}$
+E: La rotation d'angle $\pi/2$ a pour polynôme caractéristique $X^2+1$, sans racine réelle (elle est diagonalisable sur $\mathbb{C}$). La première est symétrique réelle, la dernière a deux valeurs propres distinctes.
+
+QCM: Si $A\in\mathcal M_3(\mathbb{C})$ a pour valeurs propres $1,2,3$, que vaut $\det(A^2)$ ?
+- $6$
++ $36$
+- $14$
+- $12$
+E: $\det A=1\cdot2\cdot3=6$ et $\det(A^2)=(\det A)^2=36$. Autre lecture : $A^2$ a pour valeurs propres $1,4,9$.
+
+QCM: Combien de valeurs propres distinctes peut avoir au plus un projecteur ?
+- $1$
++ $2$
+- $3$
+- autant que la dimension
+E: $p^2=p$, donc le polynôme $X(X-1)$ annule $p$ : le spectre est inclus dans $\{0,1\}$. Comme $X(X-1)$ est scindé à racines simples, $p$ est diagonalisable.
+
+QCM: Une matrice nilpotente de $\mathcal M_n(\mathbb{C})$ a pour polynôme caractéristique…
+- $X^n-1$
++ $X^n$
+- $X^{n-1}$
+- on ne peut pas savoir
+E: Sa seule valeur propre est $0$ (si $Ax=\lambda x$, alors $0=A^kx=\lambda^kx$), et $\chi_A$ est scindé sur $\mathbb{C}$. Donc $\chi_A=X^n$ et, par Cayley-Hamilton, $A^n=0$.
+
+QCM: Les valeurs propres d'une matrice réelle antisymétrique sont…
+- réelles
++ imaginaires pures (ou nulles)
+- de module $1$
+- positives
+E: Si $AX=\lambda X$ avec $X\in\mathbb{C}^n$ non nul, ${}^t\bar XAX=\lambda\|X\|^2$ et son conjugué vaut $-\bar\lambda\|X\|^2$ (car ${}^tA=-A$). Donc $\bar\lambda=-\lambda$.
+
+QCM: Quel est le rang d'une matrice $A\in\mathcal M_n(\mathbb{R})$ diagonalisable dont $0$ est valeur propre de multiplicité $k$ ?
+- $k$
++ $n-k$
+- $n$
+- on ne peut rien dire
+E: $A$ diagonalisable : $\dim\ker A$ égale la multiplicité de $0$, soit $k$, donc $\mathrm{rg}\,A=n-k$. Sans diagonalisabilité, on a seulement $\mathrm{rg}\,A\ge n-k$.
+
+QCM: Que vaut $e^{A}$ pour $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ ?
+- $\begin{pmatrix}1&0\\0&1\end{pmatrix}$
++ $\begin{pmatrix}1&1\\0&1\end{pmatrix}$
+- $\begin{pmatrix}e&1\\0&e\end{pmatrix}$
+- $\begin{pmatrix}1&e\\0&1\end{pmatrix}$
+E: $A^2=0$, donc la série s'arrête : $e^A=I+A$.
+
+QCM: Quel est le spectre de la matrice $J\in\mathcal M_n(\mathbb{R})$ dont tous les coefficients valent $1$ ?
+- $\{1\}$
++ $\{0,n\}$
+- $\{n\}$
+- $\{0,1\}$
+E: $J$ est de rang $1$, donc $0$ est valeur propre de multiplicité $n-1$ ; $J(1,\dots,1)^T=n(1,\dots,1)^T$. Elle est symétrique réelle, donc diagonalisable.
+
+VF: Une matrice qui a $n$ valeurs propres distinctes dans $K$ est diagonalisable sur $K$.
+R: V
+E: Des vecteurs propres associés à des valeurs propres distinctes sont libres : on obtient une base de vecteurs propres. La réciproque est fausse : $I_n$ est diagonalisable avec une seule valeur propre.
+
+VF: Si $A$ et $B$ ont le même polynôme caractéristique, elles sont semblables.
+R: F
+E: $I_2$ et $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ont pour polynôme caractéristique $(X-1)^2$, mais seule $I_2$ est semblable à $I_2$. Il faut comparer aussi le minimal, les dimensions des noyaux, etc.
+
+VF: Toute matrice de $\mathcal M_n(\mathbb{C})$ est trigonalisable.
+R: V
+E: Une matrice est trigonalisable ssi son polynôme caractéristique est scindé, ce qui est toujours le cas sur $\mathbb{C}$ (d'Alembert-Gauss).
+
+VF: Une matrice symétrique à coefficients complexes est toujours diagonalisable.
+R: F
+E: $A=\begin{pmatrix}1&i\\i&-1\end{pmatrix}$ est symétrique, de trace et de déterminant nuls, donc nilpotente non nulle : pas diagonalisable. Le théorème spectral concerne les matrices symétriques **réelles** (ou hermitiennes).
+
+VF: Si $u$ est diagonalisable et $F$ est un sous-espace stable par $u$, alors l'endomorphisme induit $u_{|F}$ est diagonalisable.
+R: V
+E: Un polynôme scindé à racines simples qui annule $u$ annule aussi $u_{|F}$.
+
+VF: Deux matrices diagonalisables qui commutent sont simultanément diagonalisables.
+R: V
+E: Les sous-espaces propres de l'une sont stables par l'autre, qui y induit un endomorphisme diagonalisable : on diagonalise sur chaque sous-espace propre.
+
+VF: La somme de deux matrices diagonalisables est diagonalisable.
+R: F
+E: $\begin{pmatrix}1&0\\0&0\end{pmatrix}+\begin{pmatrix}-1&1\\0&0\end{pmatrix}=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, nilpotente non nulle. Les deux matrices sont diagonalisables (valeurs propres distinctes), mais ne commutent pas.
+
+VF: Le polynôme minimal divise le polynôme caractéristique, et ils ont les mêmes racines.
+R: V
+E: La divisibilité est le théorème de Cayley-Hamilton. Toute valeur propre $\lambda$ est racine du minimal : si $Ax=\lambda x$, alors $0=\mu(A)x=\mu(\lambda)x$.
+
+TROU: Un endomorphisme est diagonalisable si et seulement si son polynôme minimal est ___.
+- de degré $n$
++ scindé à racines simples
+- égal au polynôme caractéristique
+- irréductible
+E: C'est le lemme des noyaux : si $\mu=\prod(X-\lambda_i)$ avec des $\lambda_i$ distincts, $E=\bigoplus\ker(u-\lambda_i)$. Il suffit d'ailleurs d'un polynôme annulateur scindé à racines simples.
+
+TROU: Théorème de Cayley-Hamilton : pour tout $A\in\mathcal M_n(K)$, ___.
+- $\det(A)=\chi_A(0)$
++ $\chi_A(A)=0$
+- $\mu_A=\chi_A$
+- $A^n=I_n$
+E: Le polynôme caractéristique annule la matrice. Piège classique : on ne peut pas « remplacer $X$ par $A$ » dans $\det(XI-A)$ (on obtiendrait un scalaire, pas une matrice).
+
+TROU: Pour une valeur propre $\lambda$, la dimension du sous-espace propre est comprise entre $1$ et ___.
+- $n$
++ la multiplicité de $\lambda$ dans $\chi$
+- la multiplicité de $\lambda$ dans le polynôme minimal
+- $n-1$
+E: Une base de $E_\lambda$ complétée en base de $E$ montre que $(X-\lambda)^{\dim E_\lambda}$ divise $\chi$. La diagonalisabilité équivaut à $\chi$ scindé avec égalité pour chaque valeur propre.
+
+TROU: Le lemme des noyaux affirme que si $P$ et $Q$ sont ___, alors $\ker(PQ)(u)=\ker P(u)\oplus\ker Q(u)$.
+- unitaires
++ premiers entre eux
+- de même degré
+- irréductibles
+E: Bézout : $UP+VQ=1$ donne les projections $V Q(u)$ et $UP(u)$ sur chacun des noyaux. C'est l'outil de la décomposition de Dunford et de la diagonalisation par polynôme annulateur.
+
+TROU: Décomposition de Dunford : si $\chi_u$ est scindé, $u=d+n$ avec $d$ diagonalisable, $n$ nilpotent et ___.
+- $dn=0$
++ $dn=nd$
+- $n^2=0$
+- $d$ inversible
+E: La décomposition existe et est unique sous la condition de commutation ; $d$ et $n$ sont des polynômes en $u$. Sans commutation, l'unicité tombe.
+
+TROU: La suite $(A^k)$ tend vers $0$ si et seulement si toutes les valeurs propres complexes de $A$ vérifient ___.
+- $|\lambda|\le1$
++ $|\lambda|<1$
+- $\lambda\in\mathbb{R}$
+- $\mathrm{Re}\,\lambda<0$
+E: Avec la décomposition de Dunford ou la réduite de Jordan. Le cas $|\lambda|=1$ ne suffit pas : $\begin{pmatrix}1&1\\0&1\end{pmatrix}^k$ a un coefficient $k$. (La condition $\mathrm{Re}\,\lambda<0$ correspond à $e^{tA}\to0$.)

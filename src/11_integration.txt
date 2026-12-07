@@ -1,0 +1,113 @@
+# Intégration sur un segment et intégrales généralisées | analyse
+
+QCM: Que vaut $\int_0^1xe^x\,dx$ ?
+- $e$
++ $1$
+- $e-1$
+- $2$
+E: Par parties : $[xe^x]_0^1-\int_0^1e^x\,dx=e-(e-1)=1$.
+
+QCM: Que vaut $\lim_{n\to\infty}\frac1n\sum_{k=1}^n\frac1{1+k/n}$ ?
+- $1$
++ $\ln2$
+- $\frac{\pi}4$
+- $\frac12$
+E: Somme de Riemann de $x\mapsto\frac1{1+x}$ sur $[0,1]$ : la limite vaut $\int_0^1\frac{dx}{1+x}=\ln2$.
+
+QCM: Pour quels $\alpha$ l'intégrale $\int_0^1\frac{dx}{x^\alpha}$ converge-t-elle ?
+- $\alpha>1$
++ $\alpha<1$
+- $\alpha\le1$
+- pour tout $\alpha>0$
+E: Une primitive est $\frac{x^{1-\alpha}}{1-\alpha}$ (ou $\ln x$ si $\alpha=1$). En $+\infty$, c'est l'inverse : $\int_1^{+\infty}\frac{dx}{x^\alpha}$ converge ssi $\alpha>1$.
+
+QCM: Que vaut $\int_0^{+\infty}e^{-x^2}\,dx$ ?
+- $\sqrt\pi$
++ $\frac{\sqrt\pi}2$
+- $\frac{\pi}2$
+- $1$
+E: Intégrale de Gauss : $\left(\int_{\mathbb{R}}e^{-x^2}dx\right)^2=\iint_{\mathbb{R}^2}e^{-(x^2+y^2)}=\pi$ en coordonnées polaires.
+
+QCM: L'intégrale $\int_1^{+\infty}\frac{\sin x}{x}\,dx$ est…
++ convergente, mais pas absolument
+- absolument convergente
+- divergente
+- grossièrement divergente
+E: Par parties, $\int_1^X\frac{\sin x}x=\left[-\frac{\cos x}x\right]_1^X-\int_1^X\frac{\cos x}{x^2}$, et cette dernière converge absolument. Mais $|\sin x|\ge\sin^2x=\frac{1-\cos2x}2$ fait diverger $\int\frac{|\sin x|}x$.
+
+QCM: Que vaut $\int_0^{\pi/2}\sin^2x\,dx$ ?
+- $\frac{\pi}2$
++ $\frac{\pi}4$
+- $1$
+- $\frac12$
+E: $\sin^2x=\frac{1-\cos2x}2$. Ou par symétrie : $\int_0^{\pi/2}\sin^2=\int_0^{\pi/2}\cos^2$, et leur somme vaut $\frac\pi2$.
+
+QCM: Quel est le bon changement de variable pour calculer $\int_0^1\sqrt{1-x^2}\,dx$ ?
+- $x=t^2$
++ $x=\sin t$
+- $x=e^t$
+- $x=\tan t$
+E: Avec $x=\sin t$, $t\in[0,\frac\pi2]$ : $\int_0^{\pi/2}\cos^2t\,dt=\frac\pi4$, l'aire d'un quart de disque unité.
+
+QCM: La fonction $x\mapsto\frac{\ln x}{x^2}$ est-elle intégrable sur $[1,+\infty[$ ?
++ oui
+- non, car $\ln x\to+\infty$
+- seulement en valeur principale
+- non, car elle n'est pas bornée
+E: $\frac{\ln x}{x^2}=o\left(\frac1{x^{3/2}}\right)$ et $\int_1^{+\infty}\frac{dx}{x^{3/2}}$ converge. Sa valeur est $1$ (par parties).
+
+VF: Toute fonction continue sur un segment est intégrable au sens de Riemann.
+R: V
+E: Par l'uniforme continuité (Heine), elle est limite uniforme de fonctions en escalier. C'est vrai aussi pour les fonctions continues par morceaux et pour les fonctions monotones.
+
+VF: Si $f$ est continue, positive et $\int_a^bf=0$ (avec $a<b$), alors $f=0$ sur $[a,b]$.
+R: V
+E: Si $f(x_0)>0$, par continuité $f>\frac{f(x_0)}2$ sur un petit intervalle, ce qui rend l'intégrale strictement positive. Faux sans continuité ($f$ nulle sauf en un point).
+
+VF: Si $\int_0^{+\infty}f$ converge, alors $f(x)\to0$ quand $x\to+\infty$.
+R: F
+E: On peut construire $f$ continue positive avec des triangles de hauteur $1$ et de base $\frac1{n^2}$ centrés en chaque entier $n$ : l'intégrale converge mais $f(n)=1$. C'est vrai si $f$ est uniformément continue, ou si $f$ a une limite.
+
+VF: Si $f$ et $g$ sont intégrables sur $[0,+\infty[$, alors $fg$ aussi.
+R: F
+E: $f=g=\frac1{\sqrt x}$ sur $]0,1]$ (et $0$ ailleurs) sont intégrables, mais $fg=\frac1x$ ne l'est pas près de $0$. C'est vrai si l'une des deux est bornée.
+
+VF: $F(x)=\int_a^xf(t)\,dt$ est dérivable de dérivée $f$ dès que $f$ est continue.
+R: V
+E: Théorème fondamental de l'analyse. Si $f$ est seulement continue par morceaux, $F$ est continue et dérivable aux points de continuité de $f$.
+
+VF: Une fonction continue sur $]0,1]$ et bornée est intégrable sur $]0,1]$.
+R: V
+E: $|f|\le M$ et $\int_0^1M$ converge : comparaison. Exemple : $\sin\frac1x$ est intégrable sur $]0,1]$ alors qu'elle n'a pas de limite en $0$.
+
+VF: L'égalité $\int_a^b(f+g)=\int_a^bf+\int_a^bg$ reste vraie pour des intégrales généralisées seulement convergentes.
+R: V
+E: Si les deux intégrales convergent, la somme aussi et l'égalité passe à la limite. Mais on ne peut pas « couper » une intégrale convergente en deux intégrales divergentes : $\int_1^{+\infty}\left(\frac1x-\frac1{x}\right)$.
+
+TROU: Inégalité de Cauchy-Schwarz : $\left(\int_a^bfg\right)^2\le$ ___.
+- $\int_a^bf^2+\int_a^bg^2$
++ $\int_a^bf^2\times\int_a^bg^2$
+- $\int_a^b(fg)^2$
+- $(b-a)\int_a^bf^2g^2$
+E: Pour le produit scalaire $\langle f,g\rangle=\int_a^bfg$ sur les fonctions continues. Avec $g=1$ : $\left(\int_a^bf\right)^2\le(b-a)\int_a^bf^2$.
+
+TROU: Formule de changement de variable : si $\varphi$ est $C^1$, $\int_{\varphi(a)}^{\varphi(b)}f(x)\,dx=\int_a^b$ ___ $\,dt$.
+- $f(t)\varphi'(t)$
++ $f(\varphi(t))\varphi'(t)$
+- $f(\varphi(t))$
+- $f'(\varphi(t))\varphi(t)$
+E: On dérive les deux membres en $b$. Pour une intégrale généralisée, il faut en plus que $\varphi$ soit une bijection $C^1$.
+
+TROU: Les intégrales de Wallis $W_n=\int_0^{\pi/2}\sin^nx\,dx$ vérifient $W_n=$ ___ $W_{n-2}$.
+- $\frac{n}{n-1}$
++ $\frac{n-1}{n}$
+- $\frac12$
+- $n-1$
+E: Par parties en écrivant $\sin^n=\sin\cdot\sin^{n-1}$. On en tire $nW_nW_{n-1}=\frac\pi2$ et $W_n\sim\sqrt{\frac\pi{2n}}$, qui sert à la formule de Stirling.
+
+TROU: Une fonction continue positive $f$ est intégrable sur $[a,+\infty[$ si et seulement si $x\mapsto\int_a^xf$ est ___.
+- croissante
++ majorée
+- continue
+- dérivable
+E: La fonction $x\mapsto\int_a^xf$ est croissante ; elle a une limite finie ssi elle est majorée. D'où tous les critères de comparaison pour les fonctions positives.
