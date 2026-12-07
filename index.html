@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agrég maths · écrit</title>
+<meta name="theme-color" content="#1f3bb3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+/* Copie de concours : papier à petits carreaux, encre bleue, corrections au stylo rouge. */
+:root{color-scheme:light dark;--bg:#fff;--ink:#15171f;--mut:#5b6172;--blue:#1f3bb3;--blue2:#e9eefc;--red:#d62828;--ok:#1d7a4a;--okbg:#e3f4ea;--kobg:#fde8e8;--line:#d7def0;--grid:#eef2fb;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--ink:#e8ebf5;--mut:#a3a9bd;--blue:#8ea6ff;--blue2:#1b2245;--red:#ff7070;--ok:#5fd39a;--okbg:#123526;--kobg:#3a1518;--line:#2a3255;--grid:#151a30;--card:#141831}}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+button{font:inherit;color:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.top{background:var(--blue);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) max(4vw,16px) 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top b{font-family:Charter,Georgia,serif;font-size:20px;cursor:pointer}
+.top small{opacity:.85;font-size:14px}
+@media(prefers-color-scheme:dark){.top{background:#1a2a7a}}
+main{max-width:860px;margin:0 auto;padding:18px max(4vw,16px) calc(40px + env(safe-area-inset-bottom,0px))}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
+@media(prefers-color-scheme:dark){.btn{color:#0f1220}}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mut{color:var(--mut);font-size:14px}
+.big{font-family:Charter,Georgia,serif;font-size:44px;line-height:1;color:var(--blue);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dom{margin:22px 0 8px;font-size:22px}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);margin-bottom:6px;cursor:pointer;text-align:left;width:100%}
+.ch:hover{border-color:var(--blue)}
+.ch .bar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--grid);overflow:hidden;display:flex}
+.ch .bar i{display:block;height:100%}
+.ch b{font-weight:600}
+.pct{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mut);white-space:nowrap}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.prog{height:6px;background:var(--blue2);border-radius:99px;overflow:hidden;flex:1 1 140px}
+.prog i{display:block;height:100%;background:var(--blue)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--red);margin-bottom:6px}
+.q{font-size:19px;line-height:1.5;margin:4px 0 14px}
+.blank{display:inline-block;min-width:5em;border-bottom:2px solid var(--red);padding:0 4px}
+.blank.fill{border-bottom-color:var(--ok);color:var(--ok);font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:50px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:16px;line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--red);background:var(--kobg)}
+.vf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vf .opt{text-align:center;font-weight:700;font-size:18px}
+.corr{margin-top:14px;border-left:4px solid var(--red);background:var(--blue2);border-radius:0 10px 10px 0;padding:12px 14px}
+.corr b.v{display:block;margin-bottom:4px}
+.corr b.ok{color:var(--ok)}.corr b.ko{color:var(--red)}
+.katex{font-size:1.05em}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+.q,.corr,.opt{overflow-wrap:anywhere}
+.err{border-bottom:1px solid var(--line);padding:10px 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-weight:600}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:focus-visible,.opt:focus-visible,.ch:focus-visible,.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top"><b id="home">Agrég interne · écrit 2027</b><small id="cd"></small></header>
+<main id="app"><div class="panel"><h2>Chargement…</h2></div></main>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+{
+const ECRIT = new Date(2027, 0, 28);
+const INT = [0, 0, 1, 3, 7, 16, 35];
+const DOM = {algebre:"Algèbre et géométrie", analyse:"Analyse", probas:"Probabilités et statistique"};
+const TYP = {qcm:"QCM", vf:"Vrai ou faux ?", trou:"Énoncé à trous"};
+const $ = s => document.querySelector(s), app = $("#app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dayN = (d = new Date()) => Math.floor((d - d.getTimezoneOffset() * 60000) / 864e5);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const tex = el => { if (window.renderMathInElement) renderMathInElement(el, {delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], throwOnError:false}); };
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+
+const KEY = "agreg-ecrit-v1";
+let S = {q:{}, nouv:10};
+try { const r = JSON.parse(localStorage.getItem(KEY)); if (r && r.q) S = Object.assign(S, r); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+let CH = [], ALL = [], BYID = {};
+const stat = list => { let m = 0, v = 0, ok = 0, ko = 0; const t = dayN(); for (const it of list) { const s = S.q[it.id]; if (!s) continue; v++; if (s.b >= 3) m++; ok += s.ok; ko += s.ko; } return {n:list.length, vu:v, mai:m, taux: ok + ko ? Math.round(ok / (ok + ko) * 100) : null}; };
+const dueOf = list => { const t = dayN(); return list.filter(it => S.q[it.id] && S.q[it.id].d <= t); };
+
+/* ---------- accueil ---------- */
+function home() {
+  const t = dayN(), j = dayN(ECRIT) - t, due = dueOf(ALL), st = stat(ALL), errs = ALL.filter(it => S.q[it.id] && S.q[it.id].last === 0);
+  app.innerHTML = `<div class="panel"><div class="kpis"><div><div class="big">${Math.max(0, j)}</div><div class="mut">jours avant l'écrit</div></div><div><div class="big">${st.mai}</div><div class="mut">questions maîtrisées sur ${st.n}</div></div><div><div class="big">${st.taux ?? "–"}${st.taux !== null ? "<small style='font-size:.5em'>%</small>" : ""}</div><div class="mut">de bonnes réponses</div></div></div>
+  <div class="btns"><button class="btn" id="jour">Révision du jour · ${due.length} à revoir + ${S.nouv} nouvelles</button>${errs.length ? `<button class="btn ghost" id="errs">Refaire mes ${errs.length} erreurs</button>` : ""}</div></div>
+  ${Object.keys(DOM).map(d => `<h2 class="dom">${DOM[d]}</h2>${CH.filter(c => c.dom === d).map(c => { const s = stat(c.items);
+    return `<button class="ch" data-c="${c.id}"><b>${esc(c.titre)}</b><span class="pct">${s.mai}/${s.n} maîtrisées</span><span class="bar"><i style="width:${s.mai / s.n * 100}%;background:var(--ok)"></i><i style="width:${(s.vu - s.mai) / s.n * 100}%;background:var(--blue)"></i></span></button>`; }).join("")}`).join("")}
+  <p class="mut" style="margin-top:20px">Tes résultats restent sur cet appareil. Une question est « maîtrisée » quand tu l'as réussie deux fois de suite à quelques jours d'écart.</p>`;
+  $("#jour").onclick = () => { const fresh = shuffle(ALL.filter(it => !S.q[it.id])).slice(0, S.nouv); serie(shuffle(due.slice(0, 40)).concat(fresh), "Révision du jour"); };
+  if ($("#errs")) $("#errs").onclick = () => serie(shuffle(errs.slice()).slice(0, 20), "Mes erreurs");
+  app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => chapitre(b.dataset.c));
+  scrollTo(0, 0);
+}
+
+/* ---------- chapitre ---------- */
+function chapitre(id, typ = "tout") {
+  const c = CH.find(x => x.id === id), s = stat(c.items), n = {qcm:0, vf:0, trou:0}; c.items.forEach(it => n[it.t]++);
+  app.innerHTML = `<p><button class="btn ghost" id="back">← Chapitres</button></p><div class="panel"><div class="mut">${DOM[c.dom]}</div><h1>${esc(c.titre)}</h1>
+   <p>${c.items.length} questions : ${n.qcm} QCM, ${n.vf} vrai ou faux, ${n.trou} énoncés à trous. Déjà vues : ${s.vu}. Maîtrisées : ${s.mai}.${s.taux !== null ? ` Taux de réussite : ${s.taux} %.` : ""}</p>
+   <div class="seg">${[["tout", "Tout mélangé"], ["qcm", "QCM"], ["vf", "Vrai ou faux"], ["trou", "À trous"]].map(([v, l]) => `<button class="chip ${typ === v ? "on" : ""}" data-t="${v}">${l}</button>`).join("")}</div>
+   <div class="btns"><button class="btn" id="go">Série de 10 questions</button><button class="btn ghost" id="all">Tout le chapitre dans l'ordre</button></div></div>`;
+  $("#back").onclick = home;
+  app.querySelectorAll("[data-t]").forEach(b => b.onclick = () => chapitre(id, b.dataset.t));
+  const pool = c.items.filter(it => typ === "tout" || it.t === typ), t = dayN();
+  $("#go").onclick = () => {
+    const due = shuffle(pool.filter(it => S.q[it.id] && S.q[it.id].d <= t)), fresh = shuffle(pool.filter(it => !S.q[it.id])), rest = pool.filter(it => S.q[it.id] && S.q[it.id].d > t).sort((a, b) => S.q[a.id].b - S.q[b.id].b);
+    serie(due.concat(fresh, rest).slice(0, 10), c.titre, () => chapitre(id, typ));
+  };
+  $("#all").onclick = () => serie(pool.slice(), c.titre, () => chapitre(id, typ));
+  scrollTo(0, 0);
+}
+
+/* ---------- série de questions ---------- */
+let SE = null;
+function serie(list, titre, retour = home) {
+  if (!list.length) { app.innerHTML = `<div class="panel"><h2>Rien à revoir</h2><p>Tout est à jour ici. Reviens demain ou choisis un chapitre.</p><div class="btns"><button class="btn" id="b">Retour</button></div></div>`; $("#b").onclick = retour; return; }
+  SE = {list, i:0, ok:0, ko:[], titre, retour, rep:false};
+  question();
+}
+function question() {
+  const it = SE.list[SE.i], k = SE.i + 1, N = SE.list.length;
+  const ch = CH.find(c => it.id.startsWith(c.id + "-"));
+  let order = it.o ? shuffle(it.o.map((_, j) => j)) : null;
+  SE.order = order;
+  const qtxt = it.t === "trou" ? md(it.q).replace("___", `<span class="blank" id="blank">&nbsp;</span>`) : md(it.q);
+  app.innerHTML = `<div class="qhead"><button class="btn ghost" id="quit">✕</button><span class="mut">${esc(SE.titre)} · ${k}/${N}</span><div class="prog"><i style="width:${SE.i / N * 100}%"></i></div></div>
+  <div class="panel"><span class="tag">${TYP[it.t]}</span>${SE.titre !== ch.titre ? ` <span class="mut">· ${esc(ch.titre)}</span>` : ""}<div class="q" id="qq">${qtxt}</div>
+  ${it.t === "vf" ? `<div class="vf"><button class="opt" data-v="1">Vrai</button><button class="opt" data-v="0">Faux</button></div>` : `<div class="opts">${order.map(j => `<button class="opt" data-j="${j}">${md(it.o[j])}</button>`).join("")}</div>`}
+  <div id="corr"></div></div>`;
+  tex(app);
+  $("#quit").onclick = () => fin(true);
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => repondre(it, b));
+}
+function repondre(it, b) {
+  const t = dayN(), s = S.q[it.id] || {b:0, d:t, ok:0, ko:0};
+  let juste;
+  if (it.t === "vf") juste = (b.dataset.v === "1") === it.a;
+  else juste = +b.dataset.j === it.a;
+  app.querySelectorAll(".opt").forEach(x => { x.disabled = true;
+    const good = it.t === "vf" ? (x.dataset.v === "1") === it.a : +x.dataset.j === it.a;
+    if (good) x.classList.add("good"); else if (x === b) x.classList.add("bad"); });
+  if (it.t === "trou") { const bl = $("#blank"); bl.textContent = ""; bl.innerHTML = md(it.o[it.a]); bl.classList.add("fill"); }
+  if (juste) { s.ok++; s.b = Math.min(6, Math.max(1, s.b) + 1); s.d = t + INT[s.b]; SE.ok++; }
+  else { s.ko++; s.b = 1; s.d = t; SE.ko.push(it); }
+  s.last = juste ? 1 : 0; S.q[it.id] = s; save();
+  const last = SE.i === SE.list.length - 1;
+  $("#corr").innerHTML = `<div class="corr"><b class="v ${juste ? "ok" : "ko"}">${juste ? "Juste." : it.t === "vf" ? `Non : l'affirmation est ${it.a ? "vraie" : "fausse"}.` : "Non."}</b>${md(it.e)}</div>
+   <div class="btns"><button class="btn" id="nx">${last ? "Voir le bilan" : "Question suivante"}</button></div>`;
+  tex($("#corr")); if (it.t === "trou") tex($("#blank"));
+  $("#nx").onclick = () => { if (last) fin(); else { SE.i++; question(); } };
+  $("#nx").focus({preventScroll:true});
+  $("#corr").scrollIntoView({block:"nearest", behavior:"smooth"});
+}
+function fin(abandon) {
+  const n = abandon ? SE.i + (app.querySelector(".opt:disabled") ? 1 : 0) : SE.list.length;
+  if (!n) { SE.retour(); return; }
+  app.innerHTML = `<div class="panel"><h1>${SE.ok}/${n}</h1><p>${SE.ko.length ? "Relis les corrections de tes erreurs : elles reviendront dans les prochaines séries." : "Aucune erreur sur cette série."}</p>
+  ${SE.ko.map(it => `<div class="err"><span class="tag">${TYP[it.t]}</span><div>${md(it.q).replace("___", "<b>" + md(it.o ? it.o[it.a] : "") + "</b>")}</div>${it.t === "vf" ? `<div class="mut">Réponse : ${it.a ? "vrai" : "faux"}</div>` : it.t === "qcm" ? `<div class="mut">Réponse : ${md(it.o[it.a])}</div>` : ""}<div class="corr">${md(it.e)}</div></div>`).join("")}
+  <div class="btns"><button class="btn" id="b">Continuer</button>${SE.ko.length ? `<button class="btn ghost" id="re">Refaire mes erreurs</button>` : ""}</div></div>`;
+  tex(app); scrollTo(0, 0);
+  const ko = SE.ko.slice(), titre = SE.titre, retour = SE.retour;
+  $("#b").onclick = retour;
+  if ($("#re")) $("#re").onclick = () => serie(shuffle(ko), titre, retour);
+}
+
+$("#home").onclick = () => { SE = null; home(); };
+(async () => {
+  const j = dayN(ECRIT) - dayN(); $("#cd").textContent = j > 0 ? `J-${j} · 28 et 29 janvier` : "";
+  try { CH = await (await fetch("data/chapitres.json")).json(); }
+  catch (e) { app.innerHTML = `<div class="panel"><h2>Données introuvables</h2><p>Recharge la page avec une connexion internet.</p></div>`; return; }
+  for (const c of CH) for (const it of c.items) { ALL.push(it); BYID[it.id] = it; }
+  home();
+})();
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
