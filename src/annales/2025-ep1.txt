@@ -1,0 +1,244 @@
+# 2025 · Épreuve 1 | Matrices d'ordre fini | 25-ep1 | Questions 1 à 13, sur 44
+
+== Exercice préliminaire 1 : polynômes d'endomorphismes
+Dans cet exercice, $\K$ est un corps, $E$ un $\K$-espace vectoriel de dimension finie et $u$ un endomorphisme de $E$.
+
+Q: 1 | Le morphisme $\theta_u$
+N: Montrer qu'il existe un unique morphisme de $\K$-algèbres $\theta_u:\K[X]\to\mathrm{End}(E)$ envoyant $X$ sur $u$.
+C: Prends $P=3X^2+5X+2$. Si $\theta_u$ existe, il respecte les sommes, les produits par un scalaire et les produits. Donc $\theta_u(X^2)=\theta_u(X)\circ\theta_u(X)=u\circ u=u^2$, et $\theta_u(P)=3u^2+5u+2\,\mathrm{Id}_E$.
+On n'a eu aucun choix : c'est l'unicité. Et on a trouvé la formule : remplacer $X$ par $u$, et la constante $2$ par $2\,\mathrm{Id}_E$.
+L: Un morphisme de $\K$-algèbres $\theta:A\to B$ vérifie, pour tous $P,Q\in A$ et tout $\lambda\in\K$ :
+• $\theta(\lambda P+Q)=\lambda\theta(P)+\theta(Q)$ (linéarité) ;
+• $\theta(PQ)=\theta(P)\,\theta(Q)$ (ici le produit de $\mathrm{End}(E)$ est la composition $\circ$) ;
+• $\theta(1_A)=1_B$ (ici $\theta(1)=\mathrm{Id}_E$).
+On note $u^0=\mathrm{Id}_E$ et $u^{k+1}=u\circ u^k$.
+R: **Unicité.** Soit $\theta$ un morphisme de $\K$-algèbres tel que $\theta(X)=u$. Alors $\theta(1)=\mathrm{Id}_E=u^0$ et, comme $\theta$ respecte les produits, $\theta(X^k)=u^k$ pour tout $k\in\N$. Soit $P=\sum_{k=0}^n a_kX^k\in\K[X]$. Par linéarité, $\theta(P)=\sum_{k=0}^n a_ku^k$. La valeur de $\theta(P)$ est donc imposée : il existe au plus un tel morphisme.
+**Existence.** Pour $P=\sum_{k=0}^n a_kX^k$, posons $\theta_u(P)=\sum_{k=0}^n a_ku^k$. Ajouter des coefficients nuls à $P$ ne change pas cette somme, donc $\theta_u$ est bien définie. Vérifions les propriétés.
+• **Linéarité.** Soient $P=\sum_{k=0}^n a_kX^k$, $Q=\sum_{k=0}^n b_kX^k$ (quitte à compléter par des coefficients nuls) et $\lambda\in\K$. Alors $\theta_u(\lambda P+Q)=\sum_{k=0}^n(\lambda a_k+b_k)u^k=\lambda\sum_{k=0}^n a_ku^k+\sum_{k=0}^n b_ku^k=\lambda\theta_u(P)+\theta_u(Q)$.
+• **Produit.** Avec les mêmes notations, $PQ=\sum_{i=0}^n\sum_{j=0}^n a_ib_jX^{i+j}$. Par linéarité de $\theta_u$, puis parce que $u^{i+j}=u^i\circ u^j$ :
+$$\theta_u(PQ)=\sum_{i=0}^n\sum_{j=0}^n a_ib_j\,u^i\circ u^j=\Bigl(\sum_{i=0}^n a_iu^i\Bigr)\circ\Bigl(\sum_{j=0}^n b_ju^j\Bigr)=\theta_u(P)\circ\theta_u(Q).$$
+• **Unité.** $\theta_u(1)=u^0=\mathrm{Id}_E$.
+Enfin $\theta_u(X)=u$.
+**Conclusion.** Il existe un unique morphisme de $\K$-algèbres $\theta_u:\K[X]\to\mathrm{End}(E)$ tel que $\theta_u(X)=u$.
+J: Pour l'unicité, il faut partir de $\theta_u(X)=u$, et non de la formule $\theta_u(P)=P(u)$. La linéarité est rarement démontrée. Trop de composées d'endomorphismes sont confondues avec des produits. Le jury demande aussi de ne pas appeler $P$ et $P'$ deux polynômes quelconques : $P'$ désigne la dérivée.
+
+Q: 2 | $\theta_u$ n'est pas injectif
+N: Montrer que le morphisme $\theta_u$ n'est pas injectif.
+C: Si $\dim E=2$, alors $\mathrm{End}(E)$ est de dimension $4$. Les cinq endomorphismes $\mathrm{Id}_E,u,u^2,u^3,u^4$ vivent dans un espace de dimension $4$ : ils sont forcément liés. Une relation comme $u^2-3u+2\,\mathrm{Id}_E=0$ se lit $\theta_u(X^2-3X+2)=0$, avec un polynôme non nul.
+L: • Une application linéaire est injective si et seulement si son noyau est réduit à $\{0\}$.
+• Si $\dim E=n$, alors $\dim\mathrm{End}(E)=n^2$.
+• Dans un espace de dimension $d$, toute famille de $d+1$ vecteurs est liée.
+R: Notons $n=\dim E$. L'espace $\mathrm{End}(E)$ est de dimension $n^2$. La famille $(\mathrm{Id}_E,u,u^2,\dots,u^{n^2})$ compte $n^2+1$ éléments : elle est donc liée.
+Il existe donc des scalaires $a_0,\dots,a_{n^2}$ **non tous nuls** tels que $\sum_{k=0}^{n^2}a_ku^k=0$.
+Posons $P=\sum_{k=0}^{n^2}a_kX^k$. Alors $P\neq0$, car ses coefficients ne sont pas tous nuls, et $\theta_u(P)=\sum_{k=0}^{n^2}a_ku^k=0$.
+Donc $\mathrm{Ker}\,\theta_u\neq\{0\}$ : le morphisme $\theta_u$ n'est pas injectif.
+J: Ne pas se contenter d'endomorphismes particuliers ($u$ nilpotent, $u=\mathrm{Id}_E$). Ne pas dire que $u$ est « racine » de $P$. On parle du nombre d'éléments (cardinal) d'une famille, et de la dimension d'un espace : une famille n'a pas de dimension.
+
+Q: 3 | Le polynôme minimal
+N: En déduire l'existence d'un unique polynôme unitaire $\mu_u\in\K[X]$ tel que pour tout polynôme $P\in\K[X]$, $\theta_u(P)$ est l'endomorphisme nul de $E$ si et seulement si $\mu_u$ divise $P$.
+C: Prends $u=2\,\mathrm{Id}_E$, avec $E\neq\{0\}$. Alors $\theta_u(P)=P(2)\,\mathrm{Id}_E$, qui est nul exactement quand $P(2)=0$, c'est-à-dire quand $X-2$ divise $P$. Ici $\mu_u=X-2$. En général, on cherche un polynôme dont les multiples sont exactement les éléments de $\mathrm{Ker}\,\theta_u$.
+L: • Un idéal $I$ d'un anneau commutatif $A$ est un sous-groupe de $(A,+)$ tel que, pour tous $P\in I$ et $Q\in A$, $PQ\in I$. Le noyau d'un morphisme d'anneaux est un idéal.
+• $\K[X]$ est principal : tout idéal $I$ de $\K[X]$ est l'ensemble des multiples d'un polynôme $D$, noté $D\,\K[X]$.
+• Si $I\neq\{0\}$, il existe un unique générateur **unitaire** (coefficient dominant égal à $1$).
+R: L'application $\theta_u$ est un morphisme d'anneaux, donc $I=\mathrm{Ker}\,\theta_u$ est un idéal de $\K[X]$. D'après la question 2, $I\neq\{0\}$.
+**Existence.** L'anneau $\K[X]$ est principal, donc il existe $D\in\K[X]$ tel que $I=D\,\K[X]$. Comme $I\neq\{0\}$, $D\neq0$. En divisant $D$ par son coefficient dominant, ce qui ne change pas l'ensemble de ses multiples, on obtient un polynôme unitaire $\mu_u$ tel que $I=\mu_u\,\K[X]$. Alors, pour tout $P\in\K[X]$ : $\theta_u(P)=0\iff P\in I\iff\mu_u$ divise $P$.
+**Unicité.** Soit $\nu$ un polynôme unitaire vérifiant la même propriété. Comme $\nu$ divise $\nu$, $\theta_u(\nu)=0$, donc $\mu_u$ divise $\nu$. De même $\nu$ divise $\mu_u$. Ils sont donc égaux à une constante non nulle près et, comme ils sont tous deux unitaires, $\nu=\mu_u$.
+J: On peut citer directement que $\K[X]$ est principal : le redémontrer fait perdre du temps. En revanche, beaucoup ont oublié de préciser que l'idéal n'est **pas réduit au polynôme nul**, ce qui justifie l'existence du générateur unitaire.
+
+Q: 4 | Une base de $\K[u]$
+N: Soit $d$ le degré de $\mu_u$. Montrer que $(\mathrm{Id}_E,u,\dots,u^{d-1})$ est une base de $\K[u]$. (On rappelle que $\K[u]$ est l'image de $\theta_u$.)
+C: Si $\mu_u=X^2-3X+2$, alors $u^2=3u-2\,\mathrm{Id}_E$. Donc $u^3=3u^2-2u=3(3u-2\,\mathrm{Id}_E)-2u=7u-6\,\mathrm{Id}_E$. Toutes les puissances se ramènent à $\mathrm{Id}_E$ et $u$. C'est ce que fait la division euclidienne par $\mu_u$, en une seule fois.
+L: • Une base est une famille libre et génératrice.
+• Division euclidienne : si $B\neq0$, pour tout $P\in\K[X]$ il existe $Q,R\in\K[X]$ tels que $P=BQ+R$ et $\deg R<\deg B$.
+• Un multiple non nul de $\mu_u$ est de degré au moins $d$.
+R: On suppose $E\neq\{0\}$, donc $d\geq1$.
+**Les éléments sont dans $\K[u]$ :** pour tout $k$, $u^k=\theta_u(X^k)\in\K[u]$.
+**La famille est libre.** Soient $a_0,\dots,a_{d-1}\in\K$ tels que $\sum_{k=0}^{d-1}a_ku^k=0$. Posons $P=\sum_{k=0}^{d-1}a_kX^k$. Alors $\theta_u(P)=0$, donc $\mu_u$ divise $P$ (question 3). Or $\deg P<d=\deg\mu_u$, donc $P=0$, c'est-à-dire $a_0=\dots=a_{d-1}=0$.
+**La famille est génératrice.** Soit $v\in\K[u]$. Il existe $P\in\K[X]$ tel que $v=P(u)$. Écrivons la division euclidienne $P=\mu_uQ+R$ avec $\deg R<d$. Comme $\theta_u$ est un morphisme d'algèbres,
+$$v=P(u)=\mu_u(u)\circ Q(u)+R(u)=R(u),\quad\text{car }\mu_u(u)=0.$$
+Comme $\deg R\leq d-1$, $R(u)$ est une combinaison linéaire de $\mathrm{Id}_E,u,\dots,u^{d-1}$.
+**Conclusion.** $(\mathrm{Id}_E,u,\dots,u^{d-1})$ est une base de $\K[u]$, donc $\dim\K[u]=d$.
+J: La question a mis en valeur certains candidats, mais le jury relève de nombreux manques de précision dans le vocabulaire et les notations. Dans tout l'exercice, il reproche d'écrire $x$ à la place de $u$ : les éléments de $\K[u]$ sont des endomorphismes.
+
+== Exercice préliminaire 2 : l'indicatrice d'Euler
+Pour $n\in\N^*$, $\varphi(n)$ est le nombre d'entiers $k\in[\![1,n]\!]$ premiers avec $n$.
+
+Q: 5 | Inversibles de $\Z/n\Z$
+N: Soit $n$ un entier naturel non nul. Montrer que la valeur de $\varphi(n)$ est égale au nombre d'éléments inversibles de l'anneau $\Z/n\Z$.
+C: Pour $n=6$ : les entiers de $[\![1,6]\!]$ premiers avec $6$ sont $1$ et $5$. Dans $\Z/6\Z$, $\overline5\cdot\overline5=\overline{25}=\overline1$, donc $\overline5$ est inversible. Mais $\overline2\cdot\overline k$ vaut $\overline0$, $\overline2$ ou $\overline4$, jamais $\overline1$.
+L: • Théorème de Bézout : $k$ et $n$ sont premiers entre eux **si et seulement si** il existe $a,b\in\Z$ tels que $ak+bn=1$.
+• $\overline a=\overline b$ dans $\Z/n\Z$ si et seulement si $n$ divise $a-b$.
+R: Les classes $\overline1,\overline2,\dots,\overline n$ sont les $n$ éléments de $\Z/n\Z$, deux à deux distincts. Soit $k\in[\![1,n]\!]$. On a les équivalences :
+• $\overline k$ est inversible dans $\Z/n\Z$ ;
+• $\iff$ il existe $a\in\Z$ tel que $\overline a\,\overline k=\overline1$ ;
+• $\iff$ il existe $a\in\Z$ tel que $n$ divise $1-ak$ ;
+• $\iff$ il existe $a,b\in\Z$ tels que $ak+bn=1$ ;
+• $\iff$ $k$ et $n$ sont premiers entre eux (théorème de Bézout).
+Le nombre d'éléments inversibles de $\Z/n\Z$ est donc le nombre d'entiers $k\in[\![1,n]\!]$ premiers avec $n$, c'est-à-dire $\varphi(n)$.
+J: Trop de confusions entre $\Z$ et $\Z/n\Z$. Certains raisonnent par implication **sans traiter la réciproque**. Beaucoup ne précisent pas que les entiers considérés sont compris entre $1$ et $n$.
+
+Q: 6 | $\varphi(p^\alpha)$
+N: Montrer que si $p$ est un nombre premier et $\alpha\in\N^*$, alors $\varphi(p^\alpha)=p^\alpha-p^{\alpha-1}$.
+C: Pour $p^\alpha=9$ : de $1$ à $9$, les entiers **non** premiers avec $9$ sont $3,6,9$, les multiples de $3$. Il y en a $3$, donc $\varphi(9)=9-3=6$. L'idée : compter ceux qu'on enlève.
+L: Si $p$ est premier, un entier $k$ est soit divisible par $p$, soit premier avec $p$. Les diviseurs positifs de $p^\alpha$ sont $1,p,\dots,p^\alpha$.
+R: Soit $k\in[\![1,p^\alpha]\!]$. Le pgcd de $k$ et $p^\alpha$ divise $p^\alpha$, donc c'est une puissance de $p$. Il est différent de $1$ si et seulement si $p$ divise $k$. Ainsi, $k$ **n'est pas** premier avec $p^\alpha$ si et seulement si $p$ divise $k$.
+Les multiples de $p$ dans $[\![1,p^\alpha]\!]$ sont les $pm$ avec $1\leq m\leq p^{\alpha-1}$ : il y en a $p^{\alpha-1}$.
+Parmi les $p^\alpha$ entiers de $[\![1,p^\alpha]\!]$, il y en a donc $p^\alpha-p^{\alpha-1}$ premiers avec $p^\alpha$ : $\varphi(p^\alpha)=p^\alpha-p^{\alpha-1}$.
+J: Une récurrence sur $\alpha$ est une mauvaise idée. Certains peinent à identifier les entiers qui ne sont pas premiers avec $p^\alpha$ : c'est le cœur de la question.
+
+Q: 7 | L'inéquation $\varphi(n)\leq2$
+N: Dans $\N^*$, résoudre l'inéquation $\varphi(n)\leq2$. Indication : on pourra décomposer $n$ en produit de nombres premiers ; si $m$ et $n$ sont premiers entre eux, $\varphi(mn)=\varphi(m)\varphi(n)$.
+C: Si $5$ divise $n$, par exemple $n=10$, alors $\varphi(10)=\varphi(5)\varphi(2)=4>2$. Un facteur premier trop grand est impossible. Il ne reste que $2$ et $3$, et on fait les cas.
+L: Si $n=p_1^{\alpha_1}\cdots p_r^{\alpha_r}$ (les $p_i$ premiers deux à deux distincts, $\alpha_i\geq1$), alors $\varphi(n)=\prod_{i=1}^r p_i^{\alpha_i-1}(p_i-1)$.
+R: **Analyse.** Soit $n\in\N^*$ tel que $\varphi(n)\leq2$. Soit $p$ un diviseur premier de $n$ : $n=p^\alpha m$ avec $\alpha\geq1$ et $p$ premier avec $m$. Alors $\varphi(n)=p^{\alpha-1}(p-1)\varphi(m)\geq p-1$. Donc $p-1\leq2$, soit $p\in\{2,3\}$.
+Ainsi $n=2^\alpha3^\beta$ avec $\alpha,\beta\in\N$. Quatre cas :
+• $\alpha=\beta=0$ : $n=1$.
+• $\alpha\geq1$, $\beta=0$ : $\varphi(n)=2^{\alpha-1}\leq2$, donc $\alpha\leq2$ et $n\in\{2,4\}$.
+• $\alpha=0$, $\beta\geq1$ : $\varphi(n)=2\cdot3^{\beta-1}\leq2$, donc $\beta=1$ et $n=3$.
+• $\alpha\geq1$, $\beta\geq1$ : $\varphi(n)=2^{\alpha-1}\cdot2\cdot3^{\beta-1}\leq2$, donc $\alpha=\beta=1$ et $n=6$.
+**Synthèse.** $\varphi(1)=1$, $\varphi(2)=1$, $\varphi(3)=2$, $\varphi(4)=2$, $\varphi(6)=2$ : ces entiers conviennent.
+**Conclusion.** L'ensemble des solutions est $\{1,2,3,4,6\}$.
+J: Question souvent traitée, mais peu réussie.
+S: Trois oublis possibles : le cas $n=1$, la justification qu'il n'y a pas d'autre facteur premier que $2$ et $3$, et la vérification finale.
+
+== Première partie : décomposition de $X^n-1$
+$n$ est un entier naturel non nul et $\omega_n=e^{2i\pi/n}$. On note $\mathbb U_n$ le groupe des racines $n$-ièmes de l'unité.
+
+Q: 8 | Dans $\C[X]$
+N: Dans $\C[X]$, exprimer à l'aide de $\omega_n$ la décomposition du polynôme $X^n-1$ en facteurs irréductibles. En déduire que $X^n-1$ est à racines simples dans $\C$.
+C: Pour $n=4$, $\omega_4=i$, et $i^0=1$, $i^1=i$, $i^2=-1$, $i^3=-i$. Donc $X^4-1=(X-1)(X-i)(X+1)(X+i)$.
+L: • Un polynôme de degré $n\geq1$ a au plus $n$ racines.
+• $e^{ia}=e^{ib}\iff a-b\in2\pi\Z$.
+• Les irréductibles de $\C[X]$ sont les polynômes de degré $1$.
+R: Pour $k\in[\![0,n-1]\!]$, $(\omega_n^k)^n=e^{2ik\pi}=1$, donc $\omega_n^k$ est racine de $X^n-1$.
+Ces $n$ nombres sont **deux à deux distincts** : si $0\leq k\leq l\leq n-1$ et $\omega_n^k=\omega_n^l$, alors $e^{2i(l-k)\pi/n}=1$, donc $n$ divise $l-k$. Or $0\leq l-k\leq n-1$, donc $l=k$.
+Le polynôme $X^n-1$ est de degré $n$ : il a donc exactement ces $n$ racines et, comme il est unitaire,
+$$X^n-1=\prod_{k=0}^{n-1}(X-\omega_n^k).$$
+C'est la décomposition en irréductibles, car les facteurs sont de degré $1$. Comme les $\omega_n^k$ sont deux à deux distincts, toutes les racines sont simples.
+J: Tous ne pensent pas à montrer que les racines sont **deux à deux distinctes**. Certains confondent l'indéterminée $X$ avec une variable, ou $\omega_k$ avec $\omega_n^k$. La notation $\omega_n$ est fixée par l'énoncé : ne pas la réutiliser pour autre chose.
+
+Q: 9.a | Racines réelles de l'unité
+N: Quelles sont, en fonction de $n$, les racines $n$-ièmes de l'unité appartenant à $\R$ ?
+C: $n=3$ : $x^3=1$ avec $x$ réel donne seulement $x=1$. $n=4$ : $x=1$ et $x=-1$ conviennent.
+L: Si $z^n=1$, alors $|z|^n=1$ avec $|z|\geq0$, donc $|z|=1$.
+R: Soit $x\in\R$ tel que $x^n=1$. Alors $|x|^n=1$ et $|x|\geq0$, donc $|x|=1$, soit $x=1$ ou $x=-1$.
+Réciproquement, $1^n=1$ pour tout $n$, et $(-1)^n=1$ si et seulement si $n$ est pair.
+**Conclusion.** Si $n$ est pair, les racines $n$-ièmes réelles de l'unité sont $1$ et $-1$. Si $n$ est impair, il n'y a que $1$.
+J: Un argument géométrique peut suffire. Attention aux arguments des complexes : $e^{i\theta}=e^{i\theta'}$ n'entraîne pas $\theta=\theta'$, seulement $\theta-\theta'\in2\pi\Z$.
+
+Q: 9.b | Un irréductible de degré 2
+N: Soit $\theta$ un réel non nul qui n'est pas de la forme $m\pi$ avec $m\in\Z$. Justifier que le polynôme de $\C[X]$ de degré $2$ donné par $P_\theta=(X-e^{i\theta})(X-e^{-i\theta})$ est un polynôme de $\R[X]$ qui est irréductible, dont on donnera les coefficients.
+C: Pour $\theta=\frac{2\pi}3$ : $P_\theta=X^2-2\cos\left(\frac{2\pi}3\right)X+1=X^2+X+1$, de discriminant $-3<0$.
+L: • $e^{i\theta}+e^{-i\theta}=2\cos\theta$ et $e^{i\theta}e^{-i\theta}=1$.
+• Un polynôme de $\R[X]$ de degré $2$ **ou** $3$ est irréductible si et seulement s'il n'a pas de racine réelle. C'est faux à partir du degré $4$ : $(X^2+1)^2$ n'a pas de racine réelle.
+R: En développant, $P_\theta=X^2-(e^{i\theta}+e^{-i\theta})X+e^{i\theta}e^{-i\theta}=X^2-2\cos(\theta)X+1$. Ses coefficients $1$, $-2\cos\theta$ et $1$ sont réels, donc $P_\theta\in\R[X]$.
+Ses racines dans $\C$ sont $e^{i\theta}$ et $e^{-i\theta}$, de parties imaginaires $\sin\theta$ et $-\sin\theta$. Comme $\theta\notin\pi\Z$, $\sin\theta\neq0$ : ces racines ne sont pas réelles.
+Supposons $P_\theta=AB$ avec $A,B\in\R[X]$ non constants. Comme $\deg P_\theta=2$, $A$ et $B$ sont de degré $1$, donc $A$ a une racine réelle, qui est racine de $P_\theta$ : contradiction.
+Donc $P_\theta=X^2-2\cos(\theta)X+1$ est irréductible dans $\R[X]$.
+J: L'absence de racine réelle ne suffit pas : il faut **un argument sur le degré**. Et « complexe » ne signifie pas « non réel ».
+
+Q: 9.c | Dans $\R[X]$
+N: En fonction de $n$, donner la décomposition en facteurs irréductibles du polynôme $X^n-1$ dans $\R[X]$.
+C: $n=4$ : $(X-1)(X+1)$ pour les racines réelles, puis on regroupe $i$ et $-i$ : $(X-i)(X+i)=X^2+1$. Donc $X^4-1=(X-1)(X+1)(X^2+1)$.
+L: Le conjugué de $\omega_n^k$ est $\omega_n^{-k}=\omega_n^{n-k}$ : les racines non réelles vont par deux, $k$ avec $n-k$.
+R: On part de $X^n-1=\prod_{k=0}^{n-1}(X-\omega_n^k)$ et on regroupe $k$ et $n-k$. Pour $1\leq k<\frac n2$, posons $\theta_k=\frac{2k\pi}n\in\,]0,\pi[$. D'après 9.b, $(X-\omega_n^k)(X-\omega_n^{n-k})=X^2-2\cos\left(\frac{2k\pi}n\right)X+1$ est irréductible dans $\R[X]$.
+**Si $n$ est impair**, la seule racine réelle est $1$ ($k=0$) et
+$$X^n-1=(X-1)\prod_{k=1}^{(n-1)/2}\left(X^2-2\cos\left(\tfrac{2k\pi}n\right)X+1\right).$$
+**Si $n$ est pair**, les racines réelles sont $1$ ($k=0$) et $-1$ ($k=\frac n2$), et
+$$X^n-1=(X-1)(X+1)\prod_{k=1}^{n/2-1}\left(X^2-2\cos\left(\tfrac{2k\pi}n\right)X+1\right).$$
+Un produit vide vaut $1$ (cas $n=1$ et $n=2$). Les facteurs de degré $1$ sont irréductibles, les autres aussi d'après 9.b.
+J: Trop de candidats mettent seulement $X-1$ en facteur de $X^{n-1}+X^{n-2}+\dots+1$ : ce n'est pas une décomposition en irréductibles.
+
+Q: 10.a | Racines primitives
+N: Soit $m\in\N^*$. Démontrer que $\omega_n^m$ est une racine primitive $n$-ième de l'unité si et seulement si $m$ et $n$ sont premiers entre eux.
+C: $n=6$, $m=2$ : les puissances de $\omega_6^2$ sont $1,\omega_6^2,\omega_6^4$, puis on revient à $1$. On n'obtient que $3$ racines sur $6$. Avec $m=5$, on les obtient toutes.
+L: • $z$ est une racine primitive $n$-ième si $z$ engendre $\mathbb U_n$, c'est-à-dire $\mathbb U_n=\{z^k,\ k\in\Z\}$.
+• $\omega_n^a=\omega_n^b\iff n$ divise $a-b$.
+• Théorème de Bézout.
+R: Le groupe $\mathbb U_n$ est engendré par $\omega_n$. Donc $\omega_n^m$ engendre $\mathbb U_n$ si et seulement si $\omega_n$ est une puissance de $\omega_n^m$ (si $\omega_n\in\langle\omega_n^m\rangle$, alors $\mathbb U_n=\langle\omega_n\rangle\subset\langle\omega_n^m\rangle\subset\mathbb U_n$ ; la réciproque est immédiate). On a donc les équivalences :
+• $\omega_n^m$ est une racine primitive $n$-ième ;
+• $\iff$ il existe $k\in\Z$ tel que $\omega_n^{mk}=\omega_n$ ;
+• $\iff$ il existe $k\in\Z$ tel que $n$ divise $1-mk$ ;
+• $\iff$ il existe $k,l\in\Z$ tels que $mk+nl=1$ ;
+• $\iff$ $m$ et $n$ sont premiers entre eux (théorème de Bézout).
+J: Ne pas confondre « premiers entre eux » et « aucun ne divise l'autre » : $6$ et $9$ ne sont pas premiers entre eux, et pourtant aucun ne divise l'autre.
+
+Q: 10.b | Combien de racines primitives ?
+N: Montrer que le nombre de racines primitives $n$-ièmes de l'unité est $\varphi(n)$.
+C: $n=6$ : seuls $m=1$ et $m=5$ conviennent dans $[\![1,6]\!]$, donc $2=\varphi(6)$ racines primitives.
+L: L'application $m\mapsto\omega_n^m$ est une bijection de $[\![1,n]\!]$ sur $\mathbb U_n$.
+R: D'après la question 8, et comme $\omega_n^n=\omega_n^0$, l'application $m\mapsto\omega_n^m$ est une bijection de $[\![1,n]\!]$ sur $\mathbb U_n$.
+D'après 10.a, $\omega_n^m$ est primitive si et seulement si $m$ est premier avec $n$. Les racines primitives $n$-ièmes sont donc en bijection avec les entiers $m\in[\![1,n]\!]$ premiers avec $n$ : il y en a $\varphi(n)$.
+S: Écris bien « bijection » : sans elle, deux valeurs de $m$ pourraient donner la même racine et le comptage serait faux.
+
+Q: 11.a | $X^n-1$ et les polynômes cyclotomiques
+N: On note $\Phi_n=\prod_{1\leq m\leq n,\ m\wedge n=1}(X-\omega_n^m)$. Justifier que $\mathbb U_n=\bigcup_{d\mid n}A_d$, où $A_d$ désigne l'ensemble des racines primitives $d$-ièmes de l'unité. Montrer que cette union est disjointe. En déduire que $X^n-1=\prod_{d\mid n}\Phi_d$.
+C: $n=4$ : $1$ est d'ordre $1$, $-1$ d'ordre $2$, $i$ et $-i$ d'ordre $4$. On range les racines selon leur ordre : $A_1=\{1\}$, $A_2=\{-1\}$, $A_4=\{i,-i\}$.
+L: • L'ordre de $z$ est le plus petit entier $d\geq1$ tel que $z^d=1$.
+• Théorème de Lagrange : dans un groupe fini, l'ordre d'un élément divise le cardinal du groupe.
+• $z\in A_d$ signifie que $z$ engendre $\mathbb U_d$, c'est-à-dire que $z$ est d'ordre $d$.
+R: Remarquons que $A_d$ est l'ensemble des complexes d'ordre $d$ dans $\C^*$. En effet, si $z$ engendre $\mathbb U_d$, il est d'ordre $d$. Réciproquement, si $z$ est d'ordre $d$, alors $z\in\mathbb U_d$ et $\langle z\rangle$ a $d$ éléments, donc $\langle z\rangle=\mathbb U_d$.
+**Égalité.** Soit $z\in\mathbb U_n$ et $d$ son ordre. D'après le **théorème de Lagrange** dans le groupe $\mathbb U_n$ de cardinal $n$, $d$ divise $n$. Donc $z\in A_d$ avec $d\mid n$. Réciproquement, si $z\in A_d$ avec $n=dm$, alors $z^n=(z^d)^m=1$, donc $z\in\mathbb U_n$.
+**Union disjointe.** Un élément a un seul ordre : si $z\in A_d\cap A_{d'}$, alors $d=d'$.
+**Produit.** D'après 10.a, $\Phi_d=\prod_{z\in A_d}(X-z)$. Avec la question 8, et en regroupant les racines selon leur ordre,
+$$X^n-1=\prod_{z\in\mathbb U_n}(X-z)=\prod_{d\mid n}\prod_{z\in A_d}(X-z)=\prod_{d\mid n}\Phi_d.$$
+J: Le théorème de Lagrange est méconnu et rarement **cité** quand il est utilisé. Et ne pas être premier avec $n$ ne signifie pas diviser $n$.
+
+Q: 11.b | Les six premiers
+N: Déterminer $\Phi_n$ pour $1\leq n\leq6$.
+C: Pour $n$ premier, les diviseurs de $n$ sont $1$ et $n$, donc $X^n-1=\Phi_1\Phi_n=(X-1)\Phi_n$.
+L: $X^n-1=(X-1)(X^{n-1}+\dots+X+1)$.
+R: • $\Phi_1=X-1$.
+• Pour $n=p$ premier, $X^p-1=\Phi_1\Phi_p$, donc $\Phi_p=X^{p-1}+\dots+X+1$. Ainsi $\Phi_2=X+1$, $\Phi_3=X^2+X+1$ et $\Phi_5=X^4+X^3+X^2+X+1$.
+• $X^4-1=\Phi_1\Phi_2\Phi_4=(X^2-1)\Phi_4$, donc $\Phi_4=X^2+1$.
+• $X^6-1=\Phi_1\Phi_2\Phi_3\Phi_6$ et $\Phi_1\Phi_3=X^3-1$, donc $X^3+1=(X+1)\Phi_6$ et $\Phi_6=X^2-X+1$.
+S: Contrôle avec $\deg\Phi_n=\varphi(n)$ : les degrés sont $1,1,2,2,4,2$. Ce contrôle montre une coquille du corrigé officiel, qui écrit $\Phi_5$ avec un terme $X^5$.
+
+Q: 11.c | Division euclidienne dans $\Z[X]$
+N: Soit $B\in\Z[X]$ un polynôme unitaire et $A\in\Z[X]$. Montrer qu'il existe $Q,R\in\Z[X]$ tels que $A=BQ+R$ avec $\deg R<\deg B$ ou $R=0$. Indication : on pourra faire une preuve par récurrence sur le degré de $A$.
+C: $A=3X^2+1$ et $B=X-2$. On supprime le terme dominant : $A-3X\,B=6X+1$, de degré plus petit. Puis $6X+1-6B=13$. Donc $A=(3X+6)B+13$. Comme $B$ est unitaire, on n'a jamais divisé : tout reste entier.
+L: Récurrence forte : on suppose la propriété vraie pour **tous** les degrés strictement inférieurs, pas seulement pour le précédent.
+R: Notons $m=\deg B$. Pour $n\in\N$, soit $H_n$ : « pour tout $A\in\Z[X]$ nul ou de degré strictement inférieur à $n$, il existe $Q,R\in\Z[X]$ tels que $A=BQ+R$ et ($R=0$ ou $\deg R<m$) ». Montrons que $H_n$ est vraie pour tout $n\geq m$.
+**Initialisation.** Pour $n=m$ : si $A=0$ ou $\deg A<m$, alors $Q=0$ et $R=A$ conviennent.
+**Hérédité.** Soit $n\geq m$ tel que $H_n$ soit vraie. Soit $A\in\Z[X]$ nul ou de degré strictement inférieur à $n+1$. Si $A=0$ ou $\deg A<n$, $H_n$ conclut. Sinon $\deg A=n$ ; notons $a\in\Z^*$ son coefficient dominant et posons
+$$A_1=A-aX^{n-m}B.$$
+Comme $n\geq m$ et que $a$ et les coefficients de $B$ sont entiers, $A_1\in\Z[X]$. Comme $B$ est **unitaire**, $aX^{n-m}B$ a pour terme dominant $aX^n$, le même que $A$. Donc $A_1=0$ ou $\deg A_1<n$. D'après $H_n$, il existe $Q_1,R\in\Z[X]$ tels que $A_1=BQ_1+R$ et ($R=0$ ou $\deg R<m$). Alors
+$$A=B\left(Q_1+aX^{n-m}\right)+R,$$
+et $Q=Q_1+aX^{n-m}\in\Z[X]$ : $H_{n+1}$ est vraie.
+**Conclusion.** Par récurrence, $H_n$ est vraie pour tout $n\geq m$. Tout $A\in\Z[X]$ relève de l'une de ces propriétés, d'où le résultat.
+J: Cette question a distingué les très bons candidats. La récurrence doit commencer par **l'énoncé exact de la propriété, avec ses quantificateurs**. Il fallait une récurrence forte, car rien ne dit que $A-a_nX^{n-m}B$ est exactement de degré $n-1$. Ici, écrire « de degré strictement inférieur à $n$ » dans $H_n$ joue ce rôle.
+
+Q: 11.d | $\Phi_n$ est à coefficients entiers
+N: En déduire que pour tout $n\in\N^*$, $\Phi_n\in\Z[X]$.
+C: $\Phi_6$ est le quotient de $X^6-1$ par $\Phi_1\Phi_2\Phi_3$. Si $\Phi_1,\Phi_2,\Phi_3$ sont à coefficients entiers et unitaires, la division tombe juste **dans $\Z[X]$**.
+L: Unicité de la division euclidienne dans $\C[X]$ : si $BQ_1+R_1=BQ_2+R_2$ avec $\deg R_1,\deg R_2<\deg B$, alors $Q_1=Q_2$ et $R_1=R_2$.
+R: Récurrence forte sur $n\in\N^*$. Soit $\mathcal P(n)$ : « $\Phi_n\in\Z[X]$ ».
+**Initialisation.** $\Phi_1=X-1\in\Z[X]$.
+**Hérédité.** Soit $n\geq2$. Supposons $\Phi_d\in\Z[X]$ pour tout $d\in[\![1,n-1]\!]$. Posons $P=\prod_{d\mid n,\ d\neq n}\Phi_d$. C'est un produit de polynômes unitaires de $\Z[X]$, donc $P\in\Z[X]$ et $P$ est unitaire. D'après 11.a, $X^n-1=P\,\Phi_n$.
+D'après 11.c, il existe $Q,R\in\Z[X]$ tels que $X^n-1=PQ+R$ et ($R=0$ ou $\deg R<\deg P$).
+Dans $\C[X]$, $X^n-1=P\,\Phi_n+0$ et $X^n-1=PQ+R$ sont deux divisions euclidiennes par $P$. Par unicité, $\Phi_n=Q$. Donc $\Phi_n\in\Z[X]$.
+**Conclusion.** Pour tout $n\in\N^*$, $\Phi_n\in\Z[X]$.
+S: Précise que $P$ est **unitaire** : c'est l'hypothèse de 11.c, et sans elle la question précédente ne s'applique pas.
+
+== Deuxième partie : un lemme sur les matrices d'ordre fini
+$\K=\Q$, $\R$ ou $\C$. La matrice $A\in GL_k(\K)$ est d'ordre fini $r$ : $r$ est le plus petit entier $\geq1$ tel que $A^r=I_k$.
+
+Q: 12 | $A$ est diagonalisable sur $\C$
+N: Montrer que $A$ est diagonalisable sur $\C$ et que ses valeurs propres sont des racines de l'unité.
+C: $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ vérifie $A^2=-I_2$, donc $A^4=I_2$. Le polynôme $X^4-1=(X-1)(X+1)(X-i)(X+i)$ annule $A$ et ses racines sont simples. Les valeurs propres de $A$ sont $i$ et $-i$ : **des** racines de $X^4-1$, pas toutes.
+L: • $A$ est diagonalisable sur $\C$ si et seulement s'il existe un polynôme annulateur de $A$ **scindé à racines simples** dans $\C[X]$.
+• Si $P(A)=0$, toute valeur propre de $A$ est racine de $P$.
+R: Comme $A^r=I_k$, le polynôme $P=X^r-1$ est annulateur de $A$. D'après la question 8, $P$ est scindé à racines simples dans $\C[X]$. Donc $A$ est diagonalisable sur $\C$.
+Soit $\lambda\in\C$ une valeur propre de $A$ et $x\neq0$ un vecteur propre associé. Alors $x=A^rx=\lambda^rx$, donc $(\lambda^r-1)x=0$ et, comme $x\neq0$, $\lambda^r=1$. Les valeurs propres de $A$ sont donc des racines $r$-ièmes de l'unité.
+J: Trop de candidats ignorent le théorème, ou affirment que $X^r-1$ est le polynôme caractéristique ou minimal de $A$ : c'est seulement un polynôme **annulateur**. Dire « des racines de l'unité », pas « les racines ». Un polynôme est toujours scindé sur $\C$, mais pas toujours à racines simples. Ne pas confondre diagonalisable et inversible.
+
+Q: 13 | Forme du polynôme minimal
+N: Montrer que le polynôme minimal $\mu_A$ de $A$ s'écrit sous la forme $\mu_A=P_1\cdots P_q$, où les $P_j$ sont des polynômes irréductibles unitaires de $\K[X]$ deux à deux distincts.
+C: Sur $\Q$, $X^4-1=(X-1)(X+1)(X^2+1)$ : aucun facteur n'est répété. Un diviseur de ce polynôme ne peut pas non plus avoir de facteur répété.
+L: • Tout polynôme non constant unitaire de $\K[X]$ est produit d'irréductibles unitaires.
+• $\mu_A$ divise tout polynôme annulateur de $A$.
+R: Comme $A^r=I_k$, $X^r-1$ annule $A$, donc $\mu_A$ divise $X^r-1$ dans $\K[X]$.
+Le polynôme $\mu_A$ est unitaire et non constant : il s'écrit $\mu_A=P_1\cdots P_q$ avec $P_1,\dots,P_q$ irréductibles unitaires dans $\K[X]$. Montrons qu'ils sont deux à deux distincts.
+Supposons par l'absurde que $P_i=P_j$ avec $i\neq j$. Alors $P_i^2$ divise $\mu_A$, donc $P_i^2$ divise $X^r-1$. Comme $P_i$ n'est pas constant, il a une racine $z\in\C$ (théorème de d'Alembert-Gauss). Alors $(X-z)^2$ divise $X^r-1$ dans $\C[X]$ : $z$ est une racine au moins double de $X^r-1$. C'est absurde, car $X^r-1$ est à racines simples dans $\C$ (question 8).
+Donc $P_1,\dots,P_q$ sont deux à deux distincts.
+S: Précise où tu travailles : la factorisation est dans $\K[X]$, mais la contradiction s'obtient dans $\C[X]$.

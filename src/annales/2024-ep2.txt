@@ -1,0 +1,368 @@
+# 2024 · Épreuve 2 | Collectionneur, fonction Γ, loi de Gumbel | 24-ep2 | Exercices et résultats préliminaires (questions 1 à 26)
+
+== Exercice 1 : une équation fonctionnelle
+On cherche les fonctions $f:\R\to\R$ continues telles que, pour tout $x\in\R$, $f(x)=\dfrac x2+\displaystyle\int_0^x(x-t)f(-t)\,\mathrm dt$. $\quad(1)$
+
+Q: 1 | Partie paire, partie impaire
+N: Montrer que toute fonction $f$ définie sur $\R$ et à valeurs réelles se décompose de manière unique en somme d'une fonction paire $P(f)$ et d'une fonction impaire $I(f)$.
+C: Pour $f(x)=e^x$, on cherche $e^x=p(x)+i(x)$. En changeant $x$ en $-x$ : $e^{-x}=p(x)-i(x)$. On additionne : $p(x)=\frac{e^x+e^{-x}}2$. On soustrait : $i(x)=\frac{e^x-e^{-x}}2$.
+L: Analyse-synthèse. Analyse : si une solution existe, elle vaut forcément ceci (unicité). Synthèse : on vérifie que ceci convient (existence).
+R: Soit $f:\R\to\R$.
+**Analyse (unicité).** Supposons $f=p+i$ avec $p$ paire et $i$ impaire. Pour tout $x\in\R$, $f(x)=p(x)+i(x)$ et $f(-x)=p(x)-i(x)$. En additionnant et en soustrayant,
+$$p(x)=\frac{f(x)+f(-x)}2,\qquad i(x)=\frac{f(x)-f(-x)}2.$$
+Il y a donc au plus une décomposition.
+**Synthèse (existence).** Définissons $p$ et $i$ par ces formules. Pour tout $x\in\R$, $p(-x)=\frac{f(-x)+f(x)}2=p(x)$, donc $p$ est paire ; $i(-x)=\frac{f(-x)-f(x)}2=-i(x)$, donc $i$ est impaire ; et $p(x)+i(x)=f(x)$.
+**Conclusion.** $f$ s'écrit de manière unique $f=P(f)+I(f)$, avec $P(f)(x)=\frac{f(x)+f(-x)}2$ et $I(f)(x)=\frac{f(x)-f(-x)}2$.
+J: Certains ont perdu du temps à prouver l'unicité une seconde fois, alors que l'analyse-synthèse la donne déjà.
+
+Q: 2 | Dériver $P(f)$ et $I(f)$
+N: Soit $f$ une fonction dérivable définie sur $\R$ et à valeurs réelles. Montrer que $P(f)$ et $I(f)$ sont dérivables sur $\R$ et exprimer $P(f)'$ et $I(f)'$ à l'aide de $f'$.
+C: La dérivée de $x\mapsto f(-x)$ est $x\mapsto-f'(-x)$ : le signe moins vient de la dérivée de $x\mapsto-x$. Contrôle avec $f(x)=x^2$ : $f(-x)=x^2$ a pour dérivée $2x$, et $-f'(-x)=-(-2x)=2x$.
+L: Si $g$ est dérivable sur $\R$ à valeurs dans $\R$ et $f$ dérivable sur $\R$, alors $f\circ g$ est dérivable et $(f\circ g)'=g'\times(f'\circ g)$.
+R: La fonction $s:x\mapsto-x$ est dérivable sur $\R$, à valeurs dans $\R$, et $f$ est dérivable sur $\R$. Par composition, $f\circ s:x\mapsto f(-x)$ est dérivable sur $\R$, de dérivée $x\mapsto-f'(-x)$.
+$P(f)=\frac12(f+f\circ s)$ et $I(f)=\frac12(f-f\circ s)$ sont des combinaisons linéaires de fonctions dérivables, donc elles sont dérivables sur $\R$ et, pour tout $x\in\R$,
+$$P(f)'(x)=\frac{f'(x)-f'(-x)}2,\qquad I(f)'(x)=\frac{f'(x)+f'(-x)}2.$$
+Autrement dit, $P(f)'=I(f')$ et $I(f)'=P(f')$.
+J: Un minimum de rigueur est attendu sur la dérivabilité : citer les fonctions et l'enchaînement des opérations (composition, puis combinaison linéaire). L'écriture $P'(f)$ n'a pas de sens.
+
+Q: 3.a | $f$ est de classe $C^1$
+N: Soit $f$ une fonction continue sur $\R$ à valeurs réelles et qui vérifie l'équation (1). Montrer que $f$ est de classe $C^1$ sur $\R$ et donner une expression de $f'$.
+C: Le problème : $x$ est à la fois dans la borne et sous l'intégrale. On le sort : $\int_0^x(x-t)g(t)\,\mathrm dt=x\int_0^xg(t)\,\mathrm dt-\int_0^xt\,g(t)\,\mathrm dt$. Il ne reste que des primitives.
+L: Théorème fondamental : si $h$ est continue sur $\R$, $x\mapsto\int_0^xh(t)\,\mathrm dt$ est de classe $C^1$ sur $\R$, de dérivée $h$.
+R: Soit $x\in\R$. Par linéarité de l'intégrale, $x$ ne dépendant pas de $t$,
+$$f(x)=\frac x2+x\int_0^xf(-t)\,\mathrm dt-\int_0^xt\,f(-t)\,\mathrm dt.$$
+Les fonctions $t\mapsto f(-t)$ et $t\mapsto t\,f(-t)$ sont **continues** sur $\R$, car $f$ l'est. D'après le théorème fondamental de l'analyse, $x\mapsto\int_0^xf(-t)\,\mathrm dt$ et $x\mapsto\int_0^xt\,f(-t)\,\mathrm dt$ sont de classe $C^1$ sur $\R$, de dérivées $x\mapsto f(-x)$ et $x\mapsto x\,f(-x)$.
+Par produit et somme, $f$ est de classe $C^1$ sur $\R$ et, pour tout $x\in\R$,
+$$f'(x)=\frac12+\int_0^xf(-t)\,\mathrm dt+x\,f(-x)-x\,f(-x)=\frac12+\int_0^xf(-t)\,\mathrm dt.$$
+J: Beaucoup ont essayé, en vain, le théorème de dérivation **sous** le signe intégral. La variable est à la fois dans la borne et dans l'intégrande : il faut développer avant de dériver. Un changement de variable n'était pas utile.
+
+Q: 3.b | $f'$ est de classe $C^1$
+N: Montrer que $f'$ est de classe $C^1$ sur $\R$ et donner une expression de $f''$.
+C: $f'(x)=\frac12+\int_0^xf(-t)\,\mathrm dt$ : une constante plus une primitive de $t\mapsto f(-t)$.
+L: Le même théorème fondamental de l'analyse.
+R: D'après 3.a, pour tout $x\in\R$, $f'(x)=\frac12+\int_0^xf(-t)\,\mathrm dt$. Comme $t\mapsto f(-t)$ est continue sur $\R$, le théorème fondamental de l'analyse montre que $f'$ est de classe $C^1$ sur $\R$ et que, pour tout $x\in\R$, $f''(x)=f(-x)$.
+S: Attention, c'est $f(-x)$ et non $-f(x)$ : ce n'est pas encore une équation différentielle usuelle. C'est pour cela que l'énoncé introduit $P(f)$ et $I(f)$.
+
+Q: 3.c | Deux équations différentielles
+N: Justifier que $P(f)$ et $I(f)$ sont de classe $C^2$ sur $\R$ et déterminer des équations différentielles vérifiées par $P(f)$ et $I(f)$.
+C: Pour une fonction paire, $p(-x)=p(x)$ : $f''(x)=f(-x)$ devient $p''=p$. Pour une fonction impaire, $i(-x)=-i(x)$ : cela devient $i''=-i$.
+L: Dériver deux fois $x\mapsto f(-x)$ donne $x\mapsto f''(-x)$ : les deux signes moins se compensent.
+R: D'après 3.b, $f$ est de classe $C^2$ sur $\R$. Donc $x\mapsto f(-x)$ aussi, par composition, puis $P(f)$ et $I(f)$ par combinaison linéaire.
+Pour tout $x\in\R$, $f''(x)=f(-x)$ et, en remplaçant $x$ par $-x$, $f''(-x)=f(x)$. Donc
+$$P(f)''(x)=\frac{f''(x)+f''(-x)}2=\frac{f(-x)+f(x)}2=P(f)(x),$$
+$$I(f)''(x)=\frac{f''(x)-f''(-x)}2=\frac{f(-x)-f(x)}2=-I(f)(x).$$
+Ainsi $P(f)$ est solution de $y''-y=0$ et $I(f)$ est solution de $y''+y=0$ sur $\R$.
+S: Écris l'égalité $f''(-x)=f(x)$ : elle vient de 3.b appliquée au point $-x$.
+
+Q: 4 | Résolution
+N: Déterminer les solutions de l'équation fonctionnelle (1).
+C: Les solutions de $y''=y$ sont $A\,\mathrm{ch}+B\,\mathrm{sh}$. Une solution paire n'a pas de $\mathrm{sh}$. Les solutions de $y''=-y$ sont $C\cos+D\sin$. Une solution impaire n'a pas de $\cos$.
+L: • $y''-y=0$ : équation caractéristique $r^2=1$, solutions $x\mapsto A\,\mathrm{ch}\,x+B\,\mathrm{sh}\,x$.
+• $y''+y=0$ : équation caractéristique $r^2=-1$, racines $\pm i$, solutions réelles $x\mapsto C\cos x+D\sin x$.
+• $f(0)$ et $f'(0)$ se lisent dans (1) et dans 3.a.
+R: **Analyse.** Soit $f$ une solution continue de (1). D'après 3.c, il existe des réels $A,B,C,D$ tels que $P(f)=A\,\mathrm{ch}+B\,\mathrm{sh}$ et $I(f)=C\cos+D\sin$.
+$P(f)$ est paire : $P(f)(1)=P(f)(-1)$ donne $2B\,\mathrm{sh}\,1=0$, donc $B=0$. $I(f)$ est impaire : $I(f)(0)=0$ donne $C=0$. Donc $f=A\,\mathrm{ch}+D\sin$.
+En $x=0$, (1) donne $f(0)=0$, donc $A=0$. D'après 3.a, $f'(0)=\frac12$, donc $D=\frac12$. Ainsi $f=\frac12\sin$ : il y a au plus une solution.
+**Synthèse.** Soit $f=\frac12\sin$, continue sur $\R$. Pour tout $x\in\R$, comme $f(-t)=-\frac12\sin t$, une intégration par parties donne
+$$\int_0^x(x-t)\sin t\,\mathrm dt=\Bigl[-(x-t)\cos t\Bigr]_0^x-\int_0^x\cos t\,\mathrm dt=x-\sin x,$$
+donc $\frac x2+\int_0^x(x-t)f(-t)\,\mathrm dt=\frac x2-\frac12(x-\sin x)=\frac12\sin x=f(x)$.
+**Conclusion.** L'équation (1) a une unique solution continue : $x\mapsto\frac12\sin x$.
+J: On part d'une solution et on ne raisonne pas par équivalence : il faut donc **vérifier** que la fonction trouvée convient, ce qui a souvent été oublié. L'équation différentielle dont l'équation caractéristique n'a pas de racine réelle a posé des difficultés.
+
+== Exercice 2 : autour de la loi de Poisson
+Pour $n\geq1$, $g_n$ est définie sur $\R_+$ par $g_n(x)=e^{-x}\displaystyle\sum_{k=0}^n\frac{x^k}{k!}$.
+
+Q: 5 | L'équation $g_n(x)=\frac12$
+N: Montrer que, pour tout $n\geq1$, l'équation $g_n(x)=\frac12$ admet une unique solution positive que l'on notera $a_n$.
+C: $n=1$ : $g_1(x)=e^{-x}(1+x)$ et $g_1'(x)=-e^{-x}(1+x)+e^{-x}=-xe^{-x}$. Presque tout se simplifie, et la fonction descend de $1$ à $0$.
+L: Une fonction **continue et strictement monotone** sur un intervalle réalise une bijection de cet intervalle sur son image. Si $f'\leq0$ et ne s'annule qu'en un point, $f$ est strictement décroissante.
+R: Soit $n\geq1$. $g_n$ est dérivable sur $\R_+$ comme produit de fonctions dérivables et, pour tout $x\geq0$,
+$$g_n'(x)=-e^{-x}\sum_{k=0}^n\frac{x^k}{k!}+e^{-x}\sum_{k=1}^n\frac{x^{k-1}}{(k-1)!}=-e^{-x}\frac{x^n}{n!}.$$
+Donc $g_n'(x)<0$ pour $x>0$ et $g_n'(0)=0$ : $g_n$ est **strictement** décroissante sur $\R_+$.
+De plus $g_n$ est **continue**, $g_n(0)=1$ et, par croissances comparées, $g_n(x)\to0$ quand $x\to+\infty$. Donc $g_n$ réalise une bijection de $[0,+\infty[$ sur $]0,1]$.
+Comme $\frac12\in\,]0,1]$, l'équation $g_n(x)=\frac12$ a une unique solution $a_n$ dans $\R_+$. Comme $g_n(0)=1\neq\frac12$, on a même $a_n>0$.
+J: La **continuité** est souvent oubliée. L'ensemble d'arrivée est $]0,1]$ : $0$ n'est pas atteint. Certains obtiennent $g_n'\leq0$ et concluent à la stricte décroissance sans justification, et plusieurs ont écrit $g_n(0)=0$.
+
+Q: 6 | $(a_n)$ est croissante
+N: Montrer que la suite $(a_n)_{n\geq1}$ est croissante.
+C: $g_{n+1}$ a un terme positif de plus que $g_n$ : sa courbe est au-dessus. Elle descend donc à la hauteur $\frac12$ plus tard.
+L: Si $g$ est strictement décroissante, $g(x)>g(y)$ entraîne $x<y$.
+R: Soit $n\geq1$. Pour tout $x\geq0$, $g_{n+1}(x)=g_n(x)+e^{-x}\frac{x^{n+1}}{(n+1)!}$. En $x=a_n>0$,
+$$g_{n+1}(a_n)=\frac12+e^{-a_n}\frac{a_n^{n+1}}{(n+1)!}>\frac12=g_{n+1}(a_{n+1}).$$
+Si on avait $a_n\geq a_{n+1}$, la décroissance de $g_{n+1}$ donnerait $g_{n+1}(a_n)\leq g_{n+1}(a_{n+1})$ : contradiction. Donc $a_n<a_{n+1}$.
+La suite $(a_n)_{n\geq1}$ est strictement croissante, donc croissante.
+J: La négation de « la suite est croissante » n'est pas « la suite est strictement décroissante ». Autre erreur relevée : pour $f$ seulement décroissante, $f(x)\leq f(y)$ n'entraîne pas $y\leq x$ (penser à une fonction constante).
+
+Q: 7.a | Espérance et variance de $S_n$
+N: On considère une suite $(X_i)_{i\geq1}$ de variables aléatoires mutuellement indépendantes, suivant toutes une loi de Poisson de paramètre $\lambda>0$. Pour $n\geq1$, on note $S_n=\sum_{k=1}^nX_k$. Déterminer l'espérance et la variance de $S_n$.
+C: Avec deux variables : $E(X_1+X_2)=E(X_1)+E(X_2)$ est **toujours** vrai. $V(X_1+X_2)=V(X_1)+V(X_2)$ demande une hypothèse : ici, l'indépendance.
+L: Si $X$ suit la loi de Poisson de paramètre $\lambda$, $E(X)=\lambda$ et $V(X)=\lambda$ (résultat du cours).
+R: Chaque $X_k$ suit la loi de Poisson de paramètre $\lambda$, donc $E(X_k)=V(X_k)=\lambda$.
+Par **linéarité de l'espérance**, $E(S_n)=\sum_{k=1}^nE(X_k)=n\lambda$.
+Les $X_k$ sont **mutuellement indépendantes** (deux à deux suffit), donc $V(S_n)=\sum_{k=1}^nV(X_k)=n\lambda$.
+J: Citer la linéarité pour l'espérance (l'indépendance est inutile, et souvent invoquée à tort) et l'indépendance pour la variance. Inutile de recalculer l'espérance et la variance d'une loi de Poisson. Ne pas confondre loi de Poisson et loi exponentielle.
+
+Q: 7.b | Loi de $S_n$
+N: Quelle est la loi de $S_n$ ? (Justifier brièvement votre réponse.)
+C: Pour deux variables, $P(X_1+X_2=1)=P(X_1=0)P(X_2=1)+P(X_1=1)P(X_2=0)=2\lambda e^{-2\lambda}$ : c'est la probabilité de $1$ pour une loi de Poisson de paramètre $2\lambda$.
+L: Si $X$ et $Y$ sont **indépendantes**, de lois de Poisson de paramètres $\lambda$ et $\mu$, alors $X+Y$ suit la loi de Poisson de paramètre $\lambda+\mu$.
+R: Montrons par récurrence sur $n\geq1$ que $S_n$ suit la loi de Poisson de paramètre $n\lambda$.
+**Initialisation.** $S_1=X_1$ suit la loi de Poisson de paramètre $\lambda$.
+**Hérédité.** Soit $n\geq1$ tel que $S_n$ suive la loi de Poisson de paramètre $n\lambda$. On a $S_{n+1}=S_n+X_{n+1}$. Les $X_i$ étant mutuellement indépendantes, $S_n$, fonction de $X_1,\dots,X_n$, est **indépendante** de $X_{n+1}$. La somme de deux variables indépendantes de lois de Poisson de paramètres $n\lambda$ et $\lambda$ suit la loi de Poisson de paramètre $(n+1)\lambda$.
+**Conclusion.** Pour tout $n\geq1$, $S_n$ suit la loi de Poisson de paramètre $n\lambda$.
+J: L'hypothèse d'indépendance a été **très souvent oubliée**.
+
+Q: 7.c | Limite de $P(S_n\leq n)$
+N: Montrer que $\lim_{n\to+\infty}P(S_n\leq n)$ vaut $\frac12$ si $\lambda=1$, $0$ si $\lambda>1$ et $1$ si $\lambda<1$. Indication : pour le premier cas, on pourra utiliser le théorème central-limite ; pour les deux autres, l'inégalité de Bienaymé-Tchebichev appliquée à $M_n=\frac{S_n}n$.
+C: $S_n$ vaut en moyenne $n\lambda$. Si $\lambda=2$, $S_n$ est proche de $2n$ : être inférieur à $n$ devient très improbable. Si $\lambda=1$, $S_n$ est autour de $n$, avec autant de chances (à la limite) d'être au-dessus ou au-dessous.
+L: • Bienaymé-Tchebichev : si $Y$ a une variance, pour tout $\varepsilon>0$, $P(|Y-E(Y)|\geq\varepsilon)\leq\frac{V(Y)}{\varepsilon^2}$.
+• Théorème central limite : si les $X_i$ sont indépendantes, de même loi, d'espérance $m$ et de variance $\sigma^2>0$, alors $\frac{S_n-nm}{\sigma\sqrt n}$ converge en loi vers $\mathcal N(0,1)$.
+R: $M_n=\frac{S_n}n$ vérifie $E(M_n)=\lambda$ et $V(M_n)=\frac{n\lambda}{n^2}=\frac\lambda n$.
+**Cas $\lambda>1$.** Si $S_n\leq n$, alors $M_n\leq1$, donc $\lambda-M_n\geq\lambda-1>0$, donc $|M_n-\lambda|\geq\lambda-1$. D'après Bienaymé-Tchebichev avec $\varepsilon=\lambda-1>0$,
+$$0\leq P(S_n\leq n)\leq P(|M_n-\lambda|\geq\lambda-1)\leq\frac{\lambda}{n(\lambda-1)^2}\longrightarrow0.$$
+Par encadrement, $P(S_n\leq n)\to0$.
+**Cas $\lambda<1$.** Si $S_n>n$, alors $M_n-\lambda>1-\lambda>0$, donc $|M_n-\lambda|\geq1-\lambda$. De même,
+$$0\leq P(S_n>n)\leq\frac{\lambda}{n(1-\lambda)^2}\longrightarrow0,$$
+donc $P(S_n\leq n)=1-P(S_n>n)\to1$.
+**Cas $\lambda=1$.** Les $X_i$ sont indépendantes, de même loi, d'espérance $1$ et de variance $1>0$. D'après le théorème central limite, $Z_n=\frac{S_n-n}{\sqrt n}$ converge en loi vers $Z$ de loi $\mathcal N(0,1)$. La fonction de répartition de $Z$ est continue en $0$, donc
+$$P(S_n\leq n)=P(Z_n\leq0)\longrightarrow P(Z\leq0)=\frac12,$$
+la dernière égalité venant de la parité de la densité de $\mathcal N(0,1)$.
+J: Très peu de candidats connaissent l'énoncé du théorème central limite, et certains confondent l'inégalité de Bienaymé-Tchebichev avec celle de Markov : écris les deux énoncés avant de les appliquer.
+
+Q: 8.a | Lien avec $g_n$
+N: Montrer pour tout entier naturel $n$ non nul, $P(S_n\leq n)=g_n(n\lambda)$.
+C: $n=1$ : $P(S_1\leq1)=P(X_1=0)+P(X_1=1)=e^{-\lambda}+\lambda e^{-\lambda}=g_1(\lambda)$.
+L: Si $S$ suit la loi de Poisson de paramètre $\mu$, $P(S=k)=e^{-\mu}\frac{\mu^k}{k!}$ pour $k\in\N$.
+R: $S_n$ est à valeurs dans $\N$ et suit la loi de Poisson de paramètre $n\lambda$ (7.b). L'événement $\{S_n\leq n\}$ est la réunion disjointe des $\{S_n=k\}$ pour $k\in[\![0,n]\!]$, donc
+$$P(S_n\leq n)=\sum_{k=0}^nP(S_n=k)=\sum_{k=0}^ne^{-n\lambda}\frac{(n\lambda)^k}{k!}=g_n(n\lambda).$$
+S: Rappelle la loi de $S_n$ et le numéro de la question où tu l'as établie.
+
+Q: 8.b | Limite de $g_n(n)$
+N: Justifier que $\lim_{n\to+\infty}g_n(n)=\frac12$.
+C: $g_n(n)$, c'est $g_n(n\lambda)$ avec $\lambda=1$.
+L: Rien de nouveau : on utilise 7.c et 8.a.
+R: En prenant $\lambda=1$ dans 8.a, $g_n(n)=P(S_n\leq n)$ pour tout $n\geq1$. D'après 7.c dans le cas $\lambda=1$, cette probabilité tend vers $\frac12$. Donc $g_n(n)\to\frac12$.
+S: Une question en « justifier » se règle souvent en deux lignes : dis quelles questions tu utilises, et avec quelle valeur de $\lambda$.
+
+Q: 8.c | Équivalent de $a_n$
+N: En déduire que $\lim_{n\to+\infty}\frac{a_n}n=1$.
+C: On veut montrer que $a_n$ finit entre $0{,}9\,n$ et $1{,}1\,n$. Avec $\lambda=1{,}1$ : $g_n(1{,}1\,n)\to0$, donc dès que $n$ est grand $g_n(1{,}1\,n)<\frac12=g_n(a_n)$ et, $g_n$ étant décroissante, $1{,}1\,n>a_n$.
+L: $u_n\to1$ signifie : pour tout $\varepsilon>0$, il existe $n_0$ tel que, pour tout $n\geq n_0$, $1-\varepsilon\leq u_n\leq1+\varepsilon$.
+R: Soit $\varepsilon\in\,]0,1[$.
+**Majoration.** Avec $\lambda=1+\varepsilon>1$, 8.a et 7.c donnent $g_n(n(1+\varepsilon))\to0$. Il existe donc $n_1$ tel que, pour tout $n\geq n_1$, $g_n(n(1+\varepsilon))<\frac12=g_n(a_n)$. Comme $g_n$ est strictement décroissante, $a_n<n(1+\varepsilon)$.
+**Minoration.** Avec $\lambda=1-\varepsilon\in\,]0,1[$, $g_n(n(1-\varepsilon))\to1$. Il existe $n_2$ tel que, pour tout $n\geq n_2$, $g_n(n(1-\varepsilon))>\frac12=g_n(a_n)$, donc $n(1-\varepsilon)<a_n$.
+Pour tout $n\geq\max(n_1,n_2)$, $1-\varepsilon<\frac{a_n}n<1+\varepsilon$. Ceci vaut pour tout $\varepsilon\in\,]0,1[$, donc $\frac{a_n}n\to1$.
+S: Respecte l'ordre : on fixe $\varepsilon$ **d'abord**, puis on trouve $n_1$ et $n_2$, qui dépendent de $\varepsilon$.
+
+== Résultat préliminaire 1 : la fonction $\Gamma$
+Pour $x\in\R$, on pose $\Gamma(x)=\displaystyle\int_0^{+\infty}t^{x-1}e^{-t}\,\mathrm dt$ lorsque cette intégrale est convergente.
+
+Q: 9 | Ensemble de définition
+N: Déterminer l'ensemble de définition de $\Gamma$.
+C: $x=\frac12$ : en $0$, $t^{-1/2}e^{-t}$ se comporte comme $\frac1{\sqrt t}$, et ça converge. $x=0$ : cela se comporte comme $\frac1t$, et ça diverge. En $+\infty$, l'exponentielle gagne toujours.
+L: • $\int_0^1\frac{\mathrm dt}{t^a}$ converge si et seulement si $a<1$. $\int_1^{+\infty}\frac{\mathrm dt}{t^2}$ converge.
+• Pour des fonctions continues **positives** : si $f\sim g$ en une borne, les intégrales en cette borne sont de même nature.
+R: Soit $x\in\R$. La fonction $h:t\mapsto t^{x-1}e^{-t}$ est **continue et positive** sur $]0,+\infty[$. On étudie séparément $]0,1]$ et $[1,+\infty[$.
+**En $+\infty$ :** $t^2h(t)=t^{x+1}e^{-t}\to0$ par croissances comparées, donc $h(t)=o\left(\frac1{t^2}\right)$. Comme $\int_1^{+\infty}\frac{\mathrm dt}{t^2}$ converge, $\int_1^{+\infty}h$ converge, pour tout $x\in\R$.
+**En $0$ :** $h(t)\sim t^{x-1}=\frac1{t^{1-x}}$. Par comparaison de fonctions positives, $\int_0^1h$ converge si et seulement si $1-x<1$, c'est-à-dire $x>0$.
+**Conclusion.** L'intégrale converge si et seulement si $x>0$ : $\Gamma$ est définie exactement sur $]0,+\infty[$.
+J: La continuité et la positivité de l'intégrande ont rarement été évoquées. Il manquait souvent la **divergence** pour $x\leq0$, donc la détermination exacte du domaine. Comme il y a deux variables, préciser en quoi se font les comparaisons (ici, quand $t\to0$ ou $t\to+\infty$, à $x$ fixé).
+
+Q: 10 | $\Gamma$ est de classe $C^1$
+N: Montrer que cette fonction est de classe $C^1$ sur son ensemble de définition et donner une expression de sa dérivée sous la forme d'une intégrale.
+C: En dérivant par rapport à $x$, $t^{x-1}=e^{(x-1)\ln t}$ donne $\ln(t)\,t^{x-1}$. Il faut majorer $|\ln t|\,t^{x-1}e^{-t}$ par une fonction **sans $x$**. Sur $]0,+\infty[$ tout entier, c'est impossible ; sur $[a,b]$, si : $t^{x-1}\leq t^{a-1}+t^{b-1}$, car $t^{x-1}$ est majoré par $t^{a-1}$ si $t\leq1$ et par $t^{b-1}$ si $t\geq1$.
+L: Classe $C^1$ sous l'intégrale. Soit $f:J\times I\to\R$. On vérifie :
+• pour tout $x\in J$, $t\mapsto f(x,t)$ est continue (par morceaux) et intégrable sur $I$ ;
+• $\frac{\partial f}{\partial x}$ existe, est continue en $x$, et continue (par morceaux) en $t$ ;
+• pour tout segment $[a,b]\subset J$, il existe $\psi$ **intégrable** sur $I$ telle que $\left|\frac{\partial f}{\partial x}(x,t)\right|\leq\psi(t)$ pour tous $x\in[a,b]$ et $t\in I$.
+Alors $x\mapsto\int_If(x,t)\,\mathrm dt$ est de classe $C^1$ sur $J$ et on dérive sous l'intégrale.
+R: Pour $x>0$ et $t>0$, posons $f(x,t)=t^{x-1}e^{-t}$.
+• Pour tout $x>0$, $t\mapsto f(x,t)$ est continue et intégrable sur $]0,+\infty[$ (question 9).
+• $f$ admet une dérivée partielle $\frac{\partial f}{\partial x}(x,t)=\ln(t)\,t^{x-1}e^{-t}$, continue en $x$ à $t$ fixé et continue en $t$ à $x$ fixé.
+• **Domination.** Soit $[a,b]\subset\,]0,+\infty[$. Pour tout $x\in[a,b]$ : si $0<t\leq1$, $t^{x-1}\leq t^{a-1}$ ; si $t\geq1$, $t^{x-1}\leq t^{b-1}$. Donc, pour tous $x\in[a,b]$ et $t>0$,
+$$\left|\frac{\partial f}{\partial x}(x,t)\right|\leq\psi(t),\quad\text{avec }\psi(t)=|\ln t|\left(t^{a-1}+t^{b-1}\right)e^{-t}.$$
+**$\psi$ est intégrable sur $]0,+\infty[$.** Elle est continue et positive. Soit $c\in\{a,b\}$, donc $c>0$.
+En $0$ : $\frac{|\ln t|\,t^{c-1}}{t^{c/2-1}}=t^{c/2}|\ln t|\to0$, donc $|\ln t|\,t^{c-1}e^{-t}=o\left(t^{c/2-1}\right)$, intégrable en $0$ car $\frac c2-1>-1$.
+En $+\infty$ : $t^2\,|\ln t|\,t^{c-1}e^{-t}\to0$, donc $|\ln t|\,t^{c-1}e^{-t}=o\left(\frac1{t^2}\right)$, intégrable en $+\infty$.
+D'après le théorème, $\Gamma$ est de classe $C^1$ sur tout segment de $]0,+\infty[$, donc sur $]0,+\infty[$, et pour tout $x>0$,
+$$\Gamma'(x)=\int_0^{+\infty}\ln(t)\,t^{x-1}e^{-t}\,\mathrm dt.$$
+J: Le théorème est souvent mal connu. La fonction dominante proposée est souvent incorrecte et, même quand elle est juste, **son intégrabilité est rarement établie**.
+
+Q: 11 | $\Gamma(x+1)$
+N: Soit $x$ un réel strictement positif. Exprimer $\Gamma(x+1)$ à l'aide de $\Gamma(x)$.
+C: On dérive $t^x$ (cela donne $xt^{x-1}$, le terme de $\Gamma(x)$) et on intègre $e^{-t}$.
+L: Intégration par parties : d'abord sur un segment $[\varepsilon,A]$, puis on passe à la limite. Cela évite les crochets à borne infinie.
+R: Soit $x>0$ et $0<\varepsilon<A$. Posons $u(t)=t^x$ et $v(t)=-e^{-t}$. Ces fonctions sont de classe $C^1$ sur $[\varepsilon,A]$, avec $u'(t)=xt^{x-1}$ et $v'(t)=e^{-t}$. Par intégration par parties,
+$$\int_\varepsilon^At^xe^{-t}\,\mathrm dt=\Bigl[-t^xe^{-t}\Bigr]_\varepsilon^A+x\int_\varepsilon^At^{x-1}e^{-t}\,\mathrm dt=\varepsilon^xe^{-\varepsilon}-A^xe^{-A}+x\int_\varepsilon^At^{x-1}e^{-t}\,\mathrm dt.$$
+Quand $\varepsilon\to0$, $\varepsilon^xe^{-\varepsilon}\to0$ car $x>0$. Quand $A\to+\infty$, $A^xe^{-A}\to0$. Les deux intégrales convergent vers $\Gamma(x+1)$ et $\Gamma(x)$ (question 9). À la limite, $\Gamma(x+1)=x\,\Gamma(x)$.
+J: L'intégration par parties demande une justification quand le crochet a une borne infinie. Le jury conseille d'écrire les fonctions $u$ et $v$ avant de commencer.
+
+Q: 12 | $\Gamma(n)=(n-1)!$
+N: Établir que pour tout entier naturel $n$ non nul, $\Gamma(n)=(n-1)!$.
+C: $\Gamma(4)=3\,\Gamma(3)=3\times2\,\Gamma(2)=3\times2\times1\,\Gamma(1)=3!$.
+L: Dans l'hérédité, on fixe **un** entier $n$ pour lequel la propriété est vraie.
+R: Pour $n\in\N^*$, soit $\mathcal P(n)$ : « $\Gamma(n)=(n-1)!$ ».
+**Initialisation.** $\Gamma(1)=\int_0^{+\infty}e^{-t}\,\mathrm dt=\lim_{A\to+\infty}\left(1-e^{-A}\right)=1=0!$. Donc $\mathcal P(1)$ est vraie.
+**Hérédité.** Soit $n\in\N^*$ tel que $\mathcal P(n)$ soit vraie. D'après la question 11 avec $x=n>0$, $\Gamma(n+1)=n\,\Gamma(n)=n\times(n-1)!=n!$. Donc $\mathcal P(n+1)$ est vraie.
+**Conclusion.** Par récurrence, $\Gamma(n)=(n-1)!$ pour tout $n\in\N^*$.
+J: À ne pas écrire : « supposons la propriété vraie pour **tout** entier $n$, et montrons-la au rang $n+1$ », ni « supposons-la vraie pour $n$ » sans dire si $n$ est fixé.
+
+Q: 13 | Prolongement aux complexes
+N: Montrer que l'on peut prolonger la fonction $\Gamma$ et définir $\Gamma(z)$ pour tout nombre complexe $z$ dont la partie réelle est strictement positive.
+C: $z=2+3i$ : $t^{z-1}=t^{1+3i}=t\,e^{3i\ln t}$, de module $t$. La partie imaginaire ne fait que tourner, elle ne change pas la taille.
+L: Pour $t>0$, $t^z=e^{z\ln t}$. Et $|e^w|=e^{\mathrm{Re}(w)}$. Une fonction dont le module est intégrable a une intégrale convergente.
+R: Soit $z=x+iy$ avec $x>0$ et $y\in\R$. Pour $t>0$, on pose $t^{z-1}=e^{(z-1)\ln t}$. La fonction $t\mapsto t^{z-1}e^{-t}$ est continue sur $]0,+\infty[$ et
+$$\left|t^{z-1}e^{-t}\right|=e^{(x-1)\ln t}e^{-t}=t^{x-1}e^{-t}.$$
+Comme $x>0$, cette fonction est intégrable sur $]0,+\infty[$ (question 9). Donc $\int_0^{+\infty}t^{z-1}e^{-t}\,\mathrm dt$ converge absolument, donc converge.
+On peut donc poser $\Gamma(z)=\int_0^{+\infty}t^{z-1}e^{-t}\,\mathrm dt$ pour tout $z\in\C$ avec $\mathrm{Re}(z)>0$. Si $z$ est réel, on retrouve la définition initiale : c'est bien un prolongement.
+S: Définis $t^{z-1}$ avant de t'en servir, et dis « converge absolument ».
+
+== Résultat préliminaire 2 : l'inégalité de Hölder-Minkowski
+$p$ et $q$ sont deux réels strictement positifs tels que $\frac1p+\frac1q=1$. $f$ et $g$ sont continues, positives, et $f^p$ et $g^q$ sont intégrables sur $[0,+\infty[$. But : $\displaystyle\int_0^{+\infty}fg\leq\left(\int_0^{+\infty}f^p\right)^{1/p}\left(\int_0^{+\infty}g^q\right)^{1/q}$.
+
+Q: 14 | Concavité de $\ln$
+N: Justifier que la fonction $\ln$ est concave sur $]0,+\infty[$. En déduire que pour tous réels strictement positifs $x$ et $y$, on a $\ln\left(\frac xp+\frac yq\right)\geq\frac{\ln x}p+\frac{\ln y}q$.
+C: $p=q=2$ : $\ln\left(\frac{x+y}2\right)\geq\frac{\ln x+\ln y}2$. Sur la courbe de $\ln$, le milieu d'une corde est sous la courbe.
+L: $f$ est concave sur un intervalle $I$ si, pour tous $x,y\in I$ et $\lambda\in[0,1]$, $f(\lambda x+(1-\lambda)y)\geq\lambda f(x)+(1-\lambda)f(y)$. Si $f$ est deux fois dérivable, cela équivaut à $f''\leq0$.
+R: $\ln$ est deux fois dérivable sur l'intervalle $]0,+\infty[$ et, pour tout $x>0$, $\ln''(x)=-\frac1{x^2}<0$. Donc $\ln$ est concave sur $]0,+\infty[$.
+Posons $\lambda=\frac1p$. Comme $p>0$, $\lambda>0$ ; comme $\frac1q=1-\frac1p$ et $\frac1q>0$, on a $1-\lambda=\frac1q>0$. Donc $\lambda\in\,]0,1[$.
+Soient $x,y>0$. Par concavité, $\ln(\lambda x+(1-\lambda)y)\geq\lambda\ln x+(1-\lambda)\ln y$, c'est-à-dire
+$$\ln\left(\frac xp+\frac yq\right)\geq\frac{\ln x}p+\frac{\ln y}q.$$
+J: Vérifier que le poids choisi appartient à $]0,1[$, ce qui n'a pas toujours été fait. Ne pas poser « à la fois » $t=\frac1p$ et $1-t=\frac1q$ : on pose le premier et on **déduit** le second de $\frac1p+\frac1q=1$.
+
+Q: 15 | Inégalité de Young
+N: Montrer que pour tous réels positifs ou nuls $u$ et $v$, on a $uv\leq\frac1pu^p+\frac1qv^q$.
+C: $p=q=2$ : $uv\leq\frac{u^2+v^2}2$, c'est-à-dire $(u-v)^2\geq0$. Pour utiliser 14 dans le cas général, on veut $\frac{\ln x}p=\ln u$ : on prend $x=u^p$.
+L: $\ln(u^p)=p\ln u$ n'a de sens que pour $u>0$ : le cas $u=0$ est à part.
+R: **Si $u=0$ ou $v=0$**, alors $uv=0$ et le membre de droite est positif ou nul : l'inégalité est vraie.
+**Si $u>0$ et $v>0$**, appliquons 14 à $x=u^p>0$ et $y=v^q>0$ :
+$$\ln\left(\frac{u^p}p+\frac{v^q}q\right)\geq\frac{\ln(u^p)}p+\frac{\ln(v^q)}q=\ln u+\ln v=\ln(uv).$$
+La fonction exponentielle est croissante, donc $\frac{u^p}p+\frac{v^q}q\geq uv$.
+J: Le cas $u=0$ ou $v=0$ devait être traité **à part**, ce qui n'a pas toujours été fait.
+
+Q: 16 | Hölder, cas normalisé
+N: Montrer l'inégalité de Hölder-Minkowski lorsque $\int_0^{+\infty}f^p(x)\,\mathrm dx=\int_0^{+\infty}g^q(x)\,\mathrm dx=1$.
+C: On applique 15 en chaque point $x$, avec $u=f(x)$ et $v=g(x)$, puis on intègre. À droite, on obtient $\frac1p\times1+\frac1q\times1=1$.
+L: Si $0\leq h\leq k$, avec $h,k$ continues et $k$ intégrable, alors $h$ est intégrable et $\int h\leq\int k$. On montre l'intégrabilité **avant** d'écrire l'intégrale.
+R: Pour tout $x\geq0$, $f(x)\geq0$ et $g(x)\geq0$, donc d'après 15,
+$$0\leq f(x)g(x)\leq\frac1pf^p(x)+\frac1qg^q(x).$$
+La fonction $fg$ est continue sur $[0,+\infty[$ et le membre de droite est intégrable, comme combinaison linéaire de fonctions intégrables. Par comparaison, $fg$ est intégrable. Par croissance et linéarité de l'intégrale,
+$$\int_0^{+\infty}fg\leq\frac1p\int_0^{+\infty}f^p+\frac1q\int_0^{+\infty}g^q=\frac1p+\frac1q=1.$$
+Or le membre de droite de l'inégalité de Hölder vaut $1^{1/p}\times1^{1/q}=1$ : l'inégalité est démontrée dans ce cas.
+J: Erreur régulièrement relevée dans l'épreuve : écrire une inégalité entre intégrales impropres pour en déduire que la première existe. On majore d'abord **la fonction**, on conclut à la convergence, puis on compare les intégrales.
+
+Q: 17 | Hölder, cas général
+N: Montrer l'inégalité de Hölder-Minkowski dans le cas général.
+C: Si $\int f^p=8$ et $p=3$, on divise $f$ par $8^{1/3}=2$ : $\int\left(\frac f2\right)^3=\frac88=1$, et on est ramené au cas 16.
+L: Une fonction continue, positive et d'intégrale nulle est nulle.
+R: Posons $A=\int_0^{+\infty}f^p\geq0$ et $B=\int_0^{+\infty}g^q\geq0$.
+**Si $A=0$ :** $f^p$ est continue, positive et d'intégrale nulle, donc $f^p=0$ et $f=0$. Les deux membres de l'inégalité sont nuls. De même si $B=0$.
+**Si $A>0$ et $B>0$ :** posons $f_1=\frac f{A^{1/p}}$ et $g_1=\frac g{B^{1/q}}$. Elles sont continues, positives, et $\int_0^{+\infty}f_1^p=\frac1A\int_0^{+\infty}f^p=1$ ; de même $\int_0^{+\infty}g_1^q=1$. D'après 16, $f_1g_1$ est intégrable et $\int_0^{+\infty}f_1g_1\leq1$.
+Comme $fg=A^{1/p}B^{1/q}f_1g_1$, $fg$ est intégrable et
+$$\int_0^{+\infty}fg\leq A^{1/p}B^{1/q}=\left(\int_0^{+\infty}f^p\right)^{1/p}\left(\int_0^{+\infty}g^q\right)^{1/q}.$$
+J: Question peu traitée. Le cas $f=0$ ou $g=0$ devait aussi être traité **à part** : sinon, on divise par zéro.
+
+== Résultat préliminaire 3 : sommes harmoniques
+Pour $n\in\N^*$, $H_n=\displaystyle\sum_{k=1}^n\frac1k$. But : $H_n=\ln n+\gamma+\frac1{2n}+o\left(\frac1n\right)$.
+
+Q: 18 | Encadrement
+N: Montrer que pour tout entier naturel strictement positif $n$, $\frac1{n+1}\leq\int_n^{n+1}\frac{\mathrm dt}t\leq\frac1n$.
+C: Entre $2$ et $3$, $\frac1t$ reste entre $\frac13$ et $\frac12$, et l'intervalle est de longueur $1$.
+L: Croissance de l'intégrale : si $h\leq k$ sur $[a,b]$ avec $a\leq b$, alors $\int_a^bh\leq\int_a^bk$.
+R: Soit $n\geq1$. La fonction $t\mapsto\frac1t$ est continue et décroissante sur $[n,n+1]$, donc pour tout $t\in[n,n+1]$, $\frac1{n+1}\leq\frac1t\leq\frac1n$.
+Par **croissance de l'intégrale** sur $[n,n+1]$, de longueur $1$,
+$$\frac1{n+1}\leq\int_n^{n+1}\frac{\mathrm dt}t\leq\frac1n.$$
+J: Bien traitée dans l'ensemble. Citer la croissance de l'intégrale plutôt qu'un dessin, même pertinent, et faire attention aux équivalences.
+
+Q: 19 | La constante d'Euler
+N: En déduire que la suite $(H_n-\ln n)_{n\geq1}$ admet une limite finie qu'on notera $\gamma$.
+C: $H_1-\ln1=1$ ; $H_2-\ln2\approx0{,}81$ ; $H_3-\ln3\approx0{,}73$. La suite descend, mais reste positive.
+L: Toute suite réelle décroissante et minorée converge.
+R: Posons $u_n=H_n-\ln n$.
+**Décroissance.** Pour tout $n\geq1$, d'après 18,
+$$u_{n+1}-u_n=\frac1{n+1}-\left(\ln(n+1)-\ln n\right)=\frac1{n+1}-\int_n^{n+1}\frac{\mathrm dt}t\leq0.$$
+**Minoration.** Pour tout $n\geq1$, en sommant l'inégalité de droite de 18 pour $k$ de $1$ à $n$ et avec la relation de Chasles,
+$$\ln(n+1)=\int_1^{n+1}\frac{\mathrm dt}t=\sum_{k=1}^n\int_k^{k+1}\frac{\mathrm dt}t\leq\sum_{k=1}^n\frac1k=H_n.$$
+Donc $u_n\geq\ln(n+1)-\ln n\geq0$.
+**Conclusion.** $(u_n)$ est décroissante et minorée par $0$, donc elle converge vers un réel $\gamma$.
+J: Des erreurs notables sur la ré-indexation d'une somme : écris les bornes et vérifie-les sur le premier et le dernier terme. Autre erreur relevée : une suite bornée, ou encadrée par deux suites convergentes, ne converge pas toujours. C'est la **monotonie** qui conclut.
+
+Q: 20 | Reste de $\sum\frac1{k^2}$
+N: Donner un équivalent simple de $\sum_{k=n}^{+\infty}\frac1{k^2}$ lorsque $n$ tend vers $+\infty$. Indication : on pourra travailler par comparaison série-intégrale.
+C: On compare avec $\int_n^{+\infty}\frac{\mathrm dt}{t^2}=\frac1n$ : la réponse attendue est $\frac1n$. Pour $n=10$, la somme vaut environ $0{,}105$, proche de $0{,}1$.
+L: $u_n\sim v_n$ (avec $v_n\neq0$) signifie $\frac{u_n}{v_n}\to1$. On l'obtient par un encadrement.
+R: La série $\sum\frac1{k^2}$ converge (série de Riemann, exposant $2>1$), donc $R_n=\sum_{k=n}^{+\infty}\frac1{k^2}$ existe pour tout $n\geq1$. L'intégrale $\int_1^{+\infty}\frac{\mathrm dt}{t^2}$ converge aussi.
+La fonction $t\mapsto\frac1{t^2}$ est décroissante sur $]0,+\infty[$, donc pour tout $k\geq2$,
+$$\int_k^{k+1}\frac{\mathrm dt}{t^2}\leq\frac1{k^2}\leq\int_{k-1}^k\frac{\mathrm dt}{t^2}.$$
+Soit $n\geq2$. En sommant pour $k\geq n$ (toutes les séries convergent),
+$$\frac1n=\int_n^{+\infty}\frac{\mathrm dt}{t^2}\leq R_n\leq\int_{n-1}^{+\infty}\frac{\mathrm dt}{t^2}=\frac1{n-1}.$$
+Donc $1\leq nR_n\leq\frac n{n-1}\to1$. Par encadrement $nR_n\to1$, c'est-à-dire $R_n\sim\frac1n$.
+J: Les encadrements sont souvent corrects, mais il fallait **justifier l'existence** des objets manipulés : la convergence de la série et de l'intégrale.
+
+Q: 21 | Équivalent de $s_n-s_{n-1}$
+N: On pose $s_n=H_n-\ln(n)-\gamma$. Donner un équivalent de $s_n-s_{n-1}$ quand $n$ tend vers $+\infty$.
+C: $s_n-s_{n-1}=\frac1n+\ln\left(1-\frac1n\right)$. Remplacer $\ln\left(1-\frac1n\right)$ par son équivalent $-\frac1n$ donnerait $0$ : il faut un terme de plus dans le développement.
+L: Quand $u\to0$, $\ln(1+u)=u-\frac{u^2}2+o(u^2)$. On ne somme pas des équivalents, on somme des développements limités.
+R: Pour $n\geq2$, $H_n-H_{n-1}=\frac1n$, donc
+$$s_n-s_{n-1}=\frac1n-\ln n+\ln(n-1)=\frac1n+\ln\left(1-\frac1n\right).$$
+Comme $-\frac1n\to0$, le développement limité de $\ln(1+u)$ en $0$ à l'ordre $2$ donne
+$$\ln\left(1-\frac1n\right)=-\frac1n-\frac1{2n^2}+o\left(\frac1{n^2}\right).$$
+Donc $s_n-s_{n-1}=-\frac1{2n^2}+o\left(\frac1{n^2}\right)$, c'est-à-dire $s_n-s_{n-1}\sim-\frac1{2n^2}$.
+J: Le développement limité de $\ln(1+u)$ n'est pas toujours connu. **Ne pas sommer des équivalents** : commencer par des développements limités.
+
+Q: 22 | Développement de $H_n$
+N: En déduire un équivalent de $s_n$ lorsque $n$ tend vers $+\infty$ et conclure.
+C: $s_n\to0$. Donc $s_n$ est la somme de toutes les petites descentes qui restent : $s_n=(s_n-s_{n+1})+(s_{n+1}-s_{n+2})+\cdots$, chacune valant environ $\frac1{2k^2}$.
+L: Sommation des équivalents : si $a_k\sim b_k$ avec $b_k>0$ et si $\sum b_k$ converge, alors $\sum a_k$ converge et les **restes** sont équivalents : $\sum_{k>n}a_k\sim\sum_{k>n}b_k$.
+R: Par définition de $\gamma$, $s_n\to0$. Pour $N>n\geq1$, par télescopage, $\sum_{k=n+1}^N(s_{k-1}-s_k)=s_n-s_N$. En faisant tendre $N$ vers $+\infty$, la série converge et
+$$s_n=\sum_{k=n+1}^{+\infty}(s_{k-1}-s_k).$$
+D'après 21, $s_{k-1}-s_k\sim\frac1{2k^2}$, terme général positif d'une série convergente. Par sommation des équivalents pour les restes, puis d'après 20,
+$$s_n\sim\sum_{k=n+1}^{+\infty}\frac1{2k^2}\sim\frac1{2(n+1)}\sim\frac1{2n}.$$
+**Conclusion.** $s_n=\frac1{2n}+o\left(\frac1n\right)$, donc $H_n=\ln n+\gamma+\frac1{2n}+o\left(\frac1n\right)$.
+S: Cite le théorème de sommation des équivalents avec ses deux hypothèses : signe constant et convergence de la série.
+
+== Résultat préliminaire 4 : le problème de Bâle
+$f$ est la fonction $2\pi$-périodique définie par $f(x)=x$ pour $x\in[-\pi,\pi[$. On note $a_n(f)=\frac1\pi\int_{-\pi}^\pi f(t)\cos(nt)\,\mathrm dt$ et $b_n(f)=\frac1\pi\int_{-\pi}^\pi f(t)\sin(nt)\,\mathrm dt$.
+
+Q: 23 | Le graphe
+N: Tracer le graphe de $f$.
+C: Sur $[-\pi,\pi[$, c'est le segment de la droite $y=x$. On le recopie en décalant de $2\pi$ : des segments parallèles, avec un saut à chaque multiple impair de $\pi$.
+L: L'intervalle est $[-\pi,\pi[$ : fermé en $-\pi$, ouvert en $\pi$. Donc $f(-\pi)=-\pi$ et, par périodicité, $f(\pi)=f(-\pi)=-\pi$.
+R: Sur la copie, tracer au moins trois périodes, par exemple de $-3\pi$ à $3\pi$ :
+• trois segments parallèles de pente $1$, chacun allant de la hauteur $-\pi$ à la hauteur $\pi$, au-dessus de $[-3\pi,-\pi[$, $[-\pi,\pi[$ et $[\pi,3\pi[$ ;
+• en chaque point $(2k+1)\pi$, un point **plein** à la hauteur $-\pi$ (la valeur prise) et un point **vide** à la hauteur $\pi$ (la limite à gauche, non prise) ;
+• les graduations $-\pi$ et $\pi$ sur les deux axes.
+J: Une représentation sur **plusieurs périodes** était attendue, en faisant attention aux valeurs de la fonction aux points de discontinuité.
+
+Q: 24 | Coefficients de Fourier
+N: Déterminer les coefficients de Fourier de $f$ puis rappeler l'expression de la série de Fourier $S_f$ de $f$.
+C: $f$ est impaire sur $]-\pi,\pi[$ : les $a_n$ sont nuls. Pour $b_1$, on calcule $\frac2\pi\int_0^\pi t\sin t\,\mathrm dt=\frac2\pi\times\pi=2$.
+L: Pour tout $n\in\Z$, $\cos(n\pi)=(-1)^n$ et $\sin(n\pi)=0$. L'intégrale d'une fonction impaire sur $[-\pi,\pi]$ est nulle ; celle d'une fonction paire est le double de l'intégrale sur $[0,\pi]$.
+R: Sur $]-\pi,\pi[$, $f(t)=t$ (la valeur en un point ne change pas l'intégrale).
+**Les $a_n$.** Pour tout $n\in\N$, $t\mapsto t\cos(nt)$ est impaire, donc $a_n(f)=0$.
+**Les $b_n$.** Soit $n\geq1$. La fonction $t\mapsto t\sin(nt)$ est paire. Par intégration par parties, avec $t\mapsto t$ et $t\mapsto-\frac{\cos(nt)}n$ de classe $C^1$ sur $[0,\pi]$,
+$$b_n(f)=\frac2\pi\int_0^\pi t\sin(nt)\,\mathrm dt=\frac2\pi\left(\left[-\frac{t\cos(nt)}n\right]_0^\pi+\frac1n\int_0^\pi\cos(nt)\,\mathrm dt\right).$$
+La dernière intégrale vaut $\left[\frac{\sin(nt)}n\right]_0^\pi=0$. Comme $\cos(n\pi)=(-1)^n$,
+$$b_n(f)=\frac2\pi\times\left(-\frac{\pi(-1)^n}n\right)=\frac{2(-1)^{n+1}}n.$$
+**La série de Fourier** de $f$ est
+$$S_f(x)=\frac{a_0(f)}2+\sum_{n=1}^{+\infty}\bigl(a_n(f)\cos(nx)+b_n(f)\sin(nx)\bigr)=\sum_{n=1}^{+\infty}\frac{2(-1)^{n+1}}n\sin(nx).$$
+J: La valeur exacte $\cos(n\pi)=(-1)^n$ est à connaître, ce qui n'a pas toujours été le cas.
+
+Q: 25 | Formule de Parseval
+N: Rappeler la formule de Parseval.
+C: C'est le théorème de Pythagore pour les fonctions : la moyenne de $f^2$ est la somme des carrés des composantes.
+L: Hypothèses : $f$ est $2\pi$-périodique et continue par morceaux sur $\R$.
+R: Soit $f:\R\to\R$ une fonction **$2\pi$-périodique et continue par morceaux**. Alors les séries $\sum a_n(f)^2$ et $\sum b_n(f)^2$ convergent et
+$$\frac1{2\pi}\int_{-\pi}^\pi f(t)^2\,\mathrm dt=\frac{a_0(f)^2}4+\frac12\sum_{n=1}^{+\infty}\left(a_n(f)^2+b_n(f)^2\right).$$
+J: Les **hypothèses** ont rarement été données.
+
+Q: 26 | $\sum\frac1{n^2}$
+N: En déduire $\sum_{n=1}^{+\infty}\frac1{n^2}$.
+C: À gauche, la moyenne de $t^2$ sur $[-\pi,\pi]$, soit $\frac{\pi^2}3$. À droite, $\frac12\sum\frac4{n^2}$. Il reste à diviser par $2$.
+L: $\int_{-\pi}^\pi t^2\,\mathrm dt=\frac{2\pi^3}3$.
+R: La fonction $f$ est $2\pi$-périodique et continue par morceaux (sur une période, elle est affine, avec des limites finies aux bornes). On peut donc lui appliquer la formule de Parseval.
+D'une part, $\frac1{2\pi}\int_{-\pi}^\pi t^2\,\mathrm dt=\frac1{2\pi}\times\frac{2\pi^3}3=\frac{\pi^2}3$.
+D'autre part, d'après 24, $a_n(f)=0$ et $b_n(f)^2=\frac4{n^2}$, donc le second membre vaut $\frac12\sum_{n=1}^{+\infty}\frac4{n^2}=2\sum_{n=1}^{+\infty}\frac1{n^2}$.
+Donc
+$$\sum_{n=1}^{+\infty}\frac1{n^2}=\frac{\pi^2}6.$$
+S: Contrôle : $\frac{\pi^2}6\approx1{,}645$, et $1+\frac14+\frac19+\frac1{16}\approx1{,}42$. L'ordre de grandeur est cohérent.

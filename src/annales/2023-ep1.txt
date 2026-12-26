@@ -1,0 +1,174 @@
+# 2023 · Épreuve 1 | Nombres p-adiques | 23-ep1 | Vrai-Faux et exercices 1 et 2 (questions 1 à 6)
+
+== Vrai-Faux
+Le jury demande de justifier soigneusement. Pour « faux », donne un contre-exemple explicite et vérifie-le. Termine chaque réponse par une conclusion.
+
+Q: 1.a | $\Z/p^n\Z$ est-il un corps ?
+N: Vrai ou faux ? « Pour tout nombre premier $p$ et pour tout entier naturel $n$ non nul, l'anneau $(\Z/p^n\Z,+,\cdot)$ est un corps. »
+C: Teste le plus petit cas où $n\neq1$ : $\Z/4\Z$. On y calcule $\overline2\cdot\overline2=\overline0$.
+L: Dans un corps, tout élément non nul est inversible, donc un produit de deux éléments non nuls n'est jamais nul.
+R: **L'affirmation est fausse.** Prenons $p=2$ et $n=2$. Dans $\Z/4\Z$, $\overline2\neq\overline0$ et $\overline2\cdot\overline2=\overline4=\overline0$.
+Si $\overline2$ était inversible, d'inverse $\overline k$, on aurait $\overline2=\overline2\cdot\overline2\cdot\overline k=\overline0\cdot\overline k=\overline0$ : absurde. Donc $\overline2$ est un élément non nul et non inversible.
+**Conclusion :** $\Z/4\Z$ n'est pas un corps, et l'affirmation est fausse.
+J: Le jury ne se contente pas de « pas forcément » : il faut un contre-exemple précis. Chaque réponse doit comporter une conclusion, surtout dans un Vrai-Faux.
+
+Q: 1.b | La classe de 2 engendre-t-elle ?
+N: Vrai ou faux ? « Si $p$ est un nombre premier impair, alors la classe de $2$ engendre le groupe multiplicatif des éléments inversibles de l'anneau $(\Z/p^n\Z,+,\cdot)$. »
+C: Essaie avec $n=1$. $p=3$ : les puissances de $\overline2$ sont $\overline2,\overline1$, ça marche. $p=5$ : $\overline2,\overline4,\overline3,\overline1$, ça marche. $p=7$ : $\overline2,\overline4,\overline1$, et on n'a pas tout.
+L: Le sous-groupe engendré par $g$ est l'ensemble de ses puissances. $g$ engendre $G$ fini si et seulement si l'ordre de $g$ est égal au cardinal de $G$.
+R: **L'affirmation est fausse.** Prenons $p=7$ et $n=1$. Comme $7$ est premier, le groupe des inversibles de $\Z/7\Z$ est $\{\overline1,\overline2,\overline3,\overline4,\overline5,\overline6\}$, de cardinal $6$.
+Or $\overline2^2=\overline4$ et $\overline2^3=\overline8=\overline1$ : $\overline2$ est d'ordre $3$ et engendre $\{\overline1,\overline2,\overline4\}$, qui ne contient pas $\overline3$.
+**Conclusion :** $\overline2$ n'engendre pas $(\Z/7\Z)^*$, et l'affirmation est fausse.
+S: Vérifie ton contre-exemple jusqu'au bout : écris l'ordre de $\overline2$ et cite un élément qui manque.
+
+Q: 1.c | $(\Z/9\Z)^*$ est-il cyclique ?
+N: Vrai ou faux ? « Le groupe multiplicatif des éléments inversibles de l'anneau $(\Z/9\Z,+,\cdot)$ est cyclique. »
+C: Calcule les puissances de $\overline2$ modulo $9$ : $2,4,8,16\equiv7,14\equiv5,10\equiv1$.
+L: Un groupe fini est cyclique s'il est engendré par un élément. $\overline k$ est inversible dans $\Z/n\Z$ si et seulement si $k$ et $n$ sont premiers entre eux.
+R: **L'affirmation est vraie.** Les inversibles de $\Z/9\Z$ sont les classes des entiers de $[\![1,9]\!]$ premiers avec $9$, c'est-à-dire non divisibles par $3$ : $\overline1,\overline2,\overline4,\overline5,\overline7,\overline8$. Il y en a $6$.
+Les puissances successives de $\overline2$ sont $\overline2^1=\overline2$, $\overline2^2=\overline4$, $\overline2^3=\overline8$, $\overline2^4=\overline7$, $\overline2^5=\overline5$, $\overline2^6=\overline1$. On obtient les $6$ inversibles.
+**Conclusion :** $\overline2$ engendre $(\Z/9\Z)^*$, qui est donc cyclique : l'affirmation est vraie.
+J: Prendre du recul sur l'enchaînement : si 1.b était vraie, 1.c le serait automatiquement (cas $p=3$, $n=2$).
+
+Q: 1.d | Réduction modulo 5
+N: Pour $a,b,c,d\in\Z$, on note $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ et $\overline M=\begin{pmatrix}\overline a&\overline b\\\overline c&\overline d\end{pmatrix}\in M_2(\Z/5\Z)$. Vrai ou faux ? « Si $M\in GL_2(\R)$, alors $\overline M\in GL_2(\Z/5\Z)$. »
+C: Il suffit d'un déterminant non nul dans $\R$ mais multiple de $5$. Le plus simple : $M=\begin{pmatrix}5&0\\0&1\end{pmatrix}$.
+L: Une matrice à coefficients dans un corps est inversible si et seulement si son déterminant est non nul. Le déterminant est un polynôme en les coefficients, donc $\det\overline M=\overline{\det M}$.
+R: **L'affirmation est fausse.** Prenons $M=\begin{pmatrix}5&0\\0&1\end{pmatrix}$, à coefficients entiers. On a $\det M=5\neq0$, donc $M\in GL_2(\R)$.
+Mais $\overline M=\begin{pmatrix}\overline0&\overline0\\\overline0&\overline1\end{pmatrix}$ a une ligne nulle : $\det\overline M=\overline0$, donc $\overline M\notin GL_2(\Z/5\Z)$.
+**Conclusion :** l'affirmation est fausse.
+S: Donne la matrice, calcule les **deux** déterminants et dis dans quel corps tu te places.
+
+Q: 1.e | Morphismes de corps
+N: Soient $K$ et $L$ deux corps commutatifs. Vrai ou faux ? « Un morphisme d'anneaux $\mu:K\to L$ est toujours injectif. »
+C: Un élément $x\neq0$ de $K$ a un inverse. Si $\mu(x)=0$, alors $1=\mu(x\,x^{-1})=0\cdot\mu(x^{-1})=0$ : impossible dans un corps.
+L: Un morphisme d'anneaux vérifie $\mu(1_K)=1_L$. C'est un morphisme de groupes additifs, donc il est injectif si et seulement si $\mathrm{Ker}\,\mu=\{0_K\}$. Dans un corps, $1\neq0$.
+R: **L'affirmation est vraie.** Soit $\mu:K\to L$ un morphisme d'anneaux. Comme $\mu$ est un morphisme de groupes de $(K,+)$ dans $(L,+)$, il suffit de montrer que $\mathrm{Ker}\,\mu=\{0_K\}$.
+Soit $x\in K$ avec $x\neq0_K$. Comme $K$ est un corps, $x$ est inversible et
+$$\mu(x)\,\mu(x^{-1})=\mu(x\,x^{-1})=\mu(1_K)=1_L\neq0_L.$$
+Donc $\mu(x)\neq0_L$, c'est-à-dire $x\notin\mathrm{Ker}\,\mu$. Ainsi $\mathrm{Ker}\,\mu=\{0_K\}$.
+**Conclusion :** $\mu$ est injectif, et l'affirmation est vraie.
+J: Certains ont cherché des contre-exemples avec $\Z$ ou $GL_2(\Z)$, qui ne sont pas des corps, ou avec des applications mal définies. D'autres écrivent que $\mu(x-x')=0$ équivaut à $x-x'=0$ parce que $\mu$ est un morphisme : c'est justement ce qu'il faut démontrer.
+
+== Exercice 1 : compter des familles libres
+$p$ est un nombre premier et $K$ désigne le corps $\Z/p\Z$.
+
+Q: 2 | Ajouter un vecteur à une famille libre
+N: Soit $E$ un $K$-espace vectoriel et soit $k$ un entier strictement positif. Soit $(x_1,\dots,x_{k+1})$ une famille de $k+1$ vecteurs de $E$ telle que la famille $(x_1,\dots,x_k)$ est libre. Montrer que la famille $(x_1,\dots,x_{k+1})$ est libre si et seulement si le vecteur $x_{k+1}$ n'est pas combinaison linéaire des vecteurs $x_1,\dots,x_k$.
+C: Dans le plan, $x_1\neq0$ est libre. $(x_1,x_2)$ est libre exactement quand $x_2$ n'est pas sur la droite dirigée par $x_1$.
+L: $(x_1,\dots,x_m)$ est **libre** si, pour tous $\lambda_1,\dots,\lambda_m\in K$, $\sum\lambda_ix_i=0$ entraîne $\lambda_1=\dots=\lambda_m=0$. Elle est **liée** s'il existe des $\lambda_i$ **non tous nuls** tels que $\sum\lambda_ix_i=0$.
+R: On montre l'équivalence des contraires : $(x_1,\dots,x_{k+1})$ est liée si et seulement si $x_{k+1}$ est combinaison linéaire de $x_1,\dots,x_k$.
+**Sens réciproque.** Supposons $x_{k+1}=\sum_{i=1}^k\alpha_ix_i$ avec $\alpha_i\in K$. Alors $\sum_{i=1}^k\alpha_ix_i-x_{k+1}=0$. Le coefficient de $x_{k+1}$ est $-1\neq0$, donc les coefficients ne sont pas tous nuls : la famille est liée.
+**Sens direct.** Supposons $(x_1,\dots,x_{k+1})$ liée. Il existe $\beta_1,\dots,\beta_{k+1}\in K$ non tous nuls tels que $\sum_{i=1}^{k+1}\beta_ix_i=0$.
+Si $\beta_{k+1}=0$, alors $\sum_{i=1}^k\beta_ix_i=0$ et, comme $(x_1,\dots,x_k)$ est libre, $\beta_1=\dots=\beta_k=0$. Tous les $\beta_i$ seraient nuls : absurde.
+Donc $\beta_{k+1}\neq0$. Comme $K$ est un corps, $\beta_{k+1}$ est inversible et $x_{k+1}=-\sum_{i=1}^k\beta_{k+1}^{-1}\beta_i\,x_i$ : c'est une combinaison linéaire de $x_1,\dots,x_k$.
+**Conclusion.** Par contraposée des deux implications, $(x_1,\dots,x_{k+1})$ est libre si et seulement si $x_{k+1}$ n'est pas combinaison linéaire de $x_1,\dots,x_k$.
+J: Question proche du cours : **rédaction très précise attendue**, avec la définition exacte d'une famille libre. Une famille liée a des coefficients « non tous nuls », ce qui n'est pas « tous non nuls ». Il faut démontrer les deux implications en écrivant l'hypothèse de chacune.
+
+Q: 3 | Nombre de familles libres
+N: Soient $n$ et $k$ deux entiers strictement positifs vérifiant $k\leq n$. Montrer par récurrence que le nombre de familles libres constituées de $k$ vecteurs de $K^n$ vaut $(p^n-1)(p^n-p)\cdots(p^n-p^{k-1})$.
+C: $p=2$, $n=2$ : $K^2$ a $4$ vecteurs. Pour $x_1$, on prend un vecteur non nul : $3$ choix. Pour $x_2$, on évite $\mathrm{Vect}(x_1)=\{0,x_1\}$ : $4-2=2$ choix. Total $3\times2=(2^2-1)(2^2-2)$.
+L: Si $(x_1,\dots,x_k)$ est libre, l'application $(\lambda_1,\dots,\lambda_k)\mapsto\sum\lambda_ix_i$ est une bijection de $K^k$ sur $\mathrm{Vect}(x_1,\dots,x_k)$. Ce sous-espace a donc $p^k$ éléments.
+R: On fixe $n\geq1$ et on raisonne par récurrence finie **sur $k\in[\![1,n]\!]$**. Soit $\mathcal P(k)$ : « le nombre de familles libres de $k$ vecteurs de $K^n$ est $\prod_{i=0}^{k-1}(p^n-p^i)$ ».
+**Initialisation.** Une famille $(x_1)$ est libre si et seulement si $x_1\neq0$. Comme $K^n$ a $p^n$ éléments, il y a $p^n-1$ familles libres d'un vecteur : $\mathcal P(1)$ est vraie.
+**Hérédité.** Soit $k\in[\![1,n-1]\!]$ tel que $\mathcal P(k)$ soit vraie. Si $(x_1,\dots,x_{k+1})$ est libre, alors $(x_1,\dots,x_k)$ l'est aussi. D'après la question 2, on obtient donc toutes les familles libres de $k+1$ vecteurs, une fois chacune, en choisissant :
+• une famille libre $(x_1,\dots,x_k)$ : $\prod_{i=0}^{k-1}(p^n-p^i)$ choix d'après $\mathcal P(k)$ ;
+• puis un vecteur $x_{k+1}\in K^n\setminus\mathrm{Vect}(x_1,\dots,x_k)$. Comme $(x_1,\dots,x_k)$ est **libre**, $\mathrm{Vect}(x_1,\dots,x_k)$ est de dimension $k$ et a $p^k$ éléments : il y a $p^n-p^k$ choix, nombre qui ne dépend pas de la famille choisie.
+Le nombre cherché est donc $\prod_{i=0}^{k-1}(p^n-p^i)\times(p^n-p^k)=\prod_{i=0}^k(p^n-p^i)$ : $\mathcal P(k+1)$ est vraie.
+**Conclusion.** Pour tout $k\in[\![1,n]\!]$, il y a $(p^n-1)(p^n-p)\cdots(p^n-p^{k-1})$ familles libres de $k$ vecteurs de $K^n$.
+J: La rédaction de cette première récurrence devait être **exemplaire** : dire si l'on raisonne sur $k$ ou sur $n$, et pour quel $k$ on fait l'hypothèse. Il fallait préciser que $\mathrm{Vect}(x_1,\dots,x_k)$ a $p^k$ éléments **grâce à la liberté** de la famille.
+
+Q: 4 | Cardinal de $GL_n(K)$
+N: Soit $n$ un entier strictement positif. Déterminer le cardinal de $GL_n(K)$.
+C: Pour $n=2$ et $p=2$ : une matrice $2\times2$ inversible, c'est un couple de colonnes libre, et on en a trouvé $6$.
+L: Une matrice carrée de taille $n$ est inversible si et seulement si ses $n$ colonnes forment une famille libre de $K^n$.
+R: Une matrice $M\in M_n(K)$ est inversible si et seulement si la famille $(C_1,\dots,C_n)$ de ses colonnes est libre dans $K^n$. L'application qui à $M$ associe la famille de ses colonnes est une bijection de $M_n(K)$ sur $(K^n)^n$ ; elle induit donc une bijection de $GL_n(K)$ sur l'ensemble des familles libres de $n$ vecteurs de $K^n$.
+D'après la question 3 avec $k=n$,
+$$|GL_n(K)|=(p^n-1)(p^n-p)\cdots(p^n-p^{n-1}).$$
+J: La réponse a souvent été donnée **sans explication**, ce qui n'est pas suffisant : écris le lien entre matrice inversible et colonnes libres.
+
+== Exercice 2 : le groupe multiplicatif d'un corps fini est cyclique
+$\varphi$ est l'indicatrice d'Euler. Pour $n\in\N^*$, $D_n$ est l'ensemble des entiers naturels qui divisent $n$, et $f(n)=\sum_{d\in D_n}\varphi(d)$.
+
+Q: 5.a | Le cas $n=p^k$
+N: Soit $p$ un nombre premier. Pour tout entier $i$, calculer $\varphi(p^i)$. En déduire la valeur de $f(p^k)$ pour tout entier $k$ strictement positif.
+C: $n=8$ : $\varphi(1)+\varphi(2)+\varphi(4)+\varphi(8)=1+1+2+4=8$.
+L: Les diviseurs positifs de $p^k$ sont $1,p,p^2,\dots,p^k$. Une somme télescopique : $\sum_{i=1}^k(u_i-u_{i-1})=u_k-u_0$.
+R: Pour $i=0$, $\varphi(1)=1$.
+Soit $i\geq1$. Un entier $a\in[\![1,p^i]\!]$ n'est pas premier avec $p^i$ si et seulement si $p$ divise $a$, car $p$ est le seul diviseur premier de $p^i$. Les multiples de $p$ dans $[\![1,p^i]\!]$ sont les $pb$ avec $b\in[\![1,p^{i-1}]\!]$ : il y en a $p^{i-1}$. Donc $\varphi(p^i)=p^i-p^{i-1}$.
+Soit $k\geq1$. Les diviseurs positifs de $p^k$ sont les $p^i$ pour $i\in[\![0,k]\!]$, donc
+$$f(p^k)=\varphi(1)+\sum_{i=1}^k\left(p^i-p^{i-1}\right)=1+p^k-1=p^k.$$
+J: Pour beaucoup, chercher les entiers premiers avec $p^i$ était confondu avec chercher ses diviseurs.
+
+Q: 5.b | Diviseurs d'un produit
+N: Soient $m_1$ et $m_2$ deux entiers naturels non nuls premiers entre eux. Montrer que l'application $P:D_{m_1}\times D_{m_2}\to D_{m_1m_2}$, $(d_1,d_2)\mapsto d_1d_2$, est bien définie et qu'elle est bijective.
+C: $m_1=4$, $m_2=3$ : $D_4=\{1,2,4\}$, $D_3=\{1,3\}$, et les produits donnent $1,2,4,3,6,12$ : exactement les diviseurs de $12$. Pour revenir en arrière, $6$ donne $d_1=\mathrm{pgcd}(6,4)=2$ et $d_2=\mathrm{pgcd}(6,3)=3$.
+L: Théorème de Gauss : si $a$ divise $bc$ et si $a$ est premier avec $b$, alors $a$ divise $c$. Conséquence : si $a$ et $b$ sont premiers entre eux et divisent $n$, alors $ab$ divise $n$.
+R: **Bien définie.** Si $d_1\mid m_1$ et $d_2\mid m_2$, alors $d_1d_2\mid m_1m_2$. (Cette partie n'utilise pas que $m_1$ et $m_2$ sont premiers entre eux.)
+**Injective.** Soient $(d_1,d_2)$ et $(d_1',d_2')$ dans $D_{m_1}\times D_{m_2}$ tels que $d_1d_2=d_1'd_2'$. Alors $d_1$ divise $d_1'd_2'$. Or $d_1\mid m_1$, $d_2'\mid m_2$ et $m_1\wedge m_2=1$, donc $d_1$ et $d_2'$ sont premiers entre eux. D'après le théorème de Gauss, $d_1$ divise $d_1'$. En échangeant les rôles, $d_1'$ divise $d_1$. Ces entiers sont positifs, donc $d_1=d_1'$. Comme $d_1\neq0$, on en déduit $d_2=d_2'$.
+**Surjective.** Soit $d\in D_{m_1m_2}$. Posons $d_1=\mathrm{pgcd}(d,m_1)$ et $d_2=\mathrm{pgcd}(d,m_2)$, de sorte que $(d_1,d_2)\in D_{m_1}\times D_{m_2}$. Montrons que $d=d_1d_2$.
+• $d_1$ et $d_2$ divisent $d$ et sont premiers entre eux (ils divisent $m_1$ et $m_2$), donc $d_1d_2$ divise $d$.
+• Écrivons $d=d_1d'$ et $m_1=d_1m_1'$, avec $d'\wedge m_1'=1$. Comme $d$ divise $m_1m_2$, $d'$ divise $m_1'm_2$, donc $d'$ divise $m_2$ (Gauss). Comme $d'$ divise aussi $d$, $d'$ divise $d_2$. Donc $d=d_1d'$ divise $d_1d_2$.
+Ces entiers sont positifs, donc $d=d_1d_2=P(d_1,d_2)$.
+**Conclusion.** $P$ est bien définie et bijective.
+J: Des arguments hors sujet attirent la méfiance du correcteur : utiliser « premiers entre eux » pour la bonne définition, invoquer le théorème chinois ou la dimension, ou passer de l'injectivité à la surjectivité par une égalité de cardinaux **non prouvée**.
+
+Q: 5.c | $f$ est multiplicative
+N: En déduire que, lorsque $m_1$ et $m_2$ sont deux entiers naturels non nuls premiers entre eux, on a $f(m_1)f(m_2)=f(m_1m_2)$.
+C: $f(4)f(3)=(1+1+2)(1+2)$. En développant, on obtient les $\varphi(d_1)\varphi(d_2)$, c'est-à-dire les $\varphi(d_1d_2)$, un par diviseur de $12$.
+L: Le sujet rappelle que $\varphi(r)\varphi(s)=\varphi(rs)$ si $r$ et $s$ sont premiers entre eux.
+R: En développant le produit de deux sommes finies,
+$$f(m_1)f(m_2)=\sum_{d_1\in D_{m_1}}\varphi(d_1)\sum_{d_2\in D_{m_2}}\varphi(d_2)=\sum_{(d_1,d_2)\in D_{m_1}\times D_{m_2}}\varphi(d_1)\varphi(d_2).$$
+Si $d_1\mid m_1$ et $d_2\mid m_2$, alors $d_1$ et $d_2$ sont premiers entre eux, car un diviseur commun divise $m_1$ et $m_2$. Donc $\varphi(d_1)\varphi(d_2)=\varphi(d_1d_2)$.
+Comme $P:(d_1,d_2)\mapsto d_1d_2$ est une bijection de $D_{m_1}\times D_{m_2}$ sur $D_{m_1m_2}$ (question 5.b), le changement d'indice $d=d_1d_2$ donne
+$$f(m_1)f(m_2)=\sum_{(d_1,d_2)}\varphi(d_1d_2)=\sum_{d\in D_{m_1m_2}}\varphi(d)=f(m_1m_2).$$
+S: Dis à quel endroit tu utilises la **bijection** : c'est elle qui permet le changement d'indice.
+
+Q: 5.d | $n=\sum\varphi(d)$
+N: Montrer que pour tout entier $n$ strictement positif on a l'égalité $n=\sum_{d\in D_n}\varphi(d)$.
+C: $n=12=4\times3$ : $f(12)=f(4)f(3)=4\times3=12$. Avec trois facteurs premiers, on recommence une fois de plus : d'où une récurrence.
+L: Tout entier $n\geq2$ s'écrit $n=p_1^{\alpha_1}\cdots p_r^{\alpha_r}$ avec $p_1,\dots,p_r$ premiers deux à deux distincts et $\alpha_1,\dots,\alpha_r\in\N^*$.
+R: Il s'agit de montrer que $f(n)=n$ pour tout $n\geq1$. Pour $n=1$, $f(1)=\varphi(1)=1$.
+Pour $r\geq1$, soit $\mathcal P(r)$ : « pour tout entier $n$ ayant exactement $r$ diviseurs premiers distincts, $f(n)=n$ ».
+**Initialisation.** Si $n=p^\alpha$ avec $\alpha\geq1$, $f(n)=n$ d'après 5.a : $\mathcal P(1)$ est vraie.
+**Hérédité.** Soit $r\geq1$ tel que $\mathcal P(r)$ soit vraie. Soit $n=p_1^{\alpha_1}\cdots p_{r+1}^{\alpha_{r+1}}$ avec les $p_i$ premiers deux à deux distincts et les $\alpha_i\geq1$. Posons $m=p_1^{\alpha_1}\cdots p_r^{\alpha_r}$. Les entiers $m$ et $p_{r+1}^{\alpha_{r+1}}$ sont premiers entre eux, donc d'après 5.c, puis $\mathcal P(r)$ et 5.a,
+$$f(n)=f(m)\,f\left(p_{r+1}^{\alpha_{r+1}}\right)=m\,p_{r+1}^{\alpha_{r+1}}=n.$$
+Donc $\mathcal P(r+1)$ est vraie.
+**Conclusion.** Pour tout $n\in\N^*$, $n=\sum_{d\in D_n}\varphi(d)$.
+J: Il fallait **généraliser** la question précédente à plus de deux facteurs avant de l'utiliser. Dans la décomposition en facteurs premiers, préciser que les $p_i$ sont premiers et deux à deux distincts, et que les exposants sont des entiers non nuls.
+
+Q: 6.a | Compter selon l'ordre
+N: Soit $(K,+,\cdot)$ un corps de cardinal fini égal à $c+1$ et $K^*=K\setminus\{0\}$. Pour $d\in D_c$, on note $N(d)$ le nombre d'éléments de $(K^*,\cdot)$ qui sont d'ordre $d$. Déterminer la valeur de $\sum_{d\in D_c}N(d)$.
+C: Dans $(\Z/7\Z)^*$, $c=6$ : $1$ est d'ordre $1$, $6$ d'ordre $2$, $2$ et $4$ d'ordre $3$, $3$ et $5$ d'ordre $6$. Total : $1+1+2+2=6$.
+L: Théorème de Lagrange : l'ordre d'un élément d'un groupe fini divise le cardinal du groupe.
+R: Le groupe $(K^*,\cdot)$ est fini, de cardinal $c$. D'après le théorème de Lagrange, l'ordre de tout élément de $K^*$ appartient à $D_c$. Chaque élément a un ordre et un seul, donc les ensembles $\{x\in K^*:x\text{ est d'ordre }d\}$, pour $d\in D_c$, sont deux à deux disjoints et leur réunion est $K^*$. En prenant les cardinaux, $\sum_{d\in D_c}N(d)=c$.
+S: Cite le théorème de Lagrange et dis « réunion disjointe » : ce sont les deux arguments.
+
+Q: 6.b.i | Les éléments d'ordre $d$
+N: Soit $d\in D_c$. On suppose qu'il existe un élément $x$ d'ordre $d$ dans $K^*$ et on note $H$ le sous-groupe de $(K^*,\cdot)$ engendré par $x$. En introduisant un polynôme judicieux, montrer que tout élément d'ordre $d$ de $K^*$ est dans $H$.
+C: Dans $\Z/7\Z$, $x=2$ est d'ordre $3$ et $H=\{1,2,4\}$. Ce sont trois racines de $X^3-1$, qui n'en a pas plus de trois : tout élément d'ordre $3$ est déjà dans $H$.
+L: Dans $K[X]$ avec $K$ un corps (commutatif), un polynôme non nul de degré $d$ a au plus $d$ racines.
+R: Comme $x$ est d'ordre $d$, $H=\{1,x,\dots,x^{d-1}\}$ a exactement $d$ éléments. Pour tout $h=x^k\in H$, $h^d=(x^d)^k=1$ : $h$ est racine du polynôme $X^d-1\in K[X]$.
+Ce polynôme est de degré $d$ et $K$ est un corps, donc il a au plus $d$ racines dans $K$. Les $d$ éléments de $H$ sont donc **toutes** ses racines.
+Soit $y\in K^*$ d'ordre $d$. Alors $y^d=1$, donc $y$ est racine de $X^d-1$, donc $y\in H$.
+S: Précise que $H$ a exactement $d$ éléments, et que l'argument sur les racines vient de ce que $K$ est un corps.
+
+Q: 6.b.ii | $N(d)\leq\varphi(d)$
+N: Montrer que pour tous les éléments $d$ de $D_c$ on a l'inégalité $N(d)\leq\varphi(d)$.
+C: Deux cas seulement : soit il n'y a aucun élément d'ordre $d$ et $N(d)=0$, soit il y en a un et on compte les générateurs de $H$.
+L: Un groupe cyclique de cardinal $d$ a exactement $\varphi(d)$ générateurs.
+R: Soit $d\in D_c$.
+**Premier cas : aucun élément de $K^*$ n'est d'ordre $d$.** Alors $N(d)=0\leq\varphi(d)$.
+**Second cas : il existe $x\in K^*$ d'ordre $d$.** Soit $H=\langle x\rangle$, groupe cyclique de cardinal $d$. D'après 6.b.i, tout élément d'ordre $d$ de $K^*$ est dans $H$ ; il engendre alors un sous-groupe de $H$ à $d$ éléments, donc il engendre $H$. Or $H$ est isomorphe à $(\Z/d\Z,+)$, qui a $\varphi(d)$ générateurs. Donc $N(d)\leq\varphi(d)$.
+Dans tous les cas, $N(d)\leq\varphi(d)$.
+S: Traite les **deux** cas : oublier $N(d)=0$ est l'erreur naturelle ici.
+
+Q: 6.c | Conclusion : $K^*$ est cyclique
+N: Montrer que pour tout entier $d$ de $D_c$ on a l'égalité $N(d)=\varphi(d)$. En déduire que $(K^*,\cdot)$ est un groupe cyclique.
+C: Si $a\leq a'$, $b\leq b'$ et $a+b=a'+b'$, alors $a=a'$ et $b=b'$. Ici, les deux sommes valent $c$.
+L: Une somme finie de réels positifs est nulle si et seulement si tous ses termes sont nuls.
+R: D'après 6.a, $\sum_{d\in D_c}N(d)=c$. D'après 5.d appliquée à $n=c$, $\sum_{d\in D_c}\varphi(d)=c$. En soustrayant,
+$$\sum_{d\in D_c}\left(\varphi(d)-N(d)\right)=0.$$
+D'après 6.b.ii, chaque terme est positif ou nul. Une somme finie de termes positifs qui est nulle a tous ses termes nuls : pour tout $d\in D_c$, $N(d)=\varphi(d)$.
+En particulier, pour $d=c$, $N(c)=\varphi(c)\geq1$, car $1$ est premier avec $c$. Il existe donc un élément $g\in K^*$ d'ordre $c$. Le sous-groupe $\langle g\rangle$ a $c$ éléments, comme $K^*$, donc $\langle g\rangle=K^*$ : le groupe $(K^*,\cdot)$ est cyclique.
+S: Justifie $\varphi(c)\geq1$ : c'est ce qui donne l'existence du générateur.

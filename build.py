@@ -67,3 +67,44 @@ with open("data/chapitres.json", "w", encoding="utf-8") as f:
     json.dump(chapters, f, ensure_ascii=False, separators=(",", ":"))
 n = sum(len(c["items"]) for c in chapters)
 print(f"{len(chapters)} chapitres, {n} questions :", ", ".join(f"{c['id']} ({len(c['items'])})" for c in chapters))
+
+# --- Annales guidées : src/annales/*.txt -> data/annales.json ---
+# En-tête : # titre | thème | clé du sujet (25-ep1) | partie traitée
+# == titre de partie, puis des lignes d'introduction
+# Q: numéro | titre court, puis des rubriques N: énoncé, C: exemple concret, L: rappel de cours,
+# R: rédaction, J: rapport du jury, S: conseil (J ou S obligatoire). Une ligne = un paragraphe.
+annales, errors = [], []
+for path in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "src", "annales", "*.txt")), reverse=True):
+    base = os.path.basename(path)[:-4]
+    lines = [l.rstrip() for l in open(path, encoding="utf-8") if l.strip()]
+    titre, theme, cle, couv = [x.strip() for x in lines[0].lstrip("# ").split("|")]
+    parts, cur = [], None
+    for l in lines[1:]:
+        if l.startswith("== "):
+            parts.append({"titre": l[3:], "intro": [], "qs": []}); cur = parts[-1]["intro"]; continue
+        m = re.match(r"([QNCLRJS]):\s*(.*)", l)
+        if not m:
+            cur.append(l); continue
+        k, v = m.groups()
+        if k == "Q":
+            num, t = [x.strip() for x in v.split("|", 1)]
+            q = {"id": f"{base}-{num}", "num": num, "titre": t}; parts[-1]["qs"].append(q); cur = None
+        else:
+            if k in q: errors.append(f"{q['id']}: rubrique {k} en double")
+            cur = q[k] = [v]
+    for p in parts:
+        for l in p["intro"]:
+            if l.count("$") % 2: errors.append(f"{base}: $ impair : {l[:60]}")
+        for q in p["qs"]:
+            for k in "NCLR":
+                if k not in q: errors.append(f"{q['id']}: rubrique {k} manquante")
+            if "J" not in q and "S" not in q: errors.append(f"{q['id']}: rubrique J ou S manquante")
+            for k in "NCLRJS":
+                for l in q.get(k, []):
+                    if l.count("$") % 2 or l.count("**") % 2: errors.append(f"{q['id']} {k}: $ ou ** impair : {l[:60]}")
+    annales.append({"id": base, "titre": titre, "theme": theme, "cle": cle, "couv": couv, "parts": parts})
+if errors:
+    print("\n".join(errors), file=sys.stderr); sys.exit(1)
+with open("data/annales.json", "w", encoding="utf-8") as f:
+    json.dump(annales, f, ensure_ascii=False, separators=(",", ":"))
+print("Annales :", ", ".join(f"{a['id']} ({sum(len(p['qs']) for p in a['parts'])})" for a in annales))

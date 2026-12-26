@@ -29,6 +29,7 @@ main{max-width:860px;margin:0 auto;padding:18px max(4vw,16px) calc(40px + env(sa
 @media(prefers-color-scheme:dark){.btn{color:#0f1220}}
 .btn.ghost{background:transparent;color:var(--blue)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+a:not(.btn){color:var(--blue)}
 .mut{color:var(--mut);font-size:14px}
 .big{font-family:Charter,Georgia,serif;font-size:44px;line-height:1;color:var(--blue);font-weight:700}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -64,7 +65,30 @@ main{max-width:860px;margin:0 auto;padding:18px max(4vw,16px) calc(40px + env(sa
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-weight:600}
 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn:focus-visible,.opt:focus-visible,.ch:focus-visible,.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{display:block;text-align:left;background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:14px 16px;cursor:pointer;width:100%}
+.tile:hover{background:var(--blue2)}
+.tile b{display:block;font-family:Charter,Georgia,serif;font-size:21px;color:var(--blue);margin-bottom:2px}
+.tile .now{display:block;margin-top:6px;font-weight:600;color:var(--red)}
+.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.pill.e1{border-color:var(--red);color:var(--red)}.pill.e2{border-color:var(--blue);color:var(--blue)}.pill.e3{border-color:var(--ok);color:var(--ok)}
+.txt p{margin:0 0 .6em}.txt p:last-child{margin-bottom:0}.txt p.li{padding-left:1.1em;text-indent:-.8em}
+.txt{overflow-wrap:anywhere}
+.txt .katex{text-indent:0}
+.txt .katex-display{margin:.6em 0;padding:2px 0}
+.txt .large{text-align:center;overflow-x:auto;overflow-y:hidden;margin:.6em 0;line-height:3.1}
+.enonce{font-size:18px;line-height:1.55}
+.aide{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:12px 14px;margin-top:12px;background:var(--card)}
+.aide h3{font-size:18px;color:var(--blue)}
+.aide.red{border-left-color:var(--red)}.aide.red h3{color:var(--red)}
+.aide.ok{border-left-color:var(--ok)}.aide.ok h3{color:var(--ok)}
+.clock{font-family:Charter,Georgia,serif;font-variant-numeric:tabular-nums;font-size:clamp(52px,14vw,88px);line-height:1;color:var(--blue);font-weight:700;margin:6px 0}
+.clock.over{color:var(--red)}
+.field{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:4px 0 12px}
+textarea.field{min-height:90px;resize:vertical}
+.steps{padding-left:1.2em;margin:.4em 0}.steps li{margin:.3em 0}
+.field:focus-visible,.tile:focus-visible,.btn:focus-visible,.opt:focus-visible,.ch:focus-visible,.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -82,7 +106,8 @@ const $ = s => document.querySelector(s), app = $("#app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dayN = (d = new Date()) => Math.floor((d - d.getTimezoneOffset() * 60000) / 864e5);
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const tex = el => { if (window.renderMathInElement) renderMathInElement(el, {delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], throwOnError:false}); };
+const MAC = {"\\K":"\\mathbb{K}","\\R":"\\mathbb{R}","\\C":"\\mathbb{C}","\\Z":"\\mathbb{Z}","\\N":"\\mathbb{N}","\\Q":"\\mathbb{Q}"};
+const tex = el => { if (window.renderMathInElement) renderMathInElement(el, {delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], macros:MAC, throwOnError:false}); };
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 
 const KEY = "agreg-ecrit-v1";
@@ -90,21 +115,25 @@ let S = {q:{}, nouv:10};
 try { const r = JSON.parse(localStorage.getItem(KEY)); if (r && r.q) S = Object.assign(S, r); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
-let CH = [], ALL = [], BYID = {};
+let CH = [], ALL = [], BYID = {}, AN = [], TICK = null;
 const stat = list => { let m = 0, v = 0, ok = 0, ko = 0; const t = dayN(); for (const it of list) { const s = S.q[it.id]; if (!s) continue; v++; if (s.b >= 3) m++; ok += s.ok; ko += s.ko; } return {n:list.length, vu:v, mai:m, taux: ok + ko ? Math.round(ok / (ok + ko) * 100) : null}; };
 const dueOf = list => { const t = dayN(); return list.filter(it => S.q[it.id] && S.q[it.id].d <= t); };
 
 /* ---------- accueil ---------- */
 function home() {
+  TICK = null;
   const t = dayN(), j = dayN(ECRIT) - t, due = dueOf(ALL), st = stat(ALL), errs = ALL.filter(it => S.q[it.id] && S.q[it.id].last === 0);
   app.innerHTML = `<div class="panel"><div class="kpis"><div><div class="big">${Math.max(0, j)}</div><div class="mut">jours avant l'écrit</div></div><div><div class="big">${st.mai}</div><div class="mut">questions maîtrisées sur ${st.n}</div></div><div><div class="big">${st.taux ?? "–"}${st.taux !== null ? "<small style='font-size:.5em'>%</small>" : ""}</div><div class="mut">de bonnes réponses</div></div></div>
   <div class="btns"><button class="btn" id="jour">Révision du jour · ${due.length} à revoir + ${S.nouv} nouvelles</button>${errs.length ? `<button class="btn ghost" id="errs">Refaire mes ${errs.length} erreurs</button>` : ""}</div></div>
+  ${tuiles()}
   ${Object.keys(DOM).filter(d => CH.some(c => c.dom === d)).map(d => `<h2 class="dom">${DOM[d]}</h2>${CH.filter(c => c.dom === d).map(c => { const s = stat(c.items);
     return `<button class="ch" data-c="${c.id}"><b>${esc(c.titre)}</b><span class="pct">${s.mai}/${s.n} maîtrisées</span><span class="bar"><i style="width:${s.mai / s.n * 100}%;background:var(--ok)"></i><i style="width:${(s.vu - s.mai) / s.n * 100}%;background:var(--blue)"></i></span></button>`; }).join("")}`).join("")}
   <p class="mut" style="margin-top:20px">Tes résultats restent sur cet appareil. Une question est « maîtrisée » quand tu l'as réussie deux fois de suite à quelques jours d'écart.</p>`;
   $("#jour").onclick = () => { const fresh = shuffle(ALL.filter(it => !S.q[it.id])).slice(0, S.nouv); serie(shuffle(due.slice(0, 40)).concat(fresh), "Révision du jour"); };
   if ($("#errs")) $("#errs").onclick = () => serie(shuffle(errs.slice()).slice(0, 20), "Mes erreurs");
   app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => chapitre(b.dataset.c));
+  if ($("#tan")) $("#tan").onclick = annales;
+  $("#teb").onclick = blanche;
   scrollTo(0, 0);
 }
 
@@ -179,11 +208,165 @@ function fin(abandon) {
   if ($("#re")) $("#re").onclick = () => serie(shuffle(ko), titre, retour);
 }
 
+/* ---------- annales guidées ---------- */
+const EVAL = ["", "À refaire", "Réussie avec aide", "Réussie sans aide"];
+const qsOf = a => a.parts.flatMap(p => p.qs);
+const anDue = () => { const t = dayN(), out = []; for (const a of AN) if (!enCours(a.cle)) for (const q of qsOf(a)) { const s = S.an && S.an[q.id]; if (s && s.d <= t) out.push([a, q]); } return out; };
+const insec = l => l.split("$").map((x, i) => i % 2 ? x : x.replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0")).join("$");
+// Une formule centrée trop large est recomposée en ligne : KaTeX peut alors la couper aux signes = et ≤.
+const ajuste = el => el.querySelectorAll(".katex-display").forEach(d => {
+  if (d.scrollWidth <= d.clientWidth + 1) return;
+  const t = d.querySelector("annotation").textContent, x = document.createElement("div");
+  x.className = "large"; katex.render("\\displaystyle " + t, x, {macros:MAC, throwOnError:false}); d.replaceWith(x);
+});
+const para = L => L.map(l => l.startsWith("$$") ? l : insec(l)).map(l => l.startsWith("$$") ? `<div>${md(l)}</div>` : `<p${l.startsWith("• ") ? ' class="li"' : ""}>${md(l)}</p>`).join("");
+const nomCle = c => `20${c.slice(0, 2)} · Épreuve ${c.slice(-1)}`;
+const enCours = cle => S.eb && S.eb.cle === cle;
+
+function tuiles() {
+  const due = anDue().length, tot = AN.reduce((n, a) => n + qsOf(a).length, 0), ok = AN.reduce((n, a) => n + qsOf(a).filter(q => S.an && S.an[q.id] && S.an[q.id].e === 3).length, 0);
+  return `<div class="tiles">${AN.length ? `<button class="tile" id="tan"><b>Annales guidées</b><span class="mut">${tot} questions de début d'épreuve, avec aides et rédaction complète. ${ok} réussie${ok > 1 ? "s" : ""} sans aide.</span>${due ? `<span class="now">${due} à réécrire aujourd'hui</span>` : ""}</button>` : ""}
+  <button class="tile" id="teb"><b>Épreuve blanche</b><span class="mut">Un vrai sujet du jury, le chrono, puis le bilan et les corrigés.</span>${S.eb ? `<span class="now">${nomCle(S.eb.cle)} ${S.eb.run ? "en cours" : "en pause"}</span>` : ""}</button></div>`;
+}
+function annales() {
+  TICK = null;
+  const due = anDue();
+  app.innerHTML = `<p><button class="btn ghost" id="back">← Accueil</button></p><h1>Annales guidées</h1>
+  <p>Cherche d'abord sur une feuille. Si tu bloques, ouvre une aide : un exemple concret, puis le rappel de cours, puis la rédaction complète. Ensuite, cache tout et réécris la réponse de tête.</p>
+  ${due.length ? `<div class="btns" style="margin-bottom:14px"><button class="btn" id="due">Réécrire de tête · ${due.length} question${due.length > 1 ? "s" : ""}</button></div>` : ""}
+  ${AN.map(a => { const Q = qsOf(a), n = Q.filter(q => S.an && S.an[q.id] && S.an[q.id].e === 3).length, v = Q.filter(q => S.an && S.an[q.id]).length;
+    return `<button class="ch" data-a="${a.id}"><b>${esc(a.titre)} : ${esc(a.theme)}</b><span class="pct">${n}/${Q.length} sans aide</span><span class="mut" style="grid-column:1/-1">${esc(a.couv)}</span><span class="bar"><i style="width:${n / Q.length * 100}%;background:var(--ok)"></i><i style="width:${(v - n) / Q.length * 100}%;background:var(--blue)"></i></span></button>`; }).join("")}
+  <p class="mut" style="margin-top:16px">Les énoncés viennent des sujets officiels. Les aides et les rédactions ont été écrites par Claude, à partir des corrigés et des rapports du jury : elles ne sont pas officielles. Si une étape te paraît douteuse, signale-la.</p>`;
+  $("#back").onclick = home;
+  if ($("#due")) $("#due").onclick = () => { const [a, q] = due[0]; annaleQ(a, q); };
+  app.querySelectorAll("[data-a]").forEach(b => b.onclick = () => annale(AN.find(a => a.id === b.dataset.a)));
+  tex(app); scrollTo(0, 0);
+}
+function annale(a) {
+  TICK = null;
+  if (enCours(a.cle)) { app.innerHTML = `<div class="panel"><h2>Épreuve blanche en cours sur ce sujet</h2><p>Les aides et les corrections s'ouvriront quand tu auras terminé l'épreuve.</p><div class="btns"><button class="btn" id="b">Revenir à l'épreuve</button><button class="btn ghost" id="c">Annales guidées</button></div></div>`; $("#b").onclick = blanche; $("#c").onclick = annales; return; }
+  app.innerHTML = `<p><button class="btn ghost" id="back">← Annales guidées</button></p><h1>${esc(a.titre)}</h1><p>${esc(a.theme)}. ${esc(a.couv)}. <a href="${urlSujet(a.cle)}" target="_blank" rel="noopener">Sujet officiel (PDF)</a></p>
+  ${a.parts.map(p => `<h2 class="dom">${md(p.titre)}</h2>${p.qs.map(q => { const s = S.an && S.an[q.id]; return `<button class="ch" data-q="${q.id}"><b>${esc(q.num)}. ${md(q.titre)}</b>${s ? `<span class="pill e${s.e}">${EVAL[s.e]}</span>` : `<span class="pill">Pas faite</span>`}</button>`; }).join("")}`).join("")}`;
+  $("#back").onclick = annales;
+  app.querySelectorAll("[data-q]").forEach(b => b.onclick = () => annaleQ(a, qsOf(a).find(q => q.id === b.dataset.q)));
+  tex(app); scrollTo(0, 0);
+}
+function annaleQ(a, q) {
+  TICK = null;
+  const Q = qsOf(a), i = Q.indexOf(q), p = a.parts.find(x => x.qs.includes(q)), s = S.an && S.an[q.id];
+  const AIDES = [["C", "Un exemple concret", ""], ["L", "Le rappel de cours", ""], ["R", "La rédaction complète", " ok"]];
+  app.innerHTML = `<div class="qhead"><button class="btn ghost" id="back">← ${esc(a.titre)}</button><span class="mut">Question ${i + 1}/${Q.length}</span></div>
+  <div class="panel"><span class="tag">Question ${esc(q.num)}</span>${s ? ` <span class="pill e${s.e}">${EVAL[s.e]}</span>` : ""}
+   ${p.intro.length ? `<div class="txt mut">${para(p.intro)}</div>` : ""}<div class="txt enonce" style="margin-top:8px">${para(q.N)}</div>
+   <div class="btns" id="ab">${AIDES.map(([k, l]) => `<button class="btn ghost" data-k="${k}" aria-expanded="false">${l}</button>`).join("")}</div>
+   ${AIDES.map(([k, l, c]) => `<div class="aide${c} txt" id="z${k}" hidden><h3>${l}</h3>${para(q[k])}</div>`).join("")}
+   <div id="zJ" hidden>${q.J ? `<div class="aide red txt"><h3>Ce que dit le rapport du jury</h3>${para(q.J)}</div>` : ""}${q.S ? `<div class="aide red txt"><h3>À soigner (conseil de Claude)</h3>${para(q.S)}</div>` : ""}
+    <div class="btns"><button class="btn" id="hide">Tout cacher et réécrire de tête</button></div></div></div>
+  <div class="panel"><h2>Où en es-tu sur cette question ?</h2><p class="mut" id="evt">Compare ta copie avec la rédaction complète, phrase par phrase, puis note-toi.</p><div class="seg">${[1, 2, 3].map(e => `<button class="chip ${s && s.e === e ? "on" : ""}" data-e="${e}">${EVAL[e]}</button>`).join("")}</div></div>
+  <div class="btns">${i > 0 ? `<button class="btn ghost" id="pv">← ${esc(Q[i - 1].num)}</button>` : ""}${i < Q.length - 1 ? `<button class="btn" id="nx">Question ${esc(Q[i + 1].num)} →</button>` : ""}</div>`;
+  tex(app);
+  const show = (k, on) => { $("#z" + k).hidden = !on; const b = app.querySelector(`[data-k="${k}"]`); b.classList.toggle("ghost", !on); b.setAttribute("aria-expanded", on); if (k === "R") $("#zJ").hidden = !on; if (on) ajuste($("#z" + k)); };
+  app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const k = b.dataset.k, on = $("#z" + k).hidden; show(k, on); if (on) $("#z" + k).scrollIntoView({block:"nearest", behavior:"smooth"}); });
+  $("#hide").onclick = () => { ["C", "L", "R"].forEach(k => show(k, false)); scrollTo(0, 0); };
+  app.querySelectorAll("[data-e]").forEach(b => b.onclick = () => {
+    const e = +b.dataset.e, t = dayN(), old = (S.an || (S.an = {}))[q.id] || {};
+    // Une seule progression par jour : re-cliquer le même jour repart de l'état de la veille.
+    const base = old.j === t ? old.b0 : old.b || 0, nb = e === 3 ? Math.min(4, base + 1) : 0, wait = e === 3 ? [0, 3, 7, 16, 35][nb] : 1;
+    S.an[q.id] = {e, b:nb, b0:base, j:t, d:t + wait}; save();
+    app.querySelectorAll("[data-e]").forEach(x => x.classList.toggle("on", x === b));
+    $("#evt").textContent = wait === 1 ? "Noté. Cette question reviendra demain, à réécrire de tête." : `Noté. Cette question reviendra dans ${wait} jours.`;
+  });
+  $("#back").onclick = () => annale(a);
+  if ($("#pv")) $("#pv").onclick = () => annaleQ(a, Q[i - 1]);
+  if ($("#nx")) $("#nx").onclick = () => annaleQ(a, Q[i + 1]);
+  scrollTo(0, 0);
+}
+
+/* ---------- épreuve blanche ---------- */
+const SITE = "https://interne.agreg.org/data/uploads/";
+const urlSujet = c => `${SITE}epreuves/${c.slice(3)}/${c}.pdf`;
+const CORR = {"25-ep1":"corrige_ep1_2025", "25-ep2":"corrige_ep2_2025", "24-ep1":"corrige_ep1_2024", "24-ep2":"corrige_ep2_2024", "23-ep1":"corrige_ep1_2023", "23-ep2":"ep2_23_v21_corrige"};
+const RAPP = {23:"ai2023_v2", 24:"ai2024_v1"};
+const urlRapport = c => { const y = +c.slice(0, 2); return y >= 13 && y <= 25 ? `${SITE}rapports/${RAPP[y] || "ai20" + y}.pdf` : null; };
+const VUS = ["09-ep1", "22-ep1", "24-ep1", "12-ep2", "16-ep2", "21-ep2"];
+const PLAN = [["25-ep2", 90, "samedi 2 janvier", "le vrai ou faux seulement, questions 1 à 7"], ["23-ep2", 180, "samedi 16 janvier", "parties I et II"], ["26-ep1", 360, "samedi 23 janvier", "l'épreuve entière"]];
+const hms = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 3600) + ":" + String(Math.floor(s % 3600 / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+const hm = m => m < 60 ? m + "\u00a0min" : Math.floor(m / 60) + "\u00a0h" + (m % 60 ? "\u00a0" + String(m % 60).padStart(2, "0") : "");
+const ebEl = () => S.eb.acc + (S.eb.run ? (Date.now() - S.eb.start) / 1000 : 0);
+let EBS = {ep:"ep1"};
+function blanche() {
+  TICK = null;
+  if (S.eb) { epreuve(); return; }
+  const log = S.ebl || [], fait = c => log.some(e => e.cle === c);
+  const cles = Array.from({length:26}, (_, k) => String(26 - k).padStart(2, "0") + "-" + EBS.ep);
+  app.innerHTML = `<p><button class="btn ghost" id="back">← Accueil</button></p><h1>Épreuve blanche</h1>
+  <p>Choisis un sujet et une durée. Le corrigé et le rapport du jury s'ouvrent quand tu termines.</p>
+  <h2 class="dom">Prévues dans ton programme</h2>${PLAN.map(([c, d, j, quoi]) => `<button class="ch" data-s="${c}" data-d="${d}"><b>${nomCle(c)} · ${hm(d)}</b>${fait(c) ? `<span class="pill e3">Faite</span>` : `<span class="pct">${j}</span>`}<span class="mut" style="grid-column:1/-1">${quoi}</span></button>`).join("")}
+  ${log.length ? `<h2 class="dom">Tes épreuves</h2>${log.map((e, k) => `<button class="ch" data-l="${k}"><b>${nomCle(e.cle)}</b><span class="pct">${new Date(e.d * 864e5).toLocaleDateString("fr-FR", {day:"numeric", month:"short", timeZone:"UTC"})} · ${hms(e.s)}</span></button>`).join("")}` : ""}
+  <h2 class="dom">Tous les sujets depuis 2001</h2><div class="seg">${[["ep1", "Épreuve 1"], ["ep2", "Épreuve 2"]].map(([v, l]) => `<button class="chip ${EBS.ep === v ? "on" : ""}" data-ep="${v}">${l}</button>`).join("")}</div>
+  ${cles.map(c => `<button class="ch" data-s="${c}" data-d="360"><b>20${c.slice(0, 2)}</b><span class="pct">${fait(c) ? "faite" : VUS.includes(c) ? "déjà vue en DS ou DM" : CORR[c] ? "corrigé et rapport" : urlRapport(c) ? "rapport du jury" : "sujet seul"}</span></button>`).join("")}`;
+  $("#back").onclick = home;
+  app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => prete(b.dataset.s, +b.dataset.d));
+  app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => bilan(+b.dataset.l));
+  app.querySelectorAll("[data-ep]").forEach(b => b.onclick = () => { const y = scrollY; EBS.ep = b.dataset.ep; blanche(); scrollTo(0, y); });
+  scrollTo(0, 0);
+}
+function prete(c, d) {
+  const plan = PLAN.find(x => x[0] === c);
+  app.innerHTML = `<p><button class="btn ghost" id="back">← Tous les sujets</button></p><div class="panel"><h1>${nomCle(c)}</h1>
+  ${plan ? `<p>Dans ton programme : ${plan[3]}, en ${hm(plan[1])}.</p>` : ""}${VUS.includes(c) ? `<p>Tu as déjà eu ce sujet en DS ou en DM.</p>` : ""}
+  ${c === "23-ep2" ? `<p><b>Attention :</b> le jury signale une erreur d'énoncé à la question 2.(b).</p>` : ""}
+  <h2>Durée</h2><div class="seg">${[60, 90, 180, 360].map(v => `<button class="chip ${v === d ? "on" : ""}" data-v="${v}">${hm(v)}</button>`).join("")}</div>
+  <ol class="steps"><li>Ouvre le sujet ou imprime-le : il est sur le site du jury, il faut donc internet.</li><li>Prépare tes feuilles et range ton téléphone.</li><li>Lance le chrono : il continue même si tu fermes l'appli.</li></ol>
+  <div class="btns"><a class="btn ghost" href="${urlSujet(c)}" target="_blank" rel="noopener">Ouvrir le sujet (PDF)</a><button class="btn" id="go">Lancer le chrono · ${hm(d)}</button></div></div>`;
+  $("#back").onclick = blanche;
+  app.querySelectorAll("[data-v]").forEach(b => b.onclick = () => prete(c, +b.dataset.v));
+  $("#go").onclick = () => { S.eb = {cle:c, dur:d, acc:0, start:Date.now(), run:true}; save(); epreuve(); };
+  scrollTo(0, 0);
+}
+function epreuve() {
+  const e = S.eb, D = e.dur * 60, at = f => hm(Math.round(e.dur * f / 5) * 5);
+  app.innerHTML = `<p><button class="btn ghost" id="back">← Accueil</button></p><div class="panel"><div class="mut">Épreuve blanche · ${hm(e.dur)}</div><h1>${nomCle(e.cle)}</h1>
+  <div class="clock" id="ck" role="timer"></div><p class="mut" id="cs"></p>
+  <div class="btns">${e.run ? `<button class="btn ghost" id="pa">Pause</button>` : `<button class="btn" id="re">Reprendre</button>`}<a class="btn ghost" href="${urlSujet(e.cle)}" target="_blank" rel="noopener">Sujet (PDF)</a><button class="btn" id="st">Terminer</button></div><div id="cf"></div></div>
+  <div class="panel"><h2>Repères</h2><ul class="steps"><li><b>Avant ${at(1 / 18)}</b> : le sujet est lu en entier, les parties indépendantes sont repérées.</li><li><b>Les premières questions</b> : rédige-les lentement et complètement. Hypothèses, théorème cité, conclusion.</li><li><b>Bloqué depuis ${e.dur >= 180 ? "20" : "10"} min</b> : admets le résultat, dis-le sur ta copie, et passe à la suite.</li><li><b>À ${at(11 / 12)}</b> : arrête de chercher et relis.</li></ul><p class="mut">Les corrections sont fermées jusqu'à la fin de l'épreuve.</p></div>`;
+  TICK = () => { const el = ebEl(), l = D - el, c = $("#ck"); if (!c) return; c.textContent = l < 0 ? "+" + hms(-l) : hms(Math.ceil(l)); c.classList.toggle("over", l < 0); $("#cs").textContent = l < 0 ? "Temps dépassé : termine ta phrase et pose ton stylo." : (S.eb.run ? "Temps restant" : "En pause") + " · " + hms(el) + " écoulées"; };
+  TICK();
+  $("#back").onclick = home;
+  if ($("#pa")) $("#pa").onclick = () => { S.eb.acc = ebEl(); S.eb.run = false; save(); epreuve(); };
+  if ($("#re")) $("#re").onclick = () => { S.eb.start = Date.now(); S.eb.run = true; save(); epreuve(); };
+  $("#st").onclick = () => {
+    $("#cf").innerHTML = `<div class="corr"><b class="v">Terminer l'épreuve ?</b>Le chrono s'arrête et les corrections s'ouvrent.<div class="btns"><button class="btn" id="oui">Oui, voir le bilan</button><button class="btn ghost" id="non">Continuer l'épreuve</button><button class="btn ghost" id="ann">L'effacer, lancée par erreur</button></div></div>`;
+    $("#non").onclick = () => { $("#cf").innerHTML = ""; };
+    $("#ann").onclick = () => { S.eb = null; save(); blanche(); };
+    $("#oui").onclick = () => { (S.ebl || (S.ebl = [])).unshift({cle:e.cle, d:dayN(), dur:e.dur, s:Math.round(ebEl()), q:"", n:""}); S.eb = null; save(); bilan(0); };
+    $("#cf").scrollIntoView({block:"nearest", behavior:"smooth"});
+  };
+  scrollTo(0, 0);
+}
+function bilan(k) {
+  TICK = null;
+  const e = S.ebl[k], g = AN.find(a => a.cle === e.cle), r = urlRapport(e.cle), co = CORR[e.cle];
+  app.innerHTML = `<p><button class="btn ghost" id="back">← Épreuve blanche</button></p><div class="panel"><h1>Bilan · ${nomCle(e.cle)}</h1><p>Temps passé : ${hms(e.s)} sur ${hm(e.dur)}.</p>
+  <label for="bq">Questions rédigées en entier</label><input class="field" id="bq" placeholder="Par exemple : 1, 2, 3.a, 5" value="${esc(e.q)}">
+  <label for="bn">Où as-tu bloqué, et pourquoi ?</label><textarea class="field" id="bn" placeholder="Notion oubliée, début introuvable, rédaction, calcul, temps…">${esc(e.n)}</textarea><p class="mut">Enregistré au fur et à mesure sur cet appareil.</p></div>
+  <div class="panel"><h2>Te corriger</h2><ol class="steps"><li>Commence par les premières questions : compare chaque phrase et chaque hypothèse citée.</li>${r ? `<li>Lis le rapport du jury : il dit ce qui était attendu et ce qui a coûté des points.</li>` : ""}<li>Photographie ta copie et envoie-la à Claude dans ton projet pour une correction détaillée.</li></ol>
+  <div class="btns">${g ? `<button class="btn" id="gd">Correction guidée : ${esc(g.couv)}</button>` : ""}${co ? `<a class="btn ghost" href="${SITE}rapports/${co}.pdf" target="_blank" rel="noopener">Corrigé du jury (PDF)</a>` : ""}${r ? `<a class="btn ghost" href="${r}" target="_blank" rel="noopener">Rapport du jury (PDF)</a>` : ""}<a class="btn ghost" href="${urlSujet(e.cle)}" target="_blank" rel="noopener">Sujet (PDF)</a></div>
+  ${co ? "" : `<p class="mut" style="margin-top:10px">Le site du jury ne propose pas de corrigé pour ce sujet.</p>`}</div>`;
+  $("#back").onclick = blanche;
+  $("#bq").oninput = ev => { e.q = ev.target.value; save(); };
+  $("#bn").oninput = ev => { e.n = ev.target.value; save(); };
+  if ($("#gd")) $("#gd").onclick = () => annale(g);
+  scrollTo(0, 0);
+}
+setInterval(() => { if (TICK) TICK(); }, 1000);
+
 $("#home").onclick = () => { SE = null; home(); };
 (async () => {
   const j = dayN(ECRIT) - dayN(); $("#cd").textContent = j > 0 ? `J-${j} · 28 et 29 janvier` : "";
   try { CH = await (await fetch("data/chapitres.json")).json(); }
   catch (e) { app.innerHTML = `<div class="panel"><h2>Données introuvables</h2><p>Recharge la page avec une connexion internet.</p></div>`; return; }
+  try { AN = await (await fetch("data/annales.json")).json(); } catch (e) {}
   for (const c of CH) for (const it of c.items) { ALL.push(it); BYID[it.id] = it; }
   home();
 })();
