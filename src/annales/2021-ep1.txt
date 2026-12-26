@@ -72,7 +72,7 @@ R: **Si $i\neq j$.** $E_{i,i}E_{i,j}=E_{i,j}$ et $E_{i,j}E_{i,i}=\delta_{j,i}E_{
 $$f(M)=\sum_{i,j}m_{i,j}f(E_{i,j})=\sum_{i=1}^nm_{i,i}\,\lambda=\lambda\,\mathrm{tr}(M).$$
 Donc $f=\lambda\,\mathrm{tr}$ : $f$ est proportionnelle à la trace.
 J: Beaucoup de tentatives se noient dans les calculs avec les matrices élémentaires.
-S: Choisis bien deux produits : un qui donne $E_{i,j}$ et dont l'inverse donne $0$, puis un qui relie $E_{i,i}$ et $E_{j,j}$.
+S: Choisis bien deux produits : un qui donne $E_{i,j}$ et qui, dans l'ordre inverse, donne $0$, puis un qui relie $E_{i,i}$ et $E_{j,j}$.
 
 Q: 4.a | Algèbre engendrée par un groupe
 N: Soit $G$ un sous-groupe de $GL_n(K)$. On note $\mathcal G$ la sous-algèbre de $M_n(K)$ engendrée par $G$. Démontrer que $\mathcal G=\mathrm{Vect}(G)$, où $\mathrm{Vect}(G)$ désigne le sous-espace vectoriel de $M_n(K)$ engendré par $G$.
