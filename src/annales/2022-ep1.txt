@@ -1,0 +1,187 @@
+# 2022 · Épreuve 1 | Matrices : Cayley-Hamilton, racines n-ièmes | 22-ep1 | Vrai ou faux, exercice préliminaire et partie I (questions 1 à 10)
+
+== Vrai ou faux ?
+On justifiera soigneusement les réponses.
+
+Q: 1.a | $\mathrm{Tr}(MN)\neq\mathrm{Tr}(NM)$ ?
+N: Soit $n$ un entier strictement positif. Affirmation : « Il existe des matrices $M$ et $N$ de $M_n(\C)$ telles que $\mathrm{Tr}(MN)\neq\mathrm{Tr}(NM)$. »
+C: $M=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, $N=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ : $MN=\begin{pmatrix}2&1\\4&3\end{pmatrix}$ et $NM=\begin{pmatrix}3&4\\1&2\end{pmatrix}$. Les deux traces valent $5$.
+L: Le coefficient $(i,k)$ de $MN$ est $\sum_{j=1}^nm_{i,j}n_{j,k}$. Le contraire de « il existe » est « pour tous ».
+R: **L'affirmation est fausse.** Montrons que pour **toutes** $M=(m_{i,j})$ et $N=(n_{i,j})$ de $M_n(\C)$, $\mathrm{Tr}(MN)=\mathrm{Tr}(NM)$. On a
+$$\mathrm{Tr}(MN)=\sum_{i=1}^n\sum_{j=1}^nm_{i,j}n_{j,i}=\sum_{j=1}^n\sum_{i=1}^nn_{j,i}m_{i,j}=\mathrm{Tr}(NM),$$
+en échangeant deux sommes finies.
+**Conclusion :** il n'existe pas de telles matrices, l'affirmation est fausse.
+J: Certains ne traitent que le cas $n=2$ : il faut $n$ quelconque. Éviter aussi des notations maladroites, comme appeler $m_{i,j}$ les coefficients d'une matrice $A$.
+
+Q: 1.b | Polynôme caractéristique en taille 2
+N: Affirmation : « Deux matrices de $M_2(\C)$ ont le même polynôme caractéristique si et seulement si elles ont la même trace et le même déterminant. »
+C: $\begin{pmatrix}1&5\\0&3\end{pmatrix}$ et $\begin{pmatrix}1&0\\0&3\end{pmatrix}$ : trace $4$, déterminant $3$, et $\chi=X^2-4X+3$ pour les deux.
+L: $\chi_M(X)=\det(XI_2-M)$. Deux polynômes sont égaux si et seulement si leurs coefficients sont égaux.
+R: **L'affirmation est vraie.** Soit $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in M_2(\C)$. Alors
+$$\chi_M(X)=\begin{vmatrix}X-a&-b\\-c&X-d\end{vmatrix}=(X-a)(X-d)-bc=X^2-(a+d)X+(ad-bc),$$
+c'est-à-dire $\chi_M(X)=X^2-\mathrm{Tr}(M)X+\det(M)$.
+Soient $M,M'\in M_2(\C)$. Deux polynômes sont égaux si et seulement si leurs coefficients sont égaux, donc
+$$\chi_M=\chi_{M'}\iff\mathrm{Tr}(M)=\mathrm{Tr}(M')\ \text{et}\ \det(M)=\det(M').$$
+**Conclusion :** l'affirmation est vraie.
+J: Ne pas se contenter d'affirmer $\chi_M(X)=X^2-\mathrm{Tr}(M)X+\det(M)$ : cette égalité doit être **démontrée**, et l'équivalence correctement justifiée.
+
+Q: 1.c | Symétrique complexe
+N: Affirmation : « Les matrices carrées et symétriques à coefficients dans $\C$ sont diagonalisables. »
+C: $M=\begin{pmatrix}1&i\\i&-1\end{pmatrix}$ est symétrique. Son carré a pour coefficients $1+i^2=0$, $i-i=0$, $i-i=0$ et $i^2+1=0$ : $M^2=0$, mais $M\neq0$.
+L: Le théorème spectral concerne les matrices symétriques **réelles**. Une matrice diagonalisable dont la seule valeur propre est $0$ est nulle.
+R: **L'affirmation est fausse.** Soit $M=\begin{pmatrix}1&i\\i&-1\end{pmatrix}\in M_2(\C)$ : elle est symétrique, et un calcul direct donne $M^2=0$.
+Si $\lambda$ est une valeur propre de $M$ et $x\neq0$ un vecteur propre associé, alors $0=M^2x=\lambda^2x$, donc $\lambda=0$. La seule valeur propre possible de $M$ est $0$.
+Si $M$ était diagonalisable, il existerait $P$ inversible telle que $M=P\cdot0\cdot P^{-1}=0$. C'est absurde, car $M\neq0$.
+**Conclusion :** $M$ est symétrique et non diagonalisable. L'affirmation est fausse.
+J: Le théorème spectral n'est pas valable sur $\C$ ; un contre-exemple était attendu. Un polynôme caractéristique scindé ne suffit pas pour dire qu'une matrice est diagonalisable.
+
+Q: 1.d | $\varphi(a)$ inversible
+N: Soit $\varphi:A\to B$ un morphisme d'anneaux. Affirmation : « Si $\varphi(a)$ est inversible dans $B$, alors $a$ est inversible dans $A$. »
+C: $2$ n'est pas inversible dans $\Z$, mais il l'est dans $\Q$ : son inverse est $\frac12$.
+L: Les inversibles de $\Z$ sont $1$ et $-1$. Un morphisme d'anneaux vérifie $\varphi(x+y)=\varphi(x)+\varphi(y)$, $\varphi(xy)=\varphi(x)\varphi(y)$ et $\varphi(1_A)=1_B$.
+R: **L'affirmation est fausse.** Prenons $A=\Z$, $B=\Q$ et $\varphi:\Z\to\Q$, $k\mapsto k$. C'est un morphisme d'anneaux : il conserve la somme, le produit et $1$.
+Soit $a=2$. Alors $\varphi(2)=2$ est inversible dans $\Q$, d'inverse $\frac12$. Mais $2$ n'est pas inversible dans $\Z$ : si $2k=1$ avec $k\in\Z$, alors $1$ serait pair, ce qui est absurde.
+**Conclusion :** l'affirmation est fausse.
+J: Très peu de copies donnent un contre-exemple.
+S: Le réflexe : pense d'abord à $\Z\subset\Q$ dès qu'on parle d'anneaux et d'inversibles.
+
+== Exercice préliminaire : vers Cayley-Hamilton
+Le but est de démontrer le théorème de Cayley-Hamilton : on ne peut donc pas l'utiliser.
+
+Q: 2 | Matrice compagnon
+N: Soit $d$ un entier strictement positif et $P(X)=X^d+a_{d-1}X^{d-1}+\dots+a_0\in\C[X]$. La matrice compagnon $C_P\in M_d(\C)$ a des $1$ juste sous la diagonale, sa dernière colonne est $(-a_0,-a_1,\dots,-a_{d-1})$ et ses autres coefficients sont nuls. En développant $\chi_{C_P}(X)=\det(XI_d-C_P)$ par rapport à sa première ligne et à l'aide d'une récurrence, montrer que $\chi_{C_P}(X)=P(X)$.
+C: Pour $d=2$ : $C_P=\begin{pmatrix}0&-a_0\\1&-a_1\end{pmatrix}$ et $\begin{vmatrix}X&a_0\\-1&X+a_1\end{vmatrix}=X(X+a_1)+a_0=X^2+a_1X+a_0$.
+L: Développement par rapport à la première ligne : le coefficient $(1,j)$ est multiplié par $(-1)^{1+j}$ et par le déterminant obtenu en supprimant la ligne $1$ et la colonne $j$. Le déterminant d'une matrice triangulaire est le produit de ses coefficients diagonaux.
+R: Pour $d\geq1$, soit $\mathcal H(d)$ : « pour **tout** polynôme unitaire $P\in\C[X]$ de degré $d$, $\chi_{C_P}=P$ ».
+**Initialisation ($d=1$).** Si $P=X+a_0$, alors $C_P=(-a_0)$ et $\chi_{C_P}(X)=X+a_0=P$.
+**Hérédité.** Soit $d\geq2$ tel que $\mathcal H(d-1)$ soit vraie, et $P=X^d+a_{d-1}X^{d-1}+\dots+a_0$. La première ligne de $XI_d-C_P$ est $(X,0,\dots,0,a_0)$. On développe par rapport à cette ligne : il y a deux termes.
+• **Coefficient $X$ en position $(1,1)$.** En supprimant la ligne $1$ et la colonne $1$, on obtient $XI_{d-1}-C_Q$ avec $Q=X^{d-1}+a_{d-1}X^{d-2}+\dots+a_2X+a_1$. D'après $\mathcal H(d-1)$, son déterminant est $Q$. Ce terme vaut $X\,Q(X)$.
+• **Coefficient $a_0$ en position $(1,d)$.** En supprimant la ligne $1$ et la colonne $d$, on obtient une matrice triangulaire supérieure de taille $d-1$, avec des $-1$ sur la diagonale : son déterminant est $(-1)^{d-1}$. Ce terme vaut $(-1)^{1+d}\,a_0\,(-1)^{d-1}=a_0$.
+Donc $\chi_{C_P}(X)=X\,Q(X)+a_0=X^d+a_{d-1}X^{d-1}+\dots+a_1X+a_0=P(X)$ : $\mathcal H(d)$ est vraie.
+**Conclusion.** Par récurrence, $\chi_{C_P}=P$ pour tout $d\geq1$ et tout $P$ unitaire de degré $d$.
+J: Récurrence presque toujours approximative : hypothèse mal formulée, initialisation oubliée pour $d=1$, conclusion absente.
+S: L'hypothèse doit dire « pour **tout** polynôme $P$ de degré $d$ », car on l'applique à un autre polynôme, $Q$.
+
+Q: 3.a.i | Une forme par blocs
+N: Soit $M\in M_p(\C)$ et $x$ un élément non nul de $\C^p$. On pose $\mu=\min\{r\geq1\mid\text{la famille }(x,Mx,\dots,M^rx)\text{ est liée}\}$. Montrer qu'il existe $(\alpha_0,\dots,\alpha_{\mu-1})\in\C^\mu$ et $N\in M_{p-\mu}(\C)$ tels que $M$ soit semblable à une matrice $M'=\begin{pmatrix}C&\ast\\0&N\end{pmatrix}$, où $C$ est la matrice de taille $\mu$ avec des $1$ sous la diagonale, de dernière colonne $(-\alpha_0,\dots,-\alpha_{\mu-1})$ et des $0$ ailleurs.
+C: Si $x$ est un vecteur propre, $Mx=\lambda x$ : $(x,Mx)$ est liée, $\mu=1$, et on complète $x$ en une base : la première colonne est $(\lambda,0,\dots,0)$.
+L: Si $(e_1,\dots,e_\mu)$ est libre et $(e_1,\dots,e_\mu,y)$ liée, alors $y$ est combinaison linéaire de $e_1,\dots,e_\mu$. Base incomplète : toute famille libre de $\C^p$ se complète en une base de $\C^p$.
+R: **$\mu$ existe.** La famille $(x,Mx,\dots,M^px)$ a $p+1$ vecteurs dans $\C^p$, de dimension $p$ : elle est liée. L'ensemble considéré est donc une partie non vide de $\N^*$, et $\mu\leq p$.
+**Une famille libre.** Montrons que $(x,Mx,\dots,M^{\mu-1}x)$ est libre. Si $\mu=1$, c'est la famille $(x)$, libre car $x\neq0$. Si $\mu\geq2$, c'est vrai par minimalité de $\mu$, car $\mu-1\geq1$.
+**Une relation.** La famille $(x,Mx,\dots,M^\mu x)$ est liée et $(x,\dots,M^{\mu-1}x)$ est libre, donc $M^\mu x$ est combinaison linéaire de $x,\dots,M^{\mu-1}x$ : il existe $(\alpha_0,\dots,\alpha_{\mu-1})\in\C^\mu$ tel que
+$$M^\mu x=-\alpha_0x-\alpha_1Mx-\dots-\alpha_{\mu-1}M^{\mu-1}x.$$
+**Une base de $\C^p$.** On pose $e_k=M^{k-1}x$ pour $1\leq k\leq\mu$ et on complète la famille libre $(e_1,\dots,e_\mu)$ en une base $\mathcal B=(e_1,\dots,e_p)$ de $\C^p$.
+Soit $m$ l'endomorphisme de $\C^p$ de matrice $M$ dans la base canonique. Pour $1\leq k\leq\mu-1$, $m(e_k)=M^kx=e_{k+1}$, et $m(e_\mu)=M^\mu x=-\alpha_0e_1-\dots-\alpha_{\mu-1}e_\mu$. Les $\mu$ premières colonnes de la matrice $M'$ de $m$ dans $\mathcal B$ sont donc bien celles de l'énoncé, avec des zéros sous la ligne $\mu$. On note $N$ le bloc de taille $p-\mu$ en bas à droite.
+**Conclusion.** $M$ et $M'$ représentent le même endomorphisme $m$ dans deux bases : elles sont semblables.
+J: Avec le théorème de la base incomplète, préciser **dans quel espace** on se place, ici $\C^p$.
+
+Q: 3.a.ii | $\chi_M(M)x=0$
+N: Montrer que $\chi_M(M)\,x=0$.
+C: La relation sur $M^\mu x$ dit exactement $P(M)x=0$ avec $P=X^\mu+\alpha_{\mu-1}X^{\mu-1}+\dots+\alpha_0$. Et $\chi_M$ est un multiple de $P$.
+L: • Deux matrices semblables ont le même polynôme caractéristique.
+• Le déterminant d'une matrice triangulaire par blocs est le produit des déterminants des blocs diagonaux.
+• Pour deux polynômes, $(PQ)(M)=P(M)Q(M)=Q(M)P(M)$.
+R: Posons $P=X^\mu+\alpha_{\mu-1}X^{\mu-1}+\dots+\alpha_0$. Le bloc $C$ de $M'$ est la matrice compagnon de $P$, donc $\chi_C=P$ d'après la question 2.
+Comme $M$ et $M'$ sont semblables et $M'$ triangulaire par blocs, $\chi_M=\chi_{M'}=\chi_C\,\chi_N=\chi_N\,P$ (avec $\chi_N=1$ si $\mu=p$).
+Donc $\chi_M(M)=\chi_N(M)P(M)$ et
+$$\chi_M(M)x=\chi_N(M)\bigl(P(M)x\bigr).$$
+Or $P(M)x=M^\mu x+\alpha_{\mu-1}M^{\mu-1}x+\dots+\alpha_0x=0$ d'après la relation de 3.a.i. Donc $\chi_M(M)x=\chi_N(M)\,0=0$.
+J: Trop de copies écrivent $P(M)Q(M)x=P(M)x\cdot Q(M)x$ : cela n'a **aucun sens**, on ne multiplie pas deux vecteurs. On applique $P(M)$ à $x$, puis $\chi_N(M)$ au résultat.
+
+Q: 3.b | Conclusion : Cayley-Hamilton
+N: Montrer que $\chi_M$ est un polynôme annulateur de $M$.
+C: Une matrice qui envoie **tous** les vecteurs sur $0$ est nulle : ses colonnes sont les images des vecteurs de la base canonique.
+L: Dans 3.a, le vecteur $x$ non nul est quelconque. L'entier $\mu$ dépend de $x$, mais $\chi_M$ n'en dépend pas.
+R: D'après 3.a.ii, $\chi_M(M)x=0$ pour **tout** $x\in\C^p$ non nul, et c'est évident pour $x=0$. En particulier, si $(\varepsilon_1,\dots,\varepsilon_p)$ est la base canonique de $\C^p$, $\chi_M(M)\varepsilon_j=0$ pour tout $j$ : toutes les colonnes de $\chi_M(M)$ sont nulles.
+**Conclusion.** $\chi_M(M)=0$ : $\chi_M$ est un polynôme annulateur de $M$.
+J: On ne peut pas citer le théorème de Cayley-Hamilton : c'est lui qu'on démontre. L'égalité $\chi_M(M)x=0$ pour **un** vecteur $x$ non nul ne suffit pas, et on ne peut pas « simplifier par $x$ ».
+
+== Partie I : racines $n$-ièmes dans $S_p^+(\R)$
+$n$ et $p$ sont des entiers strictement positifs. $S_p(\R)$ est l'ensemble des matrices symétriques réelles de taille $p$, et $S_p^+(\R)$ l'ensemble de celles dont les valeurs propres sont positives ou nulles.
+
+Q: 4 | Matrice symétrique, endomorphisme symétrique
+N: Soit $A\in S_p(\R)$ et $a$ l'endomorphisme de $\R^p$ dont la matrice relativement à la base canonique est $A$. Montrer que $a$ est un endomorphisme symétrique de $\R^p$.
+C: On veut $\langle a(x),y\rangle=\langle x,a(y)\rangle$. Avec des colonnes, $\langle x,y\rangle={}^tXY$, et la transposée change l'ordre d'un produit.
+L: La base canonique est **orthonormale** pour le produit scalaire usuel, donc $\langle x,y\rangle={}^tXY$. ${}^t(AX)={}^tX\,{}^tA$.
+R: On munit $\R^p$ de son produit scalaire usuel. Soient $x,y\in\R^p$ et $X,Y$ les colonnes de leurs coordonnées dans la base canonique, qui est **orthonormale**. Alors $a(x)$ et $a(y)$ ont pour coordonnées $AX$ et $AY$, et
+$$\langle a(x),y\rangle={}^t(AX)Y={}^tX\,{}^tA\,Y={}^tX(AY)=\langle x,a(y)\rangle,$$
+car ${}^tA=A$. Ceci vaut pour tous $x,y\in\R^p$, donc $a$ est un endomorphisme symétrique.
+J: Il ne suffit pas d'affirmer que la symétrie de la matrice implique celle de l'endomorphisme, sans plus de précisions.
+S: Le mot attendu est « **orthonormale** » : dans une base quelconque, le résultat est faux.
+
+Q: 5 | Caractérisation de $S_p^+(\R)$
+N: Soit $S\in S_p(\R)$. Démontrer que $S$ est une matrice de $S_p^+(\R)$ si et seulement si $\forall Y\in M_{p,1}(\R)$, ${}^tYSY\geq0$.
+C: $S=\begin{pmatrix}2&0\\0&3\end{pmatrix}$ et $Y=\begin{pmatrix}y_1\\y_2\end{pmatrix}$ : ${}^tYSY=2y_1^2+3y_2^2\geq0$. En général, on se ramène à ce cas dans une base orthonormée de vecteurs propres.
+L: Théorème spectral : une matrice symétrique **réelle** $S$ s'écrit $S=PD\,{}^tP$ avec $D$ diagonale réelle et $P$ orthogonale (${}^tP=P^{-1}$).
+R: **Sens direct.** Supposons $S\in S_p^+(\R)$. D'après le théorème spectral, $S=PD\,{}^tP$ avec $P$ orthogonale et $D=\mathrm{diag}(\lambda_1,\dots,\lambda_p)$, où les $\lambda_i$ sont les valeurs propres de $S$, donc $\lambda_i\geq0$. Soit $Y\in M_{p,1}(\R)$ et $Z={}^tPY$, de coordonnées $z_1,\dots,z_p$. Alors
+$${}^tYSY={}^t({}^tPY)\,D\,({}^tPY)={}^tZDZ=\sum_{i=1}^p\lambda_iz_i^2\geq0.$$
+**Réciproque.** Supposons ${}^tYSY\geq0$ pour tout $Y$. Soit $\lambda$ une valeur propre de $S$ (elle est réelle, car $S$ est symétrique réelle) et $Y\in M_{p,1}(\R)$ un vecteur propre associé, donc $Y\neq0$. Alors $0\leq{}^tYSY={}^tY(\lambda Y)=\lambda\,{}^tYY$. Or ${}^tYY=\sum y_i^2>0$, donc $\lambda\geq0$. Ainsi $S\in S_p^+(\R)$.
+J: Ne pas confondre « être **diagonale** » et « être **diagonalisable** ».
+
+Q: 6 | Somme de deux matrices de $S_p^+(\R)$
+N: Démontrer que pour toutes les matrices $S$ et $T$ de $S_p^+(\R)$, la matrice $S+T$ appartient à $S_p^+(\R)$.
+C: Les valeurs propres de $S+T$ ne sont pas les sommes des valeurs propres. En revanche, ${}^tY(S+T)Y$ est bien une somme de deux nombres positifs.
+L: Question 5 : pour une matrice **symétrique**, être dans $S_p^+(\R)$ équivaut à ${}^tYSY\geq0$ pour tout $Y$.
+R: Soient $S,T\in S_p^+(\R)$.
+**Symétrie.** ${}^t(S+T)={}^tS+{}^tT=S+T$, donc $S+T\in S_p(\R)$.
+**Positivité.** Soit $Y\in M_{p,1}(\R)$. D'après la question 5 (sens direct), ${}^tYSY\geq0$ et ${}^tYTY\geq0$, donc ${}^tY(S+T)Y={}^tYSY+{}^tYTY\geq0$.
+D'après la question 5 (réciproque), $S+T\in S_p^+(\R)$.
+J: Trop de copies oublient de dire que **$S+T$ est symétrique**, ou n'utilisent pas la question précédente.
+
+Q: 7 | Existence d'une racine $n$-ième
+N: Soit $S\in S_p^+(\R)$. Montrer qu'il existe une matrice $R$ de $S_p^+(\R)$ telle que $R^n=S$.
+C: $S=\begin{pmatrix}4&0\\0&9\end{pmatrix}$, $n=2$ : $R=\begin{pmatrix}2&0\\0&3\end{pmatrix}$. Dans le cas général, on diagonalise d'abord.
+L: Si $R=P\Delta P^{-1}$, alors $R^n=P\Delta^nP^{-1}$. Tout réel $\lambda\geq0$ a une unique racine $n$-ième positive ou nulle, $\sqrt[n]\lambda$.
+R: D'après le théorème spectral, $S=PD\,{}^tP$ avec $P$ orthogonale et $D=\mathrm{diag}(\lambda_1,\dots,\lambda_p)$. Comme $S\in S_p^+(\R)$, $\lambda_i\geq0$ pour tout $i$. On peut donc poser
+$$\Delta=\mathrm{diag}\left(\sqrt[n]{\lambda_1},\dots,\sqrt[n]{\lambda_p}\right)\quad\text{et}\quad R=P\Delta\,{}^tP.$$
+**$R\in S_p^+(\R)$.** ${}^tR=P\,{}^t\Delta\,{}^tP=P\Delta\,{}^tP=R$, donc $R$ est symétrique. Comme ${}^tP=P^{-1}$, $R$ est semblable à $\Delta$ : ses valeurs propres sont les $\sqrt[n]{\lambda_i}\geq0$.
+**$R^n=S$.** Comme ${}^tPP=I_p$, $R^n=P\Delta^n\,{}^tP=PD\,{}^tP=S$.
+J: Résultat classique, et pourtant très rarement abordé.
+S: Trois points à vérifier : $R$ symétrique, valeurs propres positives, $R^n=S$.
+
+Q: 8.a | $u$ stabilise les sous-espaces propres de $s$
+N: Soient $S,U\in S_p^+(\R)$ telles que $U^n=S$, et $s,u$ les endomorphismes de $\R^p$ de matrices $S$ et $U$ dans la base canonique. Soit $\{\lambda_1,\dots,\lambda_q\}$ le spectre de $s$ et $E_{\lambda_i}(s)$ le sous-espace propre associé à $\lambda_i$. Soit $i\in[\![1,q]\!]$. Démontrer que $u$ induit un endomorphisme symétrique sur $E_{\lambda_i}(s)$, noté $u_i$.
+C: $s=u^n$ commute avec $u$, car $u\circ u^n=u^{n+1}=u^n\circ u$. On retrouve l'argument habituel : si deux endomorphismes commutent, l'un stabilise les sous-espaces propres de l'autre.
+L: $u$ est symétrique : $\langle u(x),y\rangle=\langle x,u(y)\rangle$ pour **tous** $x,y\in\R^p$, donc en particulier pour $x,y$ dans un sous-espace.
+R: **Stabilité.** Comme $U^n=S$, $s=u^n$, donc $u\circ s=u^{n+1}=s\circ u$. Soit $x\in E_{\lambda_i}(s)$. Alors $s(u(x))=u(s(x))=u(\lambda_ix)=\lambda_iu(x)$, donc $u(x)\in E_{\lambda_i}(s)$. Ainsi $E_{\lambda_i}(s)$ est stable par $u$, qui induit un endomorphisme $u_i$ de cet espace.
+**Symétrie.** D'après la question 4, $u$ est symétrique. L'espace $E_{\lambda_i}(s)$ est euclidien pour le produit scalaire de $\R^p$ restreint. Pour tous $x,y\in E_{\lambda_i}(s)$, $\langle u_i(x),y\rangle=\langle u(x),y\rangle=\langle x,u(y)\rangle=\langle x,u_i(y)\rangle$. Donc $u_i$ est symétrique.
+J: Confusions entre $u$ et $u^n$. La définition d'un endomorphisme symétrique, rappelée en préambule, est souvent oubliée.
+
+Q: 8.b | La seule valeur propre de $u_i$
+N: Soit $i\in[\![1,q]\!]$. Démontrer que $\sqrt[n]{\lambda_i}$ est la seule valeur propre possible de $u_i$.
+C: Si $u(x)=\mu x$ et $u^2(x)=9x$, alors $\mu^2=9$, donc $\mu=3$ ou $\mu=-3$. Comme $\mu\geq0$, $\mu=3$.
+L: Si $u(x)=\mu x$, alors $u^n(x)=\mu^nx$. La fonction $t\mapsto t^n$ est injective sur $\R_+$.
+R: Soit $\mu$ une valeur propre de $u_i$ et $x\in E_{\lambda_i}(s)$, $x\neq0$, tel que $u_i(x)=\mu x$. Alors $u(x)=\mu x$, donc $u^n(x)=\mu^nx$. Mais $u^n(x)=s(x)=\lambda_ix$. Donc $(\mu^n-\lambda_i)x=0$ et, comme $x\neq0$, $\mu^n=\lambda_i$.
+De plus, $\mu$ est une valeur propre de $u$, et $U\in S_p^+(\R)$, donc $\mu\geq0$. Le réel $\lambda_i\geq0$ a une seule racine $n$-ième positive, donc $\mu=\sqrt[n]{\lambda_i}$.
+S: N'oublie pas $\mu\geq0$ : si $n$ est pair, $\mu^n=\lambda_i$ a aussi une solution négative. C'est là que sert $U\in S_p^+(\R)$.
+
+Q: 8.c | Unicité de $u$
+N: Démontrer que l'endomorphisme $u$ est unique.
+C: Une matrice diagonalisable dont la seule valeur propre est $3$ est $3I$. Donc $u$ est imposé sur chaque $E_{\lambda_i}(s)$, et ces espaces remplissent tout $\R^p$.
+L: Un endomorphisme symétrique d'un espace euclidien est diagonalisable. Deux applications linéaires qui coïncident sur des sous-espaces de somme $E$ sont égales.
+R: Soit $i\in[\![1,q]\!]$. D'après 8.a, $u_i$ est un endomorphisme symétrique de l'espace euclidien $E_{\lambda_i}(s)$ : il est diagonalisable (théorème spectral). D'après 8.b, sa seule valeur propre est $\sqrt[n]{\lambda_i}$. Donc $u_i=\sqrt[n]{\lambda_i}\,\mathrm{Id}_{E_{\lambda_i}(s)}$.
+De même, $s$ est symétrique, donc diagonalisable, et $\R^p=E_{\lambda_1}(s)\oplus\dots\oplus E_{\lambda_q}(s)$. Tout $x\in\R^p$ s'écrit de manière unique $x=x_1+\dots+x_q$ avec $x_i\in E_{\lambda_i}(s)$, et
+$$u(x)=\sum_{i=1}^qu(x_i)=\sum_{i=1}^q\sqrt[n]{\lambda_i}\,x_i.$$
+Le membre de droite ne dépend que de $s$ et de $x$. **Donc $u$ est entièrement déterminé par $s$ : il est unique.**
+J: L'unicité de $u_i$ est rarement démontrée.
+S: La phrase clé : « cette expression ne dépend que de $s$ ».
+
+Q: 9 | Existence et unicité pour les matrices
+N: Soit $S\in S_p^+(\R)$. Montrer qu'il existe une unique matrice $R$ de $S_p^+(\R)$ telle que $R^n=S$.
+C: Il ne reste qu'à assembler : la question 7 donne l'existence, la question 8 l'unicité.
+L: L'application qui associe à un endomorphisme de $\R^p$ sa matrice dans la base canonique est une bijection, et la matrice de $u^n$ est la puissance $n$-ième de celle de $u$.
+R: **Existence.** C'est la question 7.
+**Unicité.** Soient $R_1,R_2\in S_p^+(\R)$ telles que $R_1^n=R_2^n=S$, et $r_1,r_2$ les endomorphismes de $\R^p$ de matrices $R_1$ et $R_2$ **dans la base canonique**. La question 8 s'applique à $U=R_1$ et à $U=R_2$ : $r_1$ et $r_2$ sont donnés par la même formule, donc $r_1=r_2$. Leurs matrices dans la même base sont égales : $R_1=R_2$.
+**Conclusion.** Il existe une unique matrice $R\in S_p^+(\R)$ telle que $R^n=S$.
+J: Le lien entre matrices et endomorphismes est rarement écrit explicitement : il faut nommer la base.
+
+Q: 10 | Toutes les solutions de $X^n+Y^n=Z^n$
+N: On note $\sqrt[n]S$ la matrice $R$ de la question 9. Démontrer que l'application $\psi:(S_p^+(\R))^2\to\left\{(X,Y,Z)\in(S_p^+(\R))^3\mid X^n+Y^n=Z^n\right\}$ définie par $\psi(U,V)=\left(\sqrt[n]U,\sqrt[n]V,\sqrt[n]{U+V}\right)$ est une bijection.
+C: Avec $p=1$ et $n=2$ : $(9,16)\mapsto(3,4,5)$. On retrouve $(9,16)$ en élevant $3$ et $4$ au carré.
+L: $\psi$ est bijective si tout élément de l'ensemble d'arrivée a **exactement un** antécédent. Avant cela, vérifier que $\psi$ est bien définie.
+R: Notons $\mathcal E$ l'ensemble d'arrivée.
+**$\psi$ est bien définie.** Soient $U,V\in S_p^+(\R)$. D'après la question 6, $U+V\in S_p^+(\R)$, donc les trois racines existent et sont dans $S_p^+(\R)$ (question 9). De plus, $\left(\sqrt[n]U\right)^n+\left(\sqrt[n]V\right)^n=U+V=\left(\sqrt[n]{U+V}\right)^n$. Donc $\psi(U,V)\in\mathcal E$.
+**Injectivité.** Si $\psi(U,V)=\psi(U',V')$, alors $\sqrt[n]U=\sqrt[n]{U'}$ et $\sqrt[n]V=\sqrt[n]{V'}$. En élevant à la puissance $n$, $U=U'$ et $V=V'$.
+**Surjectivité.** Soit $(X,Y,Z)\in\mathcal E$. Posons $U=X^n$ et $V=Y^n$. La matrice $X^n$ est symétrique et ses valeurs propres sont les puissances $n$-ièmes de celles de $X$ (diagonaliser $X$), donc elles sont positives : $U\in S_p^+(\R)$. De même, $V\in S_p^+(\R)$. Par unicité de la racine $n$-ième dans $S_p^+(\R)$, $\sqrt[n]U=X$ et $\sqrt[n]V=Y$. Enfin, $Z\in S_p^+(\R)$ et $Z^n=X^n+Y^n=U+V$, donc $Z=\sqrt[n]{U+V}$. Ainsi $\psi(U,V)=(X,Y,Z)$.
+**Conclusion.** $\psi$ est injective et surjective : c'est une bijection.
+J: Vérifier d'abord que l'application est **bien définie**. $\psi$ n'est pas linéaire : parler de son noyau n'a pas de sens. La notion de bijection est trop souvent mal maîtrisée.

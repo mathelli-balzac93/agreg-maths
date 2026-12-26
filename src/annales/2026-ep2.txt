@@ -1,0 +1,150 @@
+# 2026 · Épreuve 2 | Séries de Fourier, minimisation quadratique | 26-ep2 | Préliminaires et débuts des parties 1 et 2 (questions 1 à 10, 14 et 15)
+
+== Questions préliminaires
+$(x|y)$ désigne le produit scalaire usuel de $\R^N$, $\|x\|$ la norme associée, $F^\perp$ l'orthogonal de $F$ et $A^\top$ la transposée de $A$. Le rapport du jury de cette session n'est pas encore paru : les conseils « À soigner » sont donc de Claude.
+
+Q: 1 | Une parabole
+N: Soient $a,b$ deux réels avec $a>0$. Donner l'allure du graphe de $x\in\R\mapsto\frac a2x^2-bx$.
+C: Avec $a=2$ et $b=4$ : $x^2-4x=(x-2)^2-4$. Le sommet est en $x=2=\frac ba$, la valeur minimale est $-4=-\frac{b^2}{2a}$.
+L: Forme canonique : on factorise par $\frac a2$, puis on complète le carré.
+R: Notons $\varphi$ cette fonction. Comme $a\neq0$, pour tout $x\in\R$,
+$$\varphi(x)=\frac a2\left(x^2-\frac{2b}ax\right)=\frac a2\left(x-\frac ba\right)^2-\frac{b^2}{2a}.$$
+Comme $a>0$, $\varphi$ est strictement décroissante sur $\left]-\infty,\frac ba\right]$, strictement croissante sur $\left[\frac ba,+\infty\right[$, et tend vers $+\infty$ en $\pm\infty$.
+Le graphe est une **parabole tournée vers le haut**, d'axe de symétrie $x=\frac ba$ et de sommet $\left(\frac ba,-\frac{b^2}{2a}\right)$. Elle coupe l'axe des abscisses en $0$ et en $\frac{2b}a$ (points confondus si $b=0$).
+Sur le dessin, on place le sommet, l'axe, et les deux points d'intersection.
+S: Fais le dessin avec les coordonnées écrites dessus et dis où sert $a>0$. Cette question prépare les questions 14 et 15 : $Ax=b$ est l'analogue de $x=\frac ba$.
+
+Q: 2 | Minimum intérieur
+N: Soient $a<b$ deux réels et $u:[a,b]\to\R$ de classe $C^2$. On suppose qu'il existe $x_0\in\,]a,b[$ tel que $u(x_0)=\min_{a\leq x\leq b}u(x)$. Montrer que $u'(x_0)=0$ et $u''(x_0)\geq0$.
+C: $u(x)=x^2$ sur $[-1,1]$ : minimum en $0$, $u'(0)=0$, $u''(0)=2$. Si le minimum est au bord, c'est faux : $u(x)=x$ sur $[0,1]$ a son minimum en $0$, mais $u'(0)=1$.
+L: • $u'(x_0)=\lim_{h\to0}\frac{u(x_0+h)-u(x_0)}h$.
+• Taylor-Young à l'ordre $2$ : $u(x_0+h)=u(x_0)+hu'(x_0)+\frac{h^2}2u''(x_0)+h^2\varepsilon(h)$ avec $\varepsilon(h)\to0$ quand $h\to0$.
+R: Comme $x_0\in\,]a,b[$, il existe $\delta>0$ tel que $[x_0-\delta,x_0+\delta]\subset[a,b]$. Pour tout $h$ tel que $|h|\leq\delta$, $u(x_0+h)-u(x_0)\geq0$.
+**Dérivée première.** Si $0<h\leq\delta$, $\frac{u(x_0+h)-u(x_0)}h\geq0$ ; en faisant tendre $h$ vers $0$, $u'(x_0)\geq0$. Si $-\delta\leq h<0$, le même quotient est $\leq0$ ; à la limite, $u'(x_0)\leq0$. Donc $u'(x_0)=0$.
+**Dérivée seconde.** Comme $u$ est de classe $C^2$ et $u'(x_0)=0$, la formule de Taylor-Young donne, pour $0<|h|\leq\delta$,
+$$0\leq\frac{u(x_0+h)-u(x_0)}{h^2}=\frac12u''(x_0)+\varepsilon(h),\qquad\varepsilon(h)\underset{h\to0}{\longrightarrow}0.$$
+En faisant tendre $h$ vers $0$, $\frac12u''(x_0)\geq0$, donc $u''(x_0)\geq0$.
+S: Dis où sert l'hypothèse « $x_0$ est **intérieur** » : on a besoin des deux signes de $h$. Et l'inégalité finale est large : $u(x)=x^4$ a un minimum en $0$ avec $u''(0)=0$.
+
+Q: 3 | Une projection orthogonale diminue la norme
+N: Soit $F$ un sous-espace vectoriel de $\R^N$ et $P$ la matrice de la projection orthogonale de $\R^N$ sur $F$ relativement à la base canonique de $\R^N$. Montrer que pour tout $x\in\R^N$, $\|Px\|\leq\|x\|$.
+C: Dans $\R^2$, projection sur l'axe des abscisses : $x=(3,4)$, $Px=(3,0)$ : $3\leq5$. C'est Pythagore : $25=9+16$.
+L: $\R^N=F\oplus F^\perp$. Si $x=y+z$ avec $y\in F$ et $z\in F^\perp$, alors $Px=y$. Pythagore : si $(y|z)=0$, $\|y+z\|^2=\|y\|^2+\|z\|^2$.
+R: Soit $x\in\R^N$. Par définition de la projection orthogonale, $Px\in F$ et $x-Px\in F^\perp$. Ces deux vecteurs sont donc orthogonaux et, d'après le théorème de Pythagore,
+$$\|x\|^2=\|Px+(x-Px)\|^2=\|Px\|^2+\|x-Px\|^2\geq\|Px\|^2.$$
+La fonction racine carrée est croissante sur $\R_+$, donc $\|Px\|\leq\|x\|$.
+S: Écris clairement les deux appartenances $Px\in F$ et $x-Px\in F^\perp$ : ce sont elles qui autorisent Pythagore.
+
+Q: 4 | $\mathrm{Im}(C^\top)=(\mathrm{Ker}\,C)^\perp$
+N: Soit une matrice $C\in M_{M,N}(\R)$. Montrer que $\mathrm{Im}(C^\top)=(\mathrm{Ker}\,C)^\perp$.
+C: $C=\begin{pmatrix}1&2\end{pmatrix}$ : $\mathrm{Ker}\,C$ est la droite $x+2y=0$, et $\mathrm{Im}(C^\top)$ est la droite dirigée par $(1,2)$. Elles sont perpendiculaires.
+L: • $(C^\top y|x)=(y|Cx)$ (à gauche le produit scalaire de $\R^N$, à droite celui de $\R^M$).
+• $\mathrm{rg}(C^\top)=\mathrm{rg}(C)$ et théorème du rang : $\dim\mathrm{Ker}\,C=N-\mathrm{rg}(C)$.
+• $\dim F^\perp=N-\dim F$.
+R: **Inclusion $\mathrm{Im}(C^\top)\subset(\mathrm{Ker}\,C)^\perp$.** Soit $z\in\mathrm{Im}(C^\top)$ : il existe $y\in\R^M$ tel que $z=C^\top y$. Pour tout $x\in\mathrm{Ker}\,C$,
+$$(z|x)=(C^\top y)^\top x=y^\top Cx=(y|Cx)=(y|0)=0.$$
+Donc $z\in(\mathrm{Ker}\,C)^\perp$.
+**Égalité des dimensions.** D'après le théorème du rang, $\dim(\mathrm{Ker}\,C)^\perp=N-\dim\mathrm{Ker}\,C=\mathrm{rg}(C)=\mathrm{rg}(C^\top)=\dim\mathrm{Im}(C^\top)$.
+**Conclusion.** $\mathrm{Im}(C^\top)$ est inclus dans $(\mathrm{Ker}\,C)^\perp$ et ces deux sous-espaces ont la même dimension finie : ils sont égaux.
+S: Une égalité d'ensembles se prouve par deux inclusions, ou par **une inclusion et l'égalité des dimensions**. Écris la conclusion : l'égalité des dimensions seule ne suffit pas.
+
+== Première partie : séries de Fourier
+$f:\R\to\C$ est $2\pi$-périodique et continue. Sa série de Fourier est $\sum_{n\in\Z}\widehat f(n)e^{inx}$, avec $\widehat f(n)=\frac1{2\pi}\int_{-\pi}^{\pi}f(t)e^{-int}dt$.
+
+Q: 5 | Rappels de cours : en quels sens ?
+N: Rappeler, sans plus de justification mais précisément, en quel(s) sens la série de Fourier converge vers $f$ lorsque $f$ est continue et lorsque $f$ est de classe $C^1$.
+C: On compare $f$ et ses sommes partielles $S_n(f)(x)=\sum_{k=-n}^n\widehat f(k)e^{ikx}$ : soit point par point, soit par le plus grand écart, soit par la moyenne du carré de l'écart.
+L: Trois sens à distinguer : convergence simple (en chaque $x$), uniforme ($\sup_x|S_n(f)(x)-f(x)|\to0$), en moyenne quadratique ($\int_{-\pi}^\pi|S_n(f)-f|^2\to0$).
+R: Pour $n\in\N$ et $x\in\R$, on pose $S_n(f)(x)=\sum_{k=-n}^n\widehat f(k)e^{ikx}$.
+**Si $f$ est $2\pi$-périodique et continue**, la série converge vers $f$ **en moyenne quadratique** :
+$$\int_{-\pi}^\pi|f(x)-S_n(f)(x)|^2dx\underset{n\to+\infty}{\longrightarrow}0,$$
+et on a l'égalité de Parseval $\frac1{2\pi}\int_{-\pi}^\pi|f|^2=\sum_{n\in\Z}|\widehat f(n)|^2$. De plus, les moyennes $\frac1{n+1}\sum_{k=0}^nS_k(f)$ convergent uniformément vers $f$ (théorème de Fejér). En revanche, la série de Fourier peut diverger en certains points.
+**Si $f$ est $2\pi$-périodique et de classe $C^1$**, la série converge **normalement**, donc uniformément et simplement, vers $f$ sur $\R$. C'est encore vrai si $f$ est continue et de classe $C^1$ par morceaux.
+S: « Précisément » : écris ce que signifie chaque convergence. L'erreur à éviter est d'annoncer la convergence simple pour toute fonction continue. Le jury de 2020 rappelle qu'il existe des fonctions continues dont la série de Fourier diverge (en un point).
+
+Q: 6 | Série de Fourier de $g$
+N: On considère la fonction définie par $g(x)=x(\pi-x)$ pour $x\in[0,\pi]$ et prolongée par parité sur $[-\pi,0]$ et par $2\pi$-périodicité sur $\R$. En donner une représentation graphique sur $[-2\pi,2\pi]$ et exprimer sa série de Fourier.
+C: Sur $[0,\pi]$, c'est une arche de parabole : $g(0)=g(\pi)=0$ et maximum $g\left(\frac\pi2\right)=\frac{\pi^2}4$. Par parité puis périodicité, on obtient quatre arches identiques sur $[-2\pi,2\pi]$, avec des angles en $0$, $\pm\pi$, $\pm2\pi$.
+L: Si $g$ est paire, $\widehat g(n)=\frac1\pi\int_0^\pi g(t)\cos(nt)\,dt$ et $\widehat g(-n)=\widehat g(n)$. Pour $n\in\Z$, $\cos(n\pi)=(-1)^n$ et $\sin(n\pi)=0$. **Traiter $n=0$ à part.**
+R: **Graphe.** Quatre arches de paraboles identiques, de hauteur $\frac{\pi^2}4$, qui touchent l'axe en $-2\pi,-\pi,0,\pi,2\pi$.
+**Coefficients.** $g$ est continue, $2\pi$-périodique et paire, donc pour tout $n\in\Z$, $\widehat g(n)=\frac1\pi\int_0^\pi t(\pi-t)\cos(nt)\,dt$.
+Pour $n=0$ : $\widehat g(0)=\frac1\pi\left[\frac{\pi t^2}2-\frac{t^3}3\right]_0^\pi=\frac1\pi\cdot\frac{\pi^3}6=\frac{\pi^2}6$.
+Pour $n\neq0$, une première intégration par parties, où le crochet est nul, donne
+$$\int_0^\pi t(\pi-t)\cos(nt)\,dt=-\frac1n\int_0^\pi(\pi-2t)\sin(nt)\,dt.$$
+Une seconde donne
+$$\int_0^\pi(\pi-2t)\sin(nt)\,dt=\left[-(\pi-2t)\frac{\cos(nt)}n\right]_0^\pi-\frac2n\int_0^\pi\cos(nt)\,dt=\frac{\pi(-1)^n+\pi}n-0.$$
+Donc $\widehat g(n)=-\frac{1+(-1)^n}{n^2}$ : ce coefficient est nul si $n$ est impair et, si $n=2p$ avec $p\neq0$, $\widehat g(2p)=-\frac2{4p^2}=-\frac1{2p^2}$.
+**Série de Fourier.** En regroupant les termes d'indices $2p$ et $-2p$, avec $e^{2ipx}+e^{-2ipx}=2\cos(2px)$, la série de Fourier de $g$ est
+$$\frac{\pi^2}6-\sum_{p=1}^{+\infty}\frac{\cos(2px)}{p^2}.$$
+S: Deux points à soigner : le cas $n=0$, traité à part, et la parité de $n$. Contrôle : $g$ est en fait $\pi$-périodique, il est donc normal que seuls les indices pairs restent.
+
+Q: 7 | Calcul de $\int|g|^2$
+N: Calculer $\int_{-\pi}^{\pi}|g(x)|^2dx$ pour la fonction $g$ introduite à la question précédente.
+C: Par parité, c'est deux fois l'intégrale sur $[0,\pi]$, où $g(x)^2=\pi^2x^2-2\pi x^3+x^4$.
+L: Si $h$ est paire, $\int_{-\pi}^\pi h=2\int_0^\pi h$.
+R: La fonction $|g|^2$ est paire, donc
+$$\int_{-\pi}^\pi|g(x)|^2dx=2\int_0^\pi x^2(\pi-x)^2dx=2\int_0^\pi(\pi^2x^2-2\pi x^3+x^4)\,dx.$$
+On obtient $2\pi^5\left(\frac13-\frac12+\frac15\right)=2\pi^5\cdot\frac{10-15+6}{30}=\dfrac{\pi^5}{15}$.
+S: Écris les étapes du calcul : la question 8 dépend entièrement de ce résultat.
+
+Q: 8 | $\sum\frac1{n^2}$ et $\sum\frac1{n^4}$
+N: En déduire les sommes $\sum_{n=1}^{\infty}\frac1{n^2}$ et $\sum_{n=1}^{\infty}\frac1{n^4}$.
+C: En $x=0$ : $0=g(0)=\frac{\pi^2}6-\sum\frac1{p^2}$. Pour les puissances $4$, on met les coefficients au carré : c'est Parseval.
+L: • $g$ est continue et de classe $C^1$ par morceaux : sa série de Fourier converge vers $g$ en tout point.
+• Parseval : $\frac1{2\pi}\int_{-\pi}^\pi|g|^2=\sum_{n\in\Z}|\widehat g(n)|^2$ (valable car $g$ est continue).
+R: **Première somme.** $g$ est $2\pi$-périodique, continue et de classe $C^1$ **par morceaux** (elle est polynomiale sur $[-\pi,0]$ et sur $[0,\pi]$). D'après le théorème de Dirichlet, sa série de Fourier converge vers $g(x)$ pour tout $x\in\R$. En $x=0$, $0=g(0)=\frac{\pi^2}6-\sum_{p=1}^{+\infty}\frac1{p^2}$, donc
+$$\sum_{n=1}^{+\infty}\frac1{n^2}=\frac{\pi^2}6.$$
+**Seconde somme.** $g$ est continue, donc l'égalité de Parseval s'applique. D'après la question 7, $\frac1{2\pi}\int_{-\pi}^\pi|g|^2=\frac{\pi^4}{30}$. D'après la question 6,
+$$\sum_{n\in\Z}|\widehat g(n)|^2=\left(\frac{\pi^2}6\right)^2+2\sum_{p=1}^{+\infty}\frac1{4p^4}=\frac{\pi^4}{36}+\frac12\sum_{p=1}^{+\infty}\frac1{p^4}.$$
+Donc $\frac12\sum_{p=1}^{+\infty}\frac1{p^4}=\frac{\pi^4}{30}-\frac{\pi^4}{36}=\frac{\pi^4}{180}$, et
+$$\sum_{n=1}^{+\infty}\frac1{n^4}=\frac{\pi^4}{90}.$$
+S: Attention : $g$ n'est **pas** de classe $C^1$ sur $\R$ (il y a un angle en $0$ : dérivée à droite $\pi$, à gauche $-\pi$). Il faut dire « continue et $C^1$ par morceaux ». Et n'oublie pas le facteur $2$ (indices positifs et négatifs) dans Parseval.
+
+Q: 9 | Décroissance des coefficients
+N: On fixe $r\in\N$ avec $r\geq2$ et on suppose que $f$ est $2\pi$-périodique et de classe $C^r$ sur $\R$. Montrer que l'on peut trouver une constante $M_r>0$ telle que pour tout $n\in\Z\setminus\{0\}$, $|\widehat f(n)|\leq\frac{M_r}{|n|^r}$.
+C: Une intégration par parties : $\widehat{f'}(n)=in\,\widehat f(n)$. Chaque dérivée fait gagner un facteur $n$. Le crochet disparaît grâce à la périodicité.
+L: Intégration par parties pour des fonctions de classe $C^1$. Les dérivées d'une fonction $2\pi$-périodique sont $2\pi$-périodiques. $|e^{-int}|=1$.
+R: **Étape 1.** Soit $h:\R\to\C$ une fonction $2\pi$-périodique de classe $C^1$ et $n\in\Z$. Par intégration par parties,
+$$\widehat{h'}(n)=\frac1{2\pi}\Bigl[h(t)e^{-int}\Bigr]_{-\pi}^{\pi}+\frac{in}{2\pi}\int_{-\pi}^\pi h(t)e^{-int}dt=in\,\widehat h(n).$$
+Le crochet est nul, car $t\mapsto h(t)e^{-int}$ est $2\pi$-périodique.
+**Étape 2.** Pour $0\leq k\leq r-1$, $f^{(k)}$ est $2\pi$-périodique de classe $C^1$. En appliquant l'étape 1 successivement à $f,f',\dots,f^{(r-1)}$, on obtient $\widehat{f^{(r)}}(n)=(in)^r\widehat f(n)$ pour tout $n\in\Z$.
+**Étape 3.** Soit $n\in\Z\setminus\{0\}$. Comme $f^{(r)}$ est continue,
+$$|n|^r\,|\widehat f(n)|=\left|\frac1{2\pi}\int_{-\pi}^\pi f^{(r)}(t)e^{-int}dt\right|\leq\frac1{2\pi}\int_{-\pi}^\pi|f^{(r)}(t)|\,dt.$$
+Posons $M_r=1+\frac1{2\pi}\int_{-\pi}^\pi|f^{(r)}(t)|\,dt$. Alors $M_r>0$, $M_r$ ne dépend pas de $n$, et $|\widehat f(n)|\leq\frac{M_r}{|n|^r}$.
+S: L'ordre des quantificateurs : $M_r$ est choisi **avant** $n$ et n'en dépend pas. Le « $1+$ » sert seulement à garantir $M_r>0$, même si $f$ est constante.
+
+Q: 10 | Convergence normale
+N: A-t-on alors convergence normale sur $[-\pi,\pi]$ de la série de Fourier vers $f$ ? Peut-on dire que la série de Fourier converge uniformément sur $[-\pi,\pi]$ ?
+C: $|\widehat f(n)e^{inx}|=|\widehat f(n)|\leq\frac{M_r}{n^2}$ : un majorant sans $x$, de série convergente.
+L: Convergence normale : $\sum_n\sup_x|u_n(x)|<+\infty$. Elle entraîne la convergence uniforme. Elle ne dit pas **vers quoi** la série converge : c'est un second point à justifier.
+R: **Oui aux deux questions.** Pour tout $n\in\Z\setminus\{0\}$, d'après la question 9 et comme $r\geq2$,
+$$\sup_{x\in[-\pi,\pi]}|\widehat f(n)e^{inx}|=|\widehat f(n)|\leq\frac{M_r}{|n|^r}\leq\frac{M_r}{n^2}.$$
+La série $\sum\frac1{n^2}$ converge, donc la série de Fourier de $f$ converge **normalement** sur $[-\pi,\pi]$, donc uniformément.
+**Sa somme est $f$.** Comme $r\geq2$, $f$ est de classe $C^1$ et $2\pi$-périodique. D'après la question 5, sa série de Fourier converge simplement vers $f$.
+**Conclusion.** La série de Fourier converge normalement et uniformément vers $f$ et, pour tout $x\in[-\pi,\pi]$, $f(x)=\sum_{n\in\Z}\widehat f(n)e^{inx}$.
+S: Le jury de 2020 regrettait, sur une question voisine, que la convergence normale soit prouvée sans justifier que **la somme est bien égale à la fonction**. Fais les deux.
+
+== Deuxième partie : une fonctionnelle quadratique
+$b\in\R^N$ et $A\in M_N(\R)$ est une matrice symétrique **non négative**, c'est-à-dire $(Ax|x)\geq0$ pour tout $x\in\R^N$. On pose $J(x)=\frac12(Ax|x)-(b|x)$.
+
+Q: 14 | $Ax=b$ donne un minimum
+N: Montrer que si $x\in\R^N$ satisfait $Ax=b$ alors, pour tout $h\in\R^N$, on a $J(x+h)\geq J(x)$.
+C: En dimension $1$ : $J(x)=\frac a2x^2-bx$, la parabole de la question 1. Si $ax=b$, on est au sommet, et $J(x+h)-J(x)=\frac a2h^2\geq0$.
+L: $A$ symétrique : $(Ah|x)=(h|Ax)=(Ax|h)$. Le produit scalaire est bilinéaire et symétrique.
+R: Soient $x,h\in\R^N$. Par linéarité de $A$ et bilinéarité du produit scalaire,
+$$J(x+h)=\frac12\bigl[(Ax|x)+(Ax|h)+(Ah|x)+(Ah|h)\bigr]-(b|x)-(b|h).$$
+Comme $A$ est symétrique, $(Ah|x)=(h|Ax)=(Ax|h)$. Donc, pour tous $x,h\in\R^N$,
+$$J(x+h)=J(x)+(Ax-b|h)+\frac12(Ah|h).\qquad(\ast)$$
+Supposons $Ax=b$. Alors $J(x+h)-J(x)=\frac12(Ah|h)\geq0$ pour tout $h\in\R^N$, car $A$ est non négative.
+S: Démontre $(\ast)$ pour **tout** $x$, avant de supposer $Ax=b$ : tu pourras la réutiliser à la question 15. Signale où servent « symétrique » et « non négative ».
+
+Q: 15 | Un minimum donne $Ax=b$
+N: Réciproquement, montrer que si $J$ atteint un minimum en $x\in\R^N$, alors $Ax=b$. (On pourra poser $h=tk$, avec $t\in\R$, $k\in\R^N$, dans l'expression de $J(x+h)$.)
+C: On a $t\,c+\frac{t^2}2d\geq0$ pour tout réel $t$. Pour $t>0$ petit, le terme $t\,c$ domine, donc $c\geq0$ ; pour $t<0$, on trouve $c\leq0$. Donc $c=0$.
+L: Un vecteur orthogonal à tous les vecteurs est nul : si $(v|k)=0$ pour tout $k$, on prend $k=v$ et $\|v\|^2=0$.
+R: Supposons que $J$ atteigne un minimum en $x$. Soit $k\in\R^N$. Pour tout $t\in\R$, la relation $(\ast)$ avec $h=tk$ donne
+$$0\leq J(x+tk)-J(x)=t\,(Ax-b|k)+\frac{t^2}2(Ak|k).$$
+Pour $t>0$, on divise par $t$ : $(Ax-b|k)+\frac t2(Ak|k)\geq0$. En faisant tendre $t$ vers $0$, $(Ax-b|k)\geq0$.
+Pour $t<0$, diviser par $t$ change le sens : $(Ax-b|k)+\frac t2(Ak|k)\leq0$. En faisant tendre $t$ vers $0$, $(Ax-b|k)\leq0$.
+Donc $(Ax-b|k)=0$, et ceci **pour tout** $k\in\R^N$. En prenant $k=Ax-b$, on obtient $\|Ax-b\|^2=0$, donc $Ax=b$.
+S: Fixe $k$ d'abord, puis fais varier $t$. Attention au sens de l'inégalité quand $t<0$.
