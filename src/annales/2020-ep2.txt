@@ -1,0 +1,198 @@
+# 2020 · Épreuve 2 | Topologie : distance à un fermé | 20-ep2 | Partie I et début de la partie II (questions 1 à 10)
+
+== Partie I : résultats préliminaires
+$E$ est un espace euclidien, $F$ une partie **fermée et non vide** de $E$. Pour $x\in E$, $d_F(x)=d(x,F)=\inf_{f\in F}\|x-f\|$ et $\Gamma(x)=\{f\in F\mid\|x-f\|=d(x,F)\}$. Quand $\Gamma(x)$ a un seul élément, on le note $\pi(x)$.
+
+Q: 1 | Distance nulle
+N: Montrer que, pour tout vecteur $x$ de $E$, $d_F(x)=0$ si et seulement si $x\in F$.
+C: Si $F$ n'était pas fermé, ce serait faux : pour $F=\,]0,1[$ dans $\R$ et $x=0$, la distance est nulle, car $\frac1n\in F$ est aussi proche de $0$ qu'on veut, mais $0\notin F$.
+L: • Borne inférieure : si $m=\inf A$, alors pour tout $\varepsilon>0$ il existe $a\in A$ tel que $a<m+\varepsilon$. On n'a pas forcément $m\in A$.
+• $F$ est fermée si et seulement si la limite de toute suite convergente d'éléments de $F$ est dans $F$.
+R: Soit $x\in E$.
+**Si $x\in F$.** $d_F(x)$ est un minorant des $\|x-f\|$ pour $f\in F$ ; avec $f=x$, $d_F(x)\leq\|x-x\|=0$. De plus, $0$ minore tous les $\|x-f\|$, donc $d_F(x)\geq0$. Ainsi $d_F(x)=0$.
+**Si $d_F(x)=0$.** Soit $n\in\N^*$. Comme $\frac1n>0=\inf_{f\in F}\|x-f\|$, le réel $\frac1n$ n'est pas un minorant : il existe $f_n\in F$ tel que $\|x-f_n\|<\frac1n$. On construit ainsi une suite $(f_n)_{n\geq1}$ d'éléments de $F$ telle que $\|x-f_n\|\to0$, c'est-à-dire qui converge vers $x$. Comme $F$ est **fermée**, $x\in F$.
+**Conclusion.** $d_F(x)=0\iff x\in F$.
+J: Beaucoup écrivent « $\inf\|x-f\|=0\iff\|x-f\|=0$ » : c'est faux, la borne inférieure n'est pas atteinte a priori (c'est l'objet de la question 3). Il est faux aussi que **toute** suite d'éléments de $F$ converge vers $x$. Et si $\|x-f\|>\varepsilon$ pour tout $f$, on obtient seulement $d_F(x)\geq\varepsilon$.
+
+Q: 2.a | Une majoration
+N: Montrer que, pour tout $(x,y)\in E^2$ et tout $f\in F$, on a $d_F(y)\leq\|y-x\|+\|x-f\|$.
+C: Pour aller de $y$ jusqu'à $f$, on peut faire un détour par $x$ : le trajet est plus long.
+L: Inégalité triangulaire : $\|y-f\|=\|(y-x)+(x-f)\|\leq\|y-x\|+\|x-f\|$. La borne inférieure est un minorant : $d_F(y)\leq\|y-f\|$ pour tout $f\in F$.
+R: Soient $x,y\in E$ et $f\in F$. Comme $d_F(y)$ est un minorant de l'ensemble $\{\|y-g\|,g\in F\}$ et que $f\in F$, $d_F(y)\leq\|y-f\|$. Par l'inégalité triangulaire,
+$$d_F(y)\leq\|y-f\|=\|(y-x)+(x-f)\|\leq\|y-x\|+\|x-f\|.$$
+J: On ne peut pas utiliser que la borne inférieure est atteinte : c'est la question 3. La borne inférieure est le plus **grand** des minorants.
+
+Q: 2.b | $d_F$ est 1-lipschitzienne
+N: En déduire que $d_F$ est $1$-lipschitzienne.
+C: On veut $|d_F(x)-d_F(y)|\leq\|x-y\|$. On prouve $d_F(y)-d_F(x)\leq\|y-x\|$, puis on échange les rôles de $x$ et $y$.
+L: $g$ est $1$-lipschitzienne si $|g(x)-g(y)|\leq\|x-y\|$ pour tous $x,y$. Si $m\leq a$ pour tout $a\in A$, alors $m\leq\inf A$.
+R: Soient $x,y\in E$. D'après 2.a, pour **tout** $f\in F$, $d_F(y)-\|y-x\|\leq\|x-f\|$. Le nombre $d_F(y)-\|y-x\|$ ne dépend pas de $f$ : c'est un minorant de $\{\|x-f\|,f\in F\}$. Il est donc inférieur ou égal au plus grand des minorants, $d_F(x)$. Ainsi
+$$d_F(y)-d_F(x)\leq\|y-x\|.$$
+Ceci vaut pour tous $x,y\in E$. En échangeant $x$ et $y$, $d_F(x)-d_F(y)\leq\|x-y\|$.
+Les deux inégalités donnent $|d_F(x)-d_F(y)|\leq\|x-y\|$ : $d_F$ est $1$-lipschitzienne.
+J: La **valeur absolue** est souvent oubliée : l'inégalité $d_F(x)-d_F(y)\leq\|x-y\|$ seule ne suffit pas, il faut échanger les rôles. On ne soustrait pas des inégalités.
+
+Q: 3.a | Un compact non vide
+N: Soient $x\in E$ et $x_0\in F$. On pose $r=\|x-x_0\|$ et $K=\overline B(x,r)\cap F$, où $\overline B(x,r)$ est la boule fermée. Montrer que $K$ est une partie compacte et non vide de $E$.
+C: Dans $\R$ avec $F=\Z$, $x=0{,}3$ et $x_0=2$ : $r=1{,}7$ et $K=[-1{,}4\,;2]\cap\Z=\{-1,0,1,2\}$. $F$ est infini et non borné, mais $K$ est borné.
+L: Dans un espace vectoriel normé **de dimension finie**, les compacts sont exactement les parties fermées et bornées.
+R: **$K$ est non vide.** $x_0\in F$ et $\|x-x_0\|=r$, donc $x_0\in\overline B(x,r)$. Ainsi $x_0\in K$.
+**$K$ est fermée.** C'est l'intersection de deux fermés : la boule fermée $\overline B(x,r)$ et $F$.
+**$K$ est bornée.** Elle est incluse dans $\overline B(x,r)$.
+**Conclusion.** $E$ est un $\R$-espace vectoriel normé de dimension finie, donc la partie fermée et bornée $K$ est compacte. Elle est non vide.
+J: Rappeler que l'espace est **de dimension finie** pour passer de « fermé borné » à « compact ». L'intersection de deux parties non vides peut être vide : montrer que $x_0\in K$. $F$ n'est pas bornée a priori.
+
+Q: 3.b | La distance est atteinte
+N: Montrer que $\Gamma(x)$ est non vide.
+C: Avec $F=\Z$ et $x=0{,}3$ : le minimum sur $K=\{-1,0,1,2\}$ est atteint en $0$. Les entiers hors de $K$ sont plus loin que $x_0$, donc ils ne peuvent pas faire mieux.
+L: Une fonction réelle continue sur un compact **non vide** est bornée et atteint ses bornes.
+R: La fonction $h:K\to\R$, $f\mapsto\|x-f\|$ est continue ($1$-lipschitzienne) sur $K$, compact non vide. Elle atteint donc son minimum : il existe $f_0\in K$ tel que $\|x-f_0\|\leq\|x-f\|$ pour tout $f\in K$.
+Montrons que cette inégalité vaut pour **tout $f\in F$**. Soit $f\in F$.
+• Si $f\in K$, c'est vrai par choix de $f_0$.
+• Si $f\notin K$, alors $f\notin\overline B(x,r)$, donc $\|x-f\|>r=\|x-x_0\|\geq\|x-f_0\|$, car $x_0\in K$.
+Donc $\|x-f_0\|$ est un minorant de $\{\|x-f\|,f\in F\}$, atteint en $f_0\in F$ : $\|x-f_0\|=d(x,F)$. Ainsi $f_0\in\Gamma(x)$ et $\Gamma(x)\neq\emptyset$.
+J: Peu ont compris qu'il fallait passer du minimum sur $K$ au minimum sur $F$ tout entier. Rappeler aussi que le compact est **non vide**.
+
+Q: 4.a | Identité du parallélogramme
+N: Montrer que, quels que soient les vecteurs $u$ et $v$ de $E$, $\|u+v\|^2+\|u-v\|^2=2\left(\|u\|^2+\|v\|^2\right)$.
+C: $u=(1,0)$, $v=(0,1)$ : $\|u+v\|^2=2$, $\|u-v\|^2=2$, et $2(1+1)=4$.
+L: $\|u+v\|^2=\langle u+v,u+v\rangle=\|u\|^2+2\langle u,v\rangle+\|v\|^2$.
+R: Soient $u,v\in E$. Par bilinéarité et symétrie du produit scalaire,
+$\|u+v\|^2=\|u\|^2+2\langle u,v\rangle+\|v\|^2$ et $\|u-v\|^2=\|u\|^2-2\langle u,v\rangle+\|v\|^2$.
+En additionnant, $\|u+v\|^2+\|u-v\|^2=2\left(\|u\|^2+\|v\|^2\right)$.
+J: Beaucoup trop écrivent $\|u+v\|^2=\|u\|^2+\|v\|^2+2\|u\|\,\|v\|$ : c'est **faux**. $u$ et $v$ sont des vecteurs, pas des nombres. Respecter la notation $\langle\cdot,\cdot\rangle$ de l'énoncé.
+
+Q: 4.b | Unicité du point le plus proche
+N: On suppose que $F$ est en outre convexe. Soit $x\in E$ et soient $f,f'\in\Gamma(x)$ avec $f\neq f'$. Montrer que $\left\|\frac12(f+f')-x\right\|^2<d(x,F)^2$. En déduire que, pour tout vecteur $x$ de $E$, $\Gamma(x)$ est un singleton.
+C: Si deux points d'un convexe sont à la même distance de $x$, leur milieu est plus proche encore : dessine un triangle isocèle de sommet $x$, la hauteur est plus courte que les côtés.
+L: $F$ est convexe si, pour tous $f,f'\in F$ et $t\in[0,1]$, $(1-t)f+tf'\in F$ ; en particulier $\frac12(f+f')\in F$.
+R: Posons $d=d(x,F)$ ; alors $\|f-x\|=\|f'-x\|=d$. Appliquons 4.a à $u=f-x$ et $v=f'-x$ : $u+v=f+f'-2x$ et $u-v=f-f'$, donc
+$$\|f+f'-2x\|^2+\|f-f'\|^2=2(d^2+d^2)=4d^2.$$
+En divisant par $4$,
+$$\left\|\frac12(f+f')-x\right\|^2=d^2-\frac14\|f-f'\|^2<d^2,$$
+car $f\neq f'$, donc $\|f-f'\|^2>0$.
+**Unicité.** Soit $x\in E$. $\Gamma(x)$ est non vide d'après 3.b. Supposons qu'il contienne deux éléments distincts $f$ et $f'$. Comme $F$ est convexe, $m=\frac12(f+f')\in F$, donc $\|m-x\|\geq d$ et $\|m-x\|^2\geq d^2$ (nombres positifs). Cela contredit l'inégalité stricte ci-dessus.
+**Conclusion.** $\Gamma(x)$ est non vide et n'a pas deux éléments distincts : c'est un singleton, noté $\{\pi(x)\}$.
+J: L'inégalité triangulaire donne seulement une inégalité **large**. Préciser que $\frac12(f+f')\in F$ car $F$ est convexe. Peu pensent à rappeler que $\Gamma(x)$ est non vide avant de conclure.
+
+Q: 4.c.i | Une fonction polynomiale
+N: $F$ est toujours convexe. On veut montrer que $\forall x\in E$, $\forall f\in F$, $\langle f-\pi(x),x-\pi(x)\rangle\leq0$. On fixe $x\in E$ et $f\in F$, et on introduit $\varphi:[0,1]\to\R$, $t\mapsto\|(1-t)\pi(x)+tf-x\|^2$. Montrer que $\varphi$ est une fonction polynomiale de degré inférieur ou égal à $2$.
+C: On regroupe : $(1-t)\pi(x)+tf-x=(\pi(x)-x)+t(f-\pi(x))$, de la forme $a+tb$ avec $a$ et $b$ fixés.
+L: $\|a+tb\|^2=\|a\|^2+2t\langle a,b\rangle+t^2\|b\|^2$.
+R: Posons $a=\pi(x)-x$ et $b=f-\pi(x)$, deux vecteurs fixés. Pour tout $t\in[0,1]$, $(1-t)\pi(x)+tf-x=a+tb$, donc
+$$\varphi(t)=\|a+tb\|^2=\|b\|^2t^2+2\langle a,b\rangle t+\|a\|^2.$$
+Les coefficients $\|b\|^2$, $2\langle a,b\rangle$ et $\|a\|^2$ ne dépendent pas de $t$. Donc $\varphi$ est une fonction polynomiale de degré inférieur ou égal à $2$.
+J: $\varphi(t)$ est un **nombre**, $\varphi$ est la fonction. Certains trouvent un « polynôme » dont les coefficients dépendent de la variable.
+S: Le degré est exactement $2$ seulement si $f\neq\pi(x)$ : c'est pour cela que l'énoncé dit « inférieur ou égal ».
+
+Q: 4.c.ii | L'angle est obtus
+N: Justifier que $\varphi$ admet un minimum en $0$. Conclure.
+C: On trouve $2\langle a,b\rangle t+\|b\|^2t^2\geq0$ pour $t\in\,]0,1]$. En divisant par $t$, puis en faisant tendre $t$ vers $0$, il reste $\langle a,b\rangle\geq0$.
+L: Le passage à la limite conserve les inégalités **larges**. $\pi(x)$ est le point de $F$ le plus proche de $x$.
+R: **Minimum en $0$.** Soit $t\in[0,1]$. Comme $F$ est convexe et $\pi(x),f\in F$, $(1-t)\pi(x)+tf\in F$. Donc $\varphi(t)\geq d(x,F)^2=\|\pi(x)-x\|^2=\varphi(0)$. Ainsi $\varphi$ admet un minimum en $0$.
+**Conclusion.** Avec les notations de 4.c.i, pour tout $t\in\,]0,1]$, $0\leq\varphi(t)-\varphi(0)=\|b\|^2t^2+2\langle a,b\rangle t$. On divise par $t>0$ : $\|b\|^2t+2\langle a,b\rangle\geq0$. En faisant tendre $t$ vers $0$, $\langle a,b\rangle\geq0$, c'est-à-dire $\langle\pi(x)-x,f-\pi(x)\rangle\geq0$. En changeant de signe,
+$$\langle f-\pi(x),x-\pi(x)\rangle\leq0.$$
+Comme $x\in E$ et $f\in F$ sont quelconques, le résultat est démontré.
+J: Beaucoup justifient le minimum par le signe du coefficient dominant : cela n'a **rien à voir**, car on travaille sur $[0,1]$. Une fonction qui a un minimum en $0$ n'est pas forcément croissante à droite de $0$. Une inégalité entre un nombre et un vecteur n'a pas de sens.
+
+Q: 4.d | La réciproque
+N: On fixe un vecteur $x$ de $E$. Soit $z$ un vecteur de $F$. On suppose que $\forall f\in F$, $\langle f-z,x-z\rangle\leq0$. Montrer que $z=\pi(x)$.
+C: On compare $\|f-x\|$ et $\|z-x\|$ en faisant apparaître $z$ : $f-x=(f-z)-(x-z)$.
+L: $\|u-v\|^2=\|u\|^2-2\langle u,v\rangle+\|v\|^2$.
+R: Soit $f\in F$. On écrit $f-x=(f-z)-(x-z)$, donc
+$$\|f-x\|^2=\|f-z\|^2-2\langle f-z,x-z\rangle+\|x-z\|^2\geq\|x-z\|^2,$$
+car $\|f-z\|^2\geq0$ et $-2\langle f-z,x-z\rangle\geq0$ par hypothèse. Donc $\|x-z\|\leq\|x-f\|$ pour tout $f\in F$.
+Comme $z\in F$, $\|x-z\|=d(x,F)$, donc $z\in\Gamma(x)$. D'après 4.b, $\Gamma(x)=\{\pi(x)\}$. Donc $z=\pi(x)$.
+J: Question peu abordée.
+S: Les deux hypothèses servent : l'inégalité, et $z\in F$. Avec 4.c, tu as une **caractérisation** de la projection sur un convexe fermé.
+
+== Partie II : étude en dimension 1
+Ici $E=\R$. À partir de la question 6, $F=\Z$ et on étudie $d_\Z$, la distance à l'entier le plus proche.
+
+Q: 5 | La fonction $d_{\{0\}}$
+N: Expliciter $d_{\{0\}}$, puis déterminer l'ensemble des points où $d_{\{0\}}$ est dérivable et déterminer sa dérivée.
+C: La distance de $-3$ à $0$ est $3$ : $d_{\{0\}}(x)=|x|$.
+L: $g$ est dérivable en $a$ si $\frac{g(a+h)-g(a)}h$ a une limite finie quand $h\to0$, $h\neq0$. Les limites à gauche et à droite doivent être égales.
+R: Pour tout $x\in\R$, $d_{\{0\}}(x)=\inf_{f\in\{0\}}|x-f|=|x|$.
+**Sur $\R^*$.** Sur l'intervalle ouvert $]0,+\infty[$, $d_{\{0\}}(x)=x$ : elle y est dérivable, de dérivée $1$. Sur l'intervalle ouvert $]-\infty,0[$, $d_{\{0\}}(x)=-x$ : elle y est dérivable, de dérivée $-1$.
+**En $0$.** Pour $h\neq0$, $\frac{|h|-|0|}h=\frac{|h|}h$ vaut $1$ si $h>0$ et $-1$ si $h<0$. Les limites à droite et à gauche en $0$ sont différentes : $d_{\{0\}}$ n'est pas dérivable en $0$.
+**Conclusion.** L'ensemble cherché est $\R^*$, avec $d_{\{0\}}'(x)=1$ si $x>0$ et $-1$ si $x<0$.
+J: Écrire $|x|$, pas la norme. On dérive une **fonction**, pas une expression : l'égalité $d_{\{0\}}(x)=x$ sur $\R_+$ ne donne pas la dérivabilité en $0$. Dire que la fonction est dérivable sur $\R^*$ ne prouve pas qu'elle ne l'est pas en $0$ : il faut le taux d'accroissement.
+
+Q: 6 | $\Z$ est fermé
+N: Montrer que $\Z$ est fermé dans $\R$.
+C: Entre deux entiers consécutifs, il y a un intervalle ouvert sans entier. Le complémentaire de $\Z$ est la réunion de ces intervalles.
+L: Une partie est fermée si et seulement si son complémentaire est ouvert. Une réunion **quelconque** d'ouverts est un ouvert (mais pas une réunion quelconque de fermés).
+R: Montrons que $\R\setminus\Z=\bigcup_{k\in\Z}]k,k+1[$.
+**Inclusion directe.** Soit $x\in\R\setminus\Z$ et $k=\lfloor x\rfloor$. Alors $k\leq x<k+1$ et, comme $x\notin\Z$, $x\neq k$, donc $x\in\,]k,k+1[$.
+**Inclusion réciproque.** Si $k\in\Z$ et $x\in\,]k,k+1[$, alors $x$ n'est pas un entier, car il n'y a pas d'entier strictement compris entre $k$ et $k+1$.
+Ainsi $\R\setminus\Z$ est une réunion d'intervalles ouverts, donc un ouvert de $\R$. Donc $\Z$ est fermé dans $\R$.
+J: Une réunion de fermés n'est pas toujours fermée ($\Q$ est une réunion dénombrable de singletons) : on ne peut pas dire « $\Z$ est une réunion de singletons, donc il est fermé ». Si on utilise les suites, attention : la partie entière n'est pas continue.
+
+Q: 7 | Périodicité et parité
+N: Justifier que $d_\Z$ est $1$-périodique. Étudier la parité.
+C: La distance de $2{,}3$ à $\Z$ est $0{,}3$, comme celle de $1{,}3$, et comme celle de $-2{,}3$.
+L: Si $k\mapsto k-1$ est une **bijection** de $\Z$ sur $\Z$, l'ensemble $\{|x-(k-1)|,k\in\Z\}$ est égal à $\{|x-m|,m\in\Z\}$.
+R: **Périodicité.** Soit $x\in\R$. Pour tout $k\in\Z$, $|(x+1)-k|=|x-(k-1)|$. L'application $k\mapsto k-1$ est une bijection de $\Z$ sur $\Z$ (de réciproque $m\mapsto m+1$), donc
+$$d_\Z(x+1)=\inf_{k\in\Z}|x-(k-1)|=\inf_{m\in\Z}|x-m|=d_\Z(x).$$
+Ceci vaut pour tout $x\in\R$ : $d_\Z$ est $1$-périodique.
+**Parité.** Soit $x\in\R$. Pour tout $k\in\Z$, $|-x-k|=|x-(-k)|$, et $k\mapsto-k$ est une bijection de $\Z$ sur $\Z$. Donc $d_\Z(-x)=\inf_{m\in\Z}|x-m|=d_\Z(x)$ : $d_\Z$ est **paire**.
+J: L'équivalence « $f\in\Z\iff f-1\in\Z$ » ne suffit pas pour dire que $k\mapsto k-1$ est surjective : dire « bijection ». La formule $\lfloor-x\rfloor=-\lfloor x\rfloor$ est fausse. Un dessin n'est pas une démonstration.
+
+Q: 8 | Expression sur $[0,1[$
+N: Pour tout $x$ élément de $[0,1[$, expliciter, en justifiant, $d_\Z(x)$ en fonction de $x$. Tracer le graphe de $d_\Z$.
+C: $x=0{,}3$ : le plus proche entier est $0$, distance $0{,}3$. $x=0{,}8$ : c'est $1$, distance $0{,}2$.
+L: On compare $|x-k|$ pour $k\leq0$ et pour $k\geq1$.
+R: Soit $x\in[0,1[$ et $k\in\Z$.
+• Si $k\leq0$, $|x-k|=x-k\geq x=|x-0|$.
+• Si $k\geq1$, $|x-k|=k-x\geq1-x=|x-1|$.
+Le minimum de $|x-k|$ pour $k\in\Z$ est donc atteint en $k=0$ ou $k=1$ : $d_\Z(x)=\min(x,1-x)$. Comme $x\leq1-x\iff x\leq\frac12$,
+$$d_\Z(x)=\begin{cases}x&\text{si }0\leq x\leq\frac12,\\1-x&\text{si }\frac12\leq x<1.\end{cases}$$
+**Graphe.** Sur $[0,1]$, un « toit » : on monte de $(0,0)$ à $\left(\frac12,\frac12\right)$, puis on descend jusqu'à $(1,0)$. On répète ce motif sur tout $\R$ par $1$-périodicité.
+J: Justifier (rapidement) que l'entier le plus proche est $0$ ou $1$. Certains oublient de prolonger le dessin par **périodicité**.
+
+Q: 9 | Dérivabilité
+N: Étudier la dérivabilité de $d_\Z$ en tout point de $[0,1[$.
+C: Sur le graphe, il y a une pointe en $\frac12$ et une autre en $0$ (à cause de ce qui se passe juste **avant** $0$).
+L: Taux d'accroissement à gauche et à droite. En $0$, on a besoin de $d_\Z$ sur un petit intervalle $]-\varepsilon,\varepsilon[$ : on utilise la parité.
+R: **Sur $\left]0,\frac12\right[$**, intervalle ouvert, $d_\Z(x)=x$ : $d_\Z$ est dérivable, de dérivée $1$. **Sur $\left]\frac12,1\right[$**, $d_\Z(x)=1-x$ : $d_\Z$ est dérivable, de dérivée $-1$.
+**En $\frac12$.** $d_\Z\left(\frac12\right)=\frac12$. Pour $0<h<\frac12$, $\frac{d_\Z\left(\frac12+h\right)-\frac12}h=\frac{\frac12-h-\frac12}h=-1$. Pour $-\frac12<h<0$, le quotient vaut $\frac{\frac12+h-\frac12}h=1$. Les limites à droite et à gauche sont différentes : $d_\Z$ n'est pas dérivable en $\frac12$.
+**En $0$.** Pour $0<h<\frac12$, $\frac{d_\Z(h)-d_\Z(0)}h=\frac hh=1$. Pour $-\frac12<h<0$, par parité, $d_\Z(h)=d_\Z(-h)=-h$, donc le quotient vaut $-1$. Donc $d_\Z$ n'est pas dérivable en $0$.
+**Conclusion.** Sur $[0,1[$, $d_\Z$ est dérivable en tout point sauf en $0$ et en $\frac12$.
+J: On demande la dérivabilité de $d_\Z$ aux points de $[0,1[$, pas celle de sa **restriction** à $[0,1[$ : en $0$, il faut regarder à gauche aussi. Ne pas confondre la limite du taux d'accroissement et la limite de la dérivée.
+
+Q: 10.a | Coefficients de Fourier
+N: Calculer les coefficients de Fourier de $d_\Z$.
+C: $d_\Z$ est $1$-périodique et paire. On prend $c_n=\int_0^1d_\Z(t)e^{-2i\pi nt}dt$. Pour $n=0$, c'est la valeur moyenne, l'aire sous le toit : $\frac14$.
+L: Pour $g$ continue par morceaux de période $T$ : $c_n(g)=\frac1T\int_0^Tg(t)e^{-2i\pi nt/T}dt$. Si $g$ est paire, $c_n(g)=\frac2T\int_0^{T/2}g(t)\cos\left(\frac{2\pi nt}T\right)dt$.
+R: $d_\Z$ est continue, $1$-périodique et paire. Pour tout $n\in\Z$, en utilisant la question 8 sur $\left[0,\frac12\right]$,
+$$c_n=\int_{-1/2}^{1/2}d_\Z(t)e^{-2i\pi nt}dt=2\int_0^{1/2}t\cos(2\pi nt)\,dt.$$
+**Si $n=0$ :** $c_0=2\int_0^{1/2}t\,dt=\frac14$.
+**Si $n\neq0$ :** par intégration par parties,
+$$c_n=2\left[\frac{t\sin(2\pi nt)}{2\pi n}\right]_0^{1/2}-\frac1{\pi n}\int_0^{1/2}\sin(2\pi nt)\,dt=0+\frac1{\pi n}\left[\frac{\cos(2\pi nt)}{2\pi n}\right]_0^{1/2}=\frac{(-1)^n-1}{2\pi^2n^2}.$$
+Donc $c_n=0$ si $n$ est pair non nul, et $c_n=-\frac1{\pi^2n^2}$ si $n$ est impair.
+J: L'expression des coefficients de Fourier est peu connue, surtout pour une période différente de $2\pi$. Les facteurs $2$ et $2\pi$ sont souvent oubliés. Traiter $n=0$ **à part**.
+
+Q: 10.b | Quelle convergence ?
+N: La série de Fourier de $d_\Z$ converge-t-elle simplement, uniformément, normalement vers $d_\Z$ ?
+C: $|c_ne^{2i\pi nx}|=|c_n|\leq\frac1{\pi^2n^2}$ : la convergence normale est immédiate. Il reste à dire que la somme est bien $d_\Z$.
+L: Si $g$ est périodique, continue et de classe $C^1$ par morceaux, sa série de Fourier converge normalement vers $g$. Convergence normale $\Rightarrow$ uniforme $\Rightarrow$ simple.
+R: **Oui, dans les trois sens.** Pour tout $n\in\Z\setminus\{0\}$ et tout $x\in\R$, $|c_ne^{2i\pi nx}|=|c_n|\leq\frac1{\pi^2n^2}$, et $\sum\frac1{n^2}$ converge. La série de Fourier de $d_\Z$ converge donc normalement sur $\R$, donc uniformément et simplement.
+**Sa somme est $d_\Z$.** $d_\Z$ est $1$-périodique, continue et de classe $C^1$ par morceaux (elle est affine sur $\left[0,\frac12\right]$ et sur $\left[\frac12,1\right]$). D'après le théorème de Dirichlet, sa série de Fourier converge simplement vers $d_\Z$.
+**Conclusion.** En regroupant les indices $n$ et $-n$, pour tout $x\in\R$,
+$$d_\Z(x)=\frac14-\frac2{\pi^2}\sum_{p=0}^{+\infty}\frac{\cos(2\pi(2p+1)x)}{(2p+1)^2}.$$
+J: Certains montrent la convergence normale mais oublient de justifier que **la somme est égale à $d_\Z$**. Il existe des fonctions continues périodiques dont la série de Fourier diverge.
+
+Q: 10.c | Quatre sommes
+N: En déduire la valeur de $\sum_{n=1}^\infty\frac1{(2n+1)^2}$, puis de $\sum_{n=1}^\infty\frac1{n^2}$, de $\sum_{n=1}^\infty\frac1{(2n+1)^4}$ et de $\sum_{n=1}^\infty\frac1{n^4}$. On commencera par justifier la convergence des séries.
+C: En $x=0$ : $0=\frac14-\frac2{\pi^2}\sum_{p\geq0}\frac1{(2p+1)^2}$. Attention, l'énoncé commence à $n=1$ : il manque le terme $1$ de $p=0$.
+L: On sépare les indices pairs et impairs : $\sum_{n\geq1}\frac1{n^s}=\sum_{p\geq0}\frac1{(2p+1)^s}+\frac1{2^s}\sum_{n\geq1}\frac1{n^s}$. Parseval pour la période $1$ : $\int_0^1|g|^2=\sum_{n\in\Z}|c_n|^2$.
+R: **Convergence.** Les quatre séries sont à termes positifs. Pour $n\geq1$, $\frac1{(2n+1)^2}\leq\frac1{n^2}$, $\frac1{(2n+1)^4}\leq\frac1{n^4}\leq\frac1{n^2}$, et la série de Riemann $\sum\frac1{n^2}$ converge. Elles convergent donc toutes.
+**Carrés, indices impairs.** En $x=0$ dans 10.b, $0=\frac14-\frac2{\pi^2}\sum_{p=0}^{+\infty}\frac1{(2p+1)^2}$, donc $\sum_{p=0}^{+\infty}\frac1{(2p+1)^2}=\frac{\pi^2}8$. En retirant le terme $p=0$,
+$$\sum_{n=1}^{+\infty}\frac1{(2n+1)^2}=\frac{\pi^2}8-1.$$
+**Carrés, tous les indices.** Soit $S=\sum_{n\geq1}\frac1{n^2}$. En séparant pairs et impairs (séries convergentes à termes positifs), $S=\frac{\pi^2}8+\frac S4$, donc $S=\frac43\cdot\frac{\pi^2}8=\dfrac{\pi^2}6$.
+**Puissances 4, indices impairs.** $d_\Z$ est continue, donc l'égalité de Parseval s'applique. D'une part, $\int_0^1d_\Z(t)^2dt=2\int_0^{1/2}t^2dt=\frac1{12}$. D'autre part, $\sum_{n\in\Z}|c_n|^2=\frac1{16}+2\sum_{p=0}^{+\infty}\frac1{\pi^4(2p+1)^4}$. Donc $\frac2{\pi^4}\sum_{p=0}^{+\infty}\frac1{(2p+1)^4}=\frac1{12}-\frac1{16}=\frac1{48}$, d'où $\sum_{p=0}^{+\infty}\frac1{(2p+1)^4}=\frac{\pi^4}{96}$ et
+$$\sum_{n=1}^{+\infty}\frac1{(2n+1)^4}=\frac{\pi^4}{96}-1.$$
+**Puissances 4, tous les indices.** Soit $T=\sum_{n\geq1}\frac1{n^4}$. De même, $T=\frac{\pi^4}{96}+\frac T{16}$, donc $T=\frac{16}{15}\cdot\frac{\pi^4}{96}=\dfrac{\pi^4}{90}$.
+J: Deux séries à termes positifs équivalents convergent ensemble, mais leurs **sommes ne sont pas égales** en général. Ne pas oublier de dire que les termes sont positifs, ni les constantes dans les équivalents.
+S: Contrôle numérique : $\frac{\pi^2}8-1\approx0{,}234$, et $\frac19+\frac1{25}+\frac1{49}+\dots$ s'en approche.

@@ -1,0 +1,143 @@
+# 2021 · Épreuve 1 | Trace, algèbres de matrices, Burnside | 21-ep1 | Préliminaires et début de la partie 2 (questions 1 à 7)
+
+== Partie 1 : quelques préliminaires
+$n$ est un entier naturel non nul et $K$ un sous-corps de $\C$. $E_{i,j}$ est la matrice de $M_n(K)$ dont tous les coefficients sont nuls, sauf celui de la ligne $i$ et de la colonne $j$, qui vaut $1$. On note $\delta_{i,j}=1$ si $i=j$ et $0$ sinon.
+
+Q: 1 | Trace d'une matrice nilpotente
+N: Soit $A$ un élément nilpotent de $M_n(K)$, c'est-à-dire pour lequel il existe un entier naturel $p$ non nul tel que $A^p=0$. Quelle est sa trace ?
+C: $A=\begin{pmatrix}1&-1\\1&-1\end{pmatrix}$ : $A^2=0$ et la trace vaut $1-1=0$, bien que la diagonale ne soit pas nulle.
+L: Sur $\C$, le polynôme caractéristique est scindé : $\chi_A=\prod_{i=1}^n(X-\lambda_i)$, où les valeurs propres sont **répétées selon leur multiplicité**. Le coefficient de $X^{n-1}$ donne $\mathrm{tr}(A)=\sum_{i=1}^n\lambda_i$.
+R: **La trace de $A$ est nulle.** Comme $K\subset\C$, on considère $A$ comme une matrice de $M_n(\C)$ ; sa trace est la même.
+Soit $\lambda\in\C$ une valeur propre de $A$ et $x\in\C^n$, $x\neq0$, tel que $Ax=\lambda x$. Par récurrence, $A^px=\lambda^px$. Or $A^p=0$, donc $\lambda^px=0$ et, comme $x\neq0$, $\lambda^p=0$, donc $\lambda=0$. La seule valeur propre complexe de $A$ est donc $0$.
+Le polynôme caractéristique de $A$ est unitaire, de degré $n$, scindé sur $\C$, et sa seule racine est $0$ : $\chi_A=X^n$.
+La trace de $A$ est l'opposé du coefficient de $X^{n-1}$ dans $\chi_A$. Donc $\mathrm{tr}(A)=0$.
+J: Très peu de preuves correctes. On trouve des égalités **fausses** comme $\mathrm{tr}(A^p)=(\mathrm{tr}\,A)^p$. Dire vaguement « la trace est la somme des valeurs propres » n'est pas recevable : il faut préciser le corps de base et les multiplicités.
+
+Q: 2.a | Trace d'un produit
+N: Soient $A,B,C$ trois éléments de $M_n(K)$. Démontrer que $\mathrm{tr}(AB)=\mathrm{tr}(BA)$ et $\mathrm{tr}(ABC)=\mathrm{tr}(CAB)$.
+C: Pour trois matrices, on regarde $AB$ comme **une seule** matrice $D$ : $\mathrm{tr}(DC)=\mathrm{tr}(CD)$.
+L: Le coefficient $(i,k)$ de $AB$ est $\sum_{j=1}^na_{i,j}b_{j,k}$.
+R: Notons $A=(a_{i,j})$ et $B=(b_{i,j})$. On a
+$$\mathrm{tr}(AB)=\sum_{i=1}^n\sum_{j=1}^na_{i,j}b_{j,i}=\sum_{j=1}^n\sum_{i=1}^nb_{j,i}a_{i,j}=\mathrm{tr}(BA),$$
+en échangeant deux sommes finies.
+En appliquant cette égalité aux matrices $AB$ et $C$, $\mathrm{tr}(ABC)=\mathrm{tr}((AB)C)=\mathrm{tr}(C(AB))=\mathrm{tr}(CAB)$.
+J: Question bien résolue. Le cas de trois matrices ne demande pas une preuve indépendante.
+
+Q: 2.b | Produit de matrices élémentaires
+N: Soient $i,j,k,l$ des entiers compris entre $1$ et $n$. Donner sans démonstration ce que vaut le produit $E_{i,j}E_{k,l}$. On utilisera le symbole de Kronecker.
+C: $E_{1,2}E_{2,1}=E_{1,1}$ (les indices du milieu sont égaux), mais $E_{1,2}E_{1,2}=0$ (ils sont différents).
+L: Moyen mnémotechnique : les deux indices du milieu se « rejoignent » ou annulent tout.
+R: Pour tous $i,j,k,l\in[\![1,n]\!]$, $E_{i,j}E_{k,l}=\delta_{j,k}\,E_{i,l}$.
+Autrement dit, le produit vaut $E_{i,l}$ si $j=k$, et la matrice nulle sinon.
+J: Erreur parfois rencontrée : écrire l'égalité d'une **matrice** et d'un **scalaire**, par exemple $E_{i,j}E_{k,l}=\delta_{j,k}$.
+
+Q: 2.c | On ne peut pas tout permuter
+N: Démontrer que pour $n\geq2$, il peut arriver que $\mathrm{tr}(ABC)\neq\mathrm{tr}(CBA)$.
+C: On cherche avec des matrices élémentaires : il faut que $ABC$ « s'enchaîne » bien et pas $CBA$.
+L: $E_{i,j}E_{k,l}=\delta_{j,k}E_{i,l}$ ; $\mathrm{tr}(E_{i,j})=\delta_{i,j}$.
+R: Comme $n\geq2$, on peut poser $A=E_{1,1}$, $B=E_{1,2}$ et $C=E_{2,1}$. D'après 2.b,
+$ABC=(E_{1,1}E_{1,2})E_{2,1}=E_{1,2}E_{2,1}=E_{1,1}$, donc $\mathrm{tr}(ABC)=1$.
+$CBA=(E_{2,1}E_{1,2})E_{1,1}=E_{2,2}E_{1,1}=0$, donc $\mathrm{tr}(CBA)=0$.
+**Conclusion.** $\mathrm{tr}(ABC)\neq\mathrm{tr}(CBA)$ pour ces trois matrices.
+J: Il s'agissait de **fournir un exemple** de trois matrices, pas d'invoquer des objets « pas forcément égaux ».
+
+Q: 3.a | Les formes linéaires sur $M_n(K)$
+N: Démontrer que si $f$ est une forme linéaire sur $M_n(K)$, il existe une unique matrice $A$ de $M_n(K)$ telle que pour toute matrice $M$ de $M_n(K)$, on ait $f(M)=\mathrm{tr}(AM)$.
+C: $n=2$, $f(M)=m_{1,2}$ : on cherche $A$ avec $\mathrm{tr}(AM)=m_{1,2}$. $A=E_{2,1}$ convient. Remarque l'**inversion** des indices.
+L: Une forme linéaire est déterminée par ses valeurs sur une base : $M=\sum_{i,j}m_{i,j}E_{i,j}$ donne $f(M)=\sum_{i,j}m_{i,j}f(E_{i,j})$. Et $\mathrm{tr}(AM)=\sum_{i,j}a_{j,i}m_{i,j}$.
+R: **Un calcul.** Pour $A=(a_{i,j})$ dans $M_n(K)$ et $i,j\in[\![1,n]\!]$,
+$$\mathrm{tr}(AE_{i,j})=\sum_{k,l}a_{k,l}\,\mathrm{tr}(E_{k,l}E_{i,j})=\sum_{k,l}a_{k,l}\,\delta_{l,i}\,\delta_{k,j}=a_{j,i}.\qquad(\ast)$$
+**Unicité.** Si $A$ convient, alors, d'après $(\ast)$, $a_{j,i}=f(E_{i,j})$ pour tous $i,j$. Les coefficients de $A$ sont donc imposés par $f$ : il y a au plus une matrice $A$.
+**Existence.** Posons $A=(a_{i,j})$ avec $a_{j,i}=f(E_{i,j})$ pour tous $i,j$. Les applications $f$ et $M\mapsto\mathrm{tr}(AM)$ sont deux formes linéaires sur $M_n(K)$. D'après $(\ast)$, elles prennent la même valeur sur chaque $E_{i,j}$. Comme les $E_{i,j}$ forment une base de $M_n(K)$, elles sont égales : $f(M)=\mathrm{tr}(AM)$ pour tout $M\in M_n(K)$.
+J: Très peu rédigent correctement l'existence **et** l'unicité. Le théorème de représentation de Riesz ne s'applique pas ici : $(A,B)\mapsto\mathrm{tr}(AB)$ n'est pas un produit scalaire.
+
+Q: 3.b | Une base de formes linéaires
+N: Démontrer que si les matrices $M_1,\dots,M_{n^2}$ forment une base de $M_n(K)$, alors les formes linéaires définies pour $1\leq i\leq n^2$ par $f_i(M)=\mathrm{tr}(M_iM)$ forment une base de l'espace vectoriel des formes linéaires sur $M_n(K)$. En déduire qu'il existe une base $(F_1,\dots,F_{n^2})$ de $M_n(K)$ telle que pour toute matrice $M$ de $M_n(K)$, on ait $M=\sum_{i=1}^{n^2}\mathrm{tr}(M_iM)F_i$.
+C: Avec la base des $E_{i,j}$ : $\mathrm{tr}(E_{j,i}M)=m_{i,j}$, et on retrouve $M=\sum m_{i,j}E_{i,j}$.
+L: L'espace des formes linéaires $V^*$ a la même dimension que $V$. **Base préduale** : si $(f_1,\dots,f_N)$ est une base de $V^*$, il existe une unique base $(F_1,\dots,F_N)$ de $V$ telle que $f_i(F_j)=\delta_{i,j}$.
+R: Notons $V=M_n(K)$, de dimension $n^2$, et $V^*$ l'espace de ses formes linéaires, de dimension $n^2$.
+**$(f_1,\dots,f_{n^2})$ est libre.** Soient $c_1,\dots,c_{n^2}\in K$ tels que $\sum_ic_if_i=0$. Alors, pour tout $M\in V$, $\mathrm{tr}\left(\left(\sum_ic_iM_i\right)M\right)=\sum_ic_i\,\mathrm{tr}(M_iM)=0=\mathrm{tr}(0\cdot M)$. D'après l'**unicité** dans 3.a, appliquée à la forme nulle, $\sum_ic_iM_i=0$. Comme $(M_i)$ est libre, tous les $c_i$ sont nuls.
+**C'est une base.** Une famille libre de $n^2$ éléments dans $V^*$, de dimension $n^2$, est une base de $V^*$.
+**La base $(F_i)$.** Soit $(F_1,\dots,F_{n^2})$ la base préduale de $(f_1,\dots,f_{n^2})$ : c'est une base de $V$ telle que $f_i(F_j)=\delta_{i,j}$. Soit $M\in V$ ; écrivons $M=\sum_jc_jF_j$. Pour tout $i$, $f_i(M)=\sum_jc_jf_i(F_j)=c_i$. Donc $c_i=\mathrm{tr}(M_iM)$ et
+$$M=\sum_{i=1}^{n^2}\mathrm{tr}(M_iM)\,F_i.$$
+J: Question peu abordée, et rarement dans son intégralité. La **base préduale** n'est en général pas invoquée : c'est le mot attendu.
+
+Q: 3.c | Caractérisation de la trace
+N: Démontrer que si $f$ est une forme linéaire sur $M_n(K)$ telle que $f(MN)=f(NM)$ pour toutes matrices $M$ et $N$ de $M_n(K)$, alors $f$ est proportionnelle à la trace.
+C: $n=2$ : $E_{1,2}=E_{1,1}E_{1,2}$ mais $E_{1,2}E_{1,1}=0$, donc $f(E_{1,2})=0$. Et $E_{1,1}=E_{1,2}E_{2,1}$, $E_{2,2}=E_{2,1}E_{1,2}$, donc $f(E_{1,1})=f(E_{2,2})$.
+L: On calcule $f$ sur la base des $E_{i,j}$, avec $E_{i,j}E_{k,l}=\delta_{j,k}E_{i,l}$.
+R: **Si $i\neq j$.** $E_{i,i}E_{i,j}=E_{i,j}$ et $E_{i,j}E_{i,i}=\delta_{j,i}E_{i,i}=0$. Donc $f(E_{i,j})=f(E_{i,i}E_{i,j})=f(E_{i,j}E_{i,i})=f(0)=0$.
+**Coefficients diagonaux.** Pour tous $i,j$, $E_{i,j}E_{j,i}=E_{i,i}$ et $E_{j,i}E_{i,j}=E_{j,j}$. Donc $f(E_{i,i})=f(E_{j,j})$. Notons $\lambda$ cette valeur commune.
+**Conclusion.** Pour toute matrice $M=(m_{i,j})\in M_n(K)$,
+$$f(M)=\sum_{i,j}m_{i,j}f(E_{i,j})=\sum_{i=1}^nm_{i,i}\,\lambda=\lambda\,\mathrm{tr}(M).$$
+Donc $f=\lambda\,\mathrm{tr}$ : $f$ est proportionnelle à la trace.
+J: Beaucoup de tentatives se noient dans les calculs avec les matrices élémentaires.
+S: Choisis bien deux produits : un qui donne $E_{i,j}$ et dont l'inverse donne $0$, puis un qui relie $E_{i,i}$ et $E_{j,j}$.
+
+Q: 4.a | Algèbre engendrée par un groupe
+N: Soit $G$ un sous-groupe de $GL_n(K)$. On note $\mathcal G$ la sous-algèbre de $M_n(K)$ engendrée par $G$. Démontrer que $\mathcal G=\mathrm{Vect}(G)$, où $\mathrm{Vect}(G)$ désigne le sous-espace vectoriel de $M_n(K)$ engendré par $G$.
+C: $G=\{I_n,-I_n\}$ : $\mathrm{Vect}(G)$ est l'ensemble des matrices scalaires, et c'est bien une algèbre. Le produit de deux combinaisons d'éléments de $G$ est encore une combinaison d'éléments de $G$.
+L: Une sous-algèbre de $M_n(K)$ est un sous-espace vectoriel, stable par produit, contenant $I_n$. $\mathcal G$ est la **plus petite** sous-algèbre contenant $G$.
+R: **$\mathrm{Vect}(G)\subset\mathcal G$.** $\mathcal G$ est un sous-espace vectoriel qui contient $G$, donc il contient $\mathrm{Vect}(G)$, le plus petit sous-espace vectoriel contenant $G$.
+**$\mathcal G\subset\mathrm{Vect}(G)$.** Montrons que $\mathrm{Vect}(G)$ est une sous-algèbre de $M_n(K)$.
+• C'est un sous-espace vectoriel de $M_n(K)$.
+• $G$ est un sous-groupe de $GL_n(K)$, donc $I_n\in G\subset\mathrm{Vect}(G)$.
+• Soient $A=\sum_{i=1}^pa_iA_i$ et $B=\sum_{j=1}^qb_jB_j$ dans $\mathrm{Vect}(G)$, avec $a_i,b_j\in K$ et $A_i,B_j\in G$. Alors $AB=\sum_{i,j}a_ib_j\,A_iB_j$. Comme $G$ est stable par produit, $A_iB_j\in G$, donc $AB\in\mathrm{Vect}(G)$.
+Ainsi $\mathrm{Vect}(G)$ est une sous-algèbre qui contient $G$. Comme $\mathcal G$ est la plus petite, $\mathcal G\subset\mathrm{Vect}(G)$.
+**Conclusion.** $\mathcal G=\mathrm{Vect}(G)$.
+J: Accessible, mais peu réussie. Trois points doivent être mis en valeur : une sous-algèbre est un sous-espace vectoriel, un groupe contient l'élément neutre, un groupe est stable par produit.
+
+Q: 4.b | Une base formée d'éléments de $G$
+N: Démontrer qu'il existe une base de $\mathcal G$ formée d'éléments de $G$.
+C: $G$ peut être infini, mais $\mathcal G\subset M_n(K)$ est de dimension finie : on n'a besoin que d'un nombre fini d'éléments de $G$.
+L: **Théorème de la base extraite** : dans un espace vectoriel de dimension finie, de toute famille génératrice on peut extraire une base.
+R: D'après 4.a, $\mathcal G=\mathrm{Vect}(G)$ : les éléments de $G$ forment une famille génératrice de $\mathcal G$. De plus, $\mathcal G$ est un sous-espace vectoriel de $M_n(K)$, donc il est de dimension finie. D'après le théorème de la base extraite, on peut extraire de cette famille une base de $\mathcal G$. C'est une base de $\mathcal G$ formée d'éléments de $G$.
+J: Beaucoup ignorent que les éléments de $G$ engendrent $\mathrm{Vect}(G)$. Le théorème de la base extraite est méconnu. Rappel : $GL_n(K)$ n'est pas un espace vectoriel.
+
+Q: 5.a | Stabilité des sous-espaces propres
+N: Soit $E$ un $K$-espace vectoriel de dimension finie et $f,g$ deux endomorphismes de $E$ qui commutent. Démontrer que tout sous-espace vectoriel propre de $f$ est stable par $g$.
+C: Si $f(x)=2x$, alors $f(g(x))=g(f(x))=g(2x)=2g(x)$.
+L: $E_\lambda(f)=\mathrm{Ker}(f-\lambda\,\mathrm{Id}_E)=\{x\in E\mid f(x)=\lambda x\}$.
+R: Soit $\lambda\in K$ une valeur propre de $f$ et $x\in E_\lambda(f)$. Comme $f\circ g=g\circ f$, $f(g(x))=g(f(x))=g(\lambda x)=\lambda g(x)$. Donc $g(x)\in E_\lambda(f)$. Ceci vaut pour tout $x\in E_\lambda(f)$ : $E_\lambda(f)$ est stable par $g$.
+J: Question de cours, bien faite en général.
+
+Q: 5.b | Restriction d'un endomorphisme diagonalisable
+N: Démontrer que si $g$ est diagonalisable, alors sa restriction à tout sous-espace stable (par $g$) est diagonalisable.
+C: L'idée fausse : « on garde les vecteurs de la base qui sont dans $F$ ». Dans le plan, une droite oblique ne contient aucun des deux vecteurs de la base.
+L: $g$ est diagonalisable si et seulement s'il est annulé par un polynôme scindé à racines simples dans $K$.
+R: Soit $F$ un sous-espace stable par $g$ et $g_F$ l'endomorphisme de $F$ induit par $g$. Comme $g$ est diagonalisable, il existe un polynôme $P\in K[X]$, **scindé à racines simples** dans $K$, tel que $P(g)=0$.
+Pour tout $x\in F$ et tout $k\in\N$, $g_F^k(x)=g^k(x)$, donc $P(g_F)(x)=P(g)(x)=0$. Ainsi $P(g_F)=0$ : $g_F$ est annulé par un polynôme scindé à racines simples, donc $g_F$ est diagonalisable.
+J: Question de cours très rarement correcte. « De toute base de $E$ on peut extraire une base de $F$ » est **faux** : une droite du plan donne un contre-exemple immédiat. L'outil attendu est le polynôme annulateur scindé à racines simples.
+
+Q: 5.c | Co-diagonalisation
+N: Démontrer que si $f$ et $g$ sont diagonalisables, alors ils sont co-diagonalisables, c'est-à-dire qu'ils possèdent une base commune de diagonalisation.
+C: On ne peut pas prendre n'importe quelle base de vecteurs propres de $f$ : si $f=\mathrm{Id}$, toute base convient pour $f$, mais pas pour $g$. Il faut choisir la base **dans chaque** $E_\lambda(f)$ grâce à $g$.
+L: Si $f$ est diagonalisable, $E$ est la somme directe de ses sous-espaces propres.
+R: Soient $\lambda_1,\dots,\lambda_r$ les valeurs propres distinctes de $f$. Comme $f$ est diagonalisable, $E=E_{\lambda_1}(f)\oplus\dots\oplus E_{\lambda_r}(f)$.
+Soit $i\in[\![1,r]\!]$. D'après 5.a, $E_{\lambda_i}(f)$ est stable par $g$ et, d'après 5.b, $g$ y induit un endomorphisme diagonalisable. Il existe donc une base $\mathcal B_i$ de $E_{\lambda_i}(f)$ formée de vecteurs propres de $g$. Ces vecteurs, non nuls et dans $E_{\lambda_i}(f)$, sont aussi des vecteurs propres de $f$.
+La réunion de $\mathcal B_1,\dots,\mathcal B_r$ est une base de $E$ (somme directe), formée de vecteurs propres communs à $f$ et $g$. Donc $f$ et $g$ sont co-diagonalisables.
+J: Ne pas confondre un sous-espace **stable** et l'ensemble des vecteurs **invariants**. Une base de vecteurs propres de $f$ n'est pas forcément une base de vecteurs propres de $g$.
+
+== Partie 2 : vers le théorème de Burnside
+$E$ est un $\C$-espace vectoriel de dimension finie $n\geq2$. $\mathcal A$ est une partie non vide de $\mathcal L(E)$, **irréductible** : les seuls sous-espaces de $E$ stables par tous les éléments de $\mathcal A$ sont $E$ et $\{0\}$.
+
+Q: 6 | Seules les homothéties commutent avec tout
+N: Démontrer que l'ensemble des éléments de $\mathcal L(E)$ qui commutent avec tous les éléments de $\mathcal A$ est exactement l'ensemble des homothéties. On pourra considérer une valeur propre d'un tel endomorphisme.
+C: Si $u$ commute avec tout $\mathcal A$, son sous-espace propre $\mathrm{Ker}(u-\lambda\mathrm{Id}_E)$ est stable par tout $\mathcal A$ (c'est 5.a). Il n'est pas nul, donc c'est $E$ entier.
+L: Sur $\C$, tout endomorphisme d'un espace de dimension finie non nulle a **au moins une valeur propre** : son polynôme caractéristique a une racine (d'Alembert-Gauss). Ici, homothétie signifie $\lambda\,\mathrm{Id}_E$ avec $\lambda\in\C$.
+R: **Les homothéties conviennent.** Si $u=\lambda\,\mathrm{Id}_E$ avec $\lambda\in\C$, alors pour tout $a\in\mathcal A$, $u\circ a=\lambda a=a\circ u$ car $a$ est linéaire.
+**Réciproque.** Soit $u\in\mathcal L(E)$ qui commute avec tous les éléments de $\mathcal A$. Comme $E$ est un $\C$-espace vectoriel de dimension finie non nulle et que $\C$ est algébriquement clos, $u$ possède une valeur propre $\lambda\in\C$. Posons $F=\mathrm{Ker}(u-\lambda\,\mathrm{Id}_E)$ ; alors $F\neq\{0\}$.
+Soit $a\in\mathcal A$. Comme $a$ et $u$ commutent, $F$ est stable par $a$ d'après 5.a. Ainsi $F$ est stable par tous les éléments de $\mathcal A$. Comme $\mathcal A$ est irréductible et $F\neq\{0\}$, $F=E$. Donc $u=\lambda\,\mathrm{Id}_E$ : $u$ est une homothétie.
+**Conclusion.** Les endomorphismes qui commutent avec tous les éléments de $\mathcal A$ sont exactement les homothéties.
+J: Beaucoup oublient la **réciproque**, élémentaire mais à mentionner (les homothéties conviennent), ou omettent de dire que la valeur propre existe car $\C$ est algébriquement clos.
+
+Q: 7 | C'est faux sur $\R$
+N: Démontrer à l'aide d'un exemple en dimension $2$ que le résultat de la question précédente tombe en défaut si $\C$ est remplacé par $\R$. On pourra utiliser des rotations de $\R^2$.
+C: Une rotation d'un quart de tour ne conserve aucune droite du plan. Pourtant elle commute avec elle-même, et ce n'est pas une homothétie.
+L: Une droite $\R x$ est stable par $r$ si et seulement si $x$ est un vecteur propre de $r$.
+R: Prenons $E=\R^2$, $r$ la rotation d'angle $\frac\pi2$, de matrice $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ dans la base canonique, et $\mathcal A=\{r\}$.
+**$\mathcal A$ est irréductible.** Soit $F$ un sous-espace stable par $r$, avec $F\neq\{0\}$ et $F\neq\R^2$. Alors $F$ est une droite $\R x$, et $x$ est un vecteur propre de $r$. Or le polynôme caractéristique de $r$ est $X^2+1$, qui n'a pas de racine réelle : $r$ n'a pas de valeur propre réelle. C'est absurde. Les seuls sous-espaces stables sont donc $\{0\}$ et $\R^2$.
+**Un endomorphisme qui commute sans être une homothétie.** $r$ commute avec tous les éléments de $\mathcal A$, c'est-à-dire avec lui-même. Mais $r$ n'est pas une homothétie, car $r$ n'a pas de valeur propre réelle.
+**Conclusion.** Le résultat de la question 6 est faux si l'on remplace $\C$ par $\R$.
+J: Le jury regrette un manque de clarté sur les objets manipulés : de quels objets parle-t-on ?
+S: Nomme tout : l'espace, la partie $\mathcal A$, l'endomorphisme qui commute. Vérifie les **deux** points : $\mathcal A$ irréductible, et $r$ pas une homothétie.
