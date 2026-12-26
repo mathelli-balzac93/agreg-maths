@@ -1,0 +1,184 @@
+# 2022 · Épreuve 2 | Séries entières et estimation | 22-ep2 | Partie I : séries numériques et séries entières (questions 1 à 4)
+
+== Vrai ou faux sur les séries
+Il faut une preuve pour « vrai » et un contre-exemple explicite pour « faux ».
+
+Q: 1.a | Comparaison de termes positifs
+N: Vrai ou faux ? « Soient $(u_k)_{k\in\N}$ et $(v_k)_{k\in\N}$ deux suites de nombres réels positifs, telles que la série de terme général $v_k$ converge et que pour tout $k\in\N$, $u_k\leq v_k$. Alors la série de terme général $u_k$ converge également. »
+C: $u_k=\frac1{2^k+1}$ et $v_k=\frac1{2^k}$. Les sommes partielles $\sum u_k$ montent, mais restent sous $\sum v_k=2$ : elles convergent.
+L: Une suite réelle croissante et majorée converge. Les sommes partielles d'une série à termes **positifs** forment une suite croissante.
+R: **L'affirmation est vraie.** Pour $n\in\N$, posons $U_n=\sum_{k=0}^nu_k$ et $V_n=\sum_{k=0}^nv_k$.
+Pour tout $n$, $U_{n+1}-U_n=u_{n+1}\geq0$ : la suite $(U_n)$ est croissante.
+La série $\sum v_k$ converge ; notons $V$ sa somme. Comme les $v_k$ sont positifs, $(V_n)$ est croissante et converge vers $V$, donc $V_n\leq V$ pour tout $n$. Ainsi, pour tout $n\in\N$, $U_n\leq V_n\leq V$ : $(U_n)$ est majorée.
+**Conclusion :** $(U_n)$ est croissante et majorée, donc elle converge : la série $\sum u_k$ converge, et l'affirmation est vraie.
+J: Ne pas confondre suite et série, série et limite. Certains manipulent la somme ou le reste **avant** d'avoir prouvé la convergence.
+
+Q: 1.b | Et sans le signe ?
+N: Vrai ou faux ? « Soient $(u_k)_{k\in\N}$ et $(v_k)_{k\in\N}$ deux suites de nombres réels, telles que la série de terme général $v_k$ converge et que pour tout $k\in\N$, $u_k\leq v_k$. Alors la série de terme général $u_k$ converge également. »
+C: Rien n'empêche $u_k$ d'être très négatif. Prends $v_k=0$ et $u_k=-1$.
+L: Si une série converge, son terme général tend vers $0$. Si le terme général ne tend pas vers $0$, elle diverge.
+R: **L'affirmation est fausse.** Pour tout $k\in\N$, posons $u_k=-1$ et $v_k=0$. Alors $u_k\leq v_k$ pour tout $k$, et la série $\sum v_k$ converge (toutes ses sommes partielles sont nulles). Mais $u_k=-1$ ne tend pas vers $0$, donc la série $\sum u_k$ diverge.
+**Conclusion :** l'affirmation est fausse.
+J: Bien réussie en général, mais certains disent qu'on « peut trouver des contre-exemples » **sans en donner un**.
+
+Q: 1.c | Le critère de d'Alembert
+N: Vrai ou faux ? « Soit $(u_k)_{k\in\N}$ une suite de nombres réels tous non nuls. On suppose que $\lim_{k\to+\infty}\left|\frac{u_{k+1}}{u_k}\right|=\ell$, avec $\ell<1$. Alors la série de terme général $u_k$ converge absolument. »
+C: Si $\ell=0{,}5$ : à partir d'un certain rang, le quotient est inférieur à $0{,}75$. Chaque terme est donc plus petit que $0{,}75$ fois le précédent, et on compare à une suite géométrique.
+L: $\sum q^k$ converge si $|q|<1$. La limite s'utilise avec $\varepsilon$ : pour $q>\ell$, il existe un rang à partir duquel le quotient est inférieur à $q$.
+R: **L'affirmation est vraie.** Une limite de réels positifs est positive, donc $0\leq\ell<1$. Posons $q=\frac{\ell+1}2$ ; alors $\ell<q<1$.
+Par définition de la limite, avec $\varepsilon=q-\ell>0$, il existe $N\in\N$ tel que, pour tout $k\geq N$, $\left|\frac{u_{k+1}}{u_k}\right|\leq\ell+\varepsilon=q$, c'est-à-dire $|u_{k+1}|\leq q\,|u_k|$.
+Par récurrence sur $k\geq N$, $|u_k|\leq q^{k-N}|u_N|$. En effet, c'est vrai pour $k=N$ et, si c'est vrai au rang $k$, $|u_{k+1}|\leq q|u_k|\leq q^{k+1-N}|u_N|$.
+La série géométrique $\sum q^{k-N}|u_N|$ converge, car $0<q<1$. Par comparaison de séries à termes positifs (question 1.a, à partir du rang $N$), $\sum|u_k|$ converge.
+**Conclusion :** $\sum u_k$ converge absolument, et l'affirmation est vraie.
+J: Le but était de **démontrer** ce cas du critère de d'Alembert : énoncer le critère ne suffisait pas.
+
+Q: 1.d | Limite simple de fonctions continues
+N: Vrai ou faux ? « Soit $(u_k)_{k\in\N}$ une suite de fonctions réelles continues définies sur un même intervalle $I$, telle que pour tout $x\in I$, la suite $(u_k(x))_{k\in\N}$ converge vers un réel $U(x)$. La fonction $U$ ainsi définie sur $I$ est continue. »
+C: $x^k$ sur $[0,1]$ : pour $x=0{,}9$, $x^k\to0$ ; pour $x=1$, $x^k=1$ toujours. La limite saute de $0$ à $1$.
+L: La convergence **uniforme** conserve la continuité ; la convergence simple, non.
+R: **L'affirmation est fausse.** Prenons $I=[0,1]$ et, pour tout $k\in\N$, $u_k:x\mapsto x^k$. Chaque $u_k$ est continue sur $[0,1]$.
+Si $x\in[0,1[$, $u_k(x)=x^k\to0$. Si $x=1$, $u_k(1)=1\to1$. La suite converge donc simplement vers $U$, avec $U(x)=0$ pour $x\in[0,1[$ et $U(1)=1$.
+Or $U(x)\to0$ quand $x\to1$ avec $x<1$, et $U(1)=1$ : $U$ n'est pas continue en $1$.
+**Conclusion :** l'affirmation est fausse.
+J: Dire qu'il « faut » la convergence uniforme n'est pas suffisant : c'est une **erreur de logique**, car c'est une condition suffisante, pas nécessaire. Il fallait un exemple.
+
+== Question de cours : séries entières
+$(u_k)_{k\in\N}$ est une suite de nombres réels. Le rayon de convergence de $\sum u_kx^k$ est $R=\sup\{x\in\R\mid(|u_kx^k|)_{k\in\N}\text{ est majorée}\}\in\R_+\cup\{+\infty\}$.
+
+Q: 2.a.i | À l'intérieur : convergence absolue
+N: Soit $x\in\R$. Montrer que si $|x|<R$, alors la série de terme général $u_kx^k$ converge absolument.
+C: Si $R=3$ et $x=2$ : on prend un point entre les deux, par exemple $r=2{,}5$, où la suite est majorée par un $M$. Alors $|u_k2^k|=|u_kr^k|\left(\frac2{2{,}5}\right)^k\leq M\times0{,}8^k$.
+L: Une borne supérieure est le plus petit des majorants. Si $|x|<R=\sup A$, alors $|x|$ n'est pas un majorant de $A$ : il existe $r\in A$ tel que $|x|<r$. On n'a pas forcément $R\in A$.
+R: Supposons $|x|<R$. Par définition de la borne supérieure, il existe $r\in\R$ tel que $|x|<r$ et que la suite $(|u_kr^k|)_{k\in\N}$ soit majorée ; soit $M$ un majorant. Comme $r>|x|\geq0$, $r>0$ et, pour tout $k\in\N$,
+$$|u_kx^k|=|u_kr^k|\left(\frac{|x|}r\right)^k\leq M\left(\frac{|x|}r\right)^k.$$
+Comme $0\leq\frac{|x|}r<1$, la série géométrique de raison $\frac{|x|}r$ converge. Par comparaison de séries à termes positifs, $\sum|u_kx^k|$ converge : $\sum u_kx^k$ converge absolument.
+J: « Question de cours » signifie qu'on demande **la démonstration**, pas le nom du résultat : citer le lemme d'Abel ne suffit pas. Trop souvent, borne supérieure et maximum sont confondus : la suite n'est pas forcément majorée pour $x=R$.
+
+Q: 2.a.ii | À l'extérieur : divergence
+N: Montrer que si $|x|>R$, alors la série de terme général $u_kx^k$ diverge.
+C: Si $\sum u_kx^k$ convergeait, son terme général tendrait vers $0$, donc serait borné. Mais au-delà de $R$, il n'est jamais borné.
+L: Une suite convergente est bornée. Contraposée : une suite non bornée ne converge pas, donc ne tend pas vers $0$.
+R: Supposons $|x|>R$ (ce qui impose $R$ fini). Comme $R$ est un majorant de l'ensemble $A=\{y\in\R\mid(|u_ky^k|)_k\text{ est majorée}\}$, $|x|\notin A$ : la suite $(|u_kx^k|)_{k\in\N}$ n'est pas majorée.
+Donc la suite $(u_kx^k)_{k\in\N}$ n'est pas bornée. Elle ne tend donc pas vers $0$, car une suite convergente est bornée. Par conséquent, la série $\sum u_kx^k$ diverge.
+J: Montrer que la série ne converge pas **absolument** ne suffit pas pour conclure à la divergence. Et une suite non bornée ne tend pas forcément vers l'infini : dire seulement qu'elle ne tend pas vers $0$.
+
+Q: 2.b | Convergence uniforme et continuité
+N: On pose $S(x)=\sum_{k=0}^{+\infty}u_kx^k$ pour $x\in\,]-R,R[$. Soit $R'\in\,]0,R[$. Montrer que la série de terme général $u_kx^k$ converge uniformément sur $[-R',R']$. Que peut-on en déduire sur la régularité de $S$ ?
+C: Sur $[-R',R']$, chaque $|u_kx^k|$ est au plus $|u_k|R'^k$ : un nombre, sans $x$. Si la série de ces nombres converge, tout est contrôlé d'un seul coup.
+L: Convergence normale sur $J$ : $|f_k(x)|\leq a_k$ pour tout $x\in J$, avec $\sum a_k$ convergente. Elle entraîne la convergence uniforme sur $J$. La somme d'une série de fonctions continues qui converge uniformément est continue.
+R: Pour tout $k\in\N$ et tout $x\in[-R',R']$, $|u_kx^k|\leq|u_k|R'^k$, et ce majorant ne dépend pas de $x$. Comme $0<R'<R$, la série $\sum|u_k|R'^k$ converge d'après 2.a.i. La série $\sum u_kx^k$ converge donc normalement, donc uniformément, sur $[-R',R']$.
+Chaque fonction $x\mapsto u_kx^k$ est continue. Par convergence uniforme, $S$ est continue sur $[-R',R']$.
+Soit $x_0\in\,]-R,R[$. Il existe $R'$ tel que $|x_0|<R'<R$ ; $S$ est continue sur $[-R',R']$, qui est un voisinage de $x_0$, donc $S$ est continue en $x_0$. Ainsi **$S$ est continue sur $]-R,R[$**.
+J: Nombreuses confusions entre convergence absolue et convergence uniforme. La régularité attendue ici est la continuité ; la dérivabilité vient après.
+S: La convergence est uniforme sur chaque $[-R',R']$, mais **pas forcément sur $]-R,R[$** : passe par un voisinage de $x_0$.
+
+Q: 2.c | Rayon de la série dérivée
+N: Montrer que le rayon de convergence de la série de terme général $(k+1)u_{k+1}x^k$ est égal à $R$.
+C: Multiplier par $k+1$ ne change pas le rayon, car $(k+1)q^k\to0$ dès que $0\leq q<1$ : par exemple $(k+1)0{,}9^k\to0$. La marge entre $|x|$ et $r$ absorbe le facteur $k+1$.
+L: Croissances comparées : si $0\leq q<1$, $(k+1)q^k\to0$, donc cette suite est majorée. D'après 2.a, si $0\leq r<R$, la suite $(|u_kr^k|)$ est majorée (elle tend même vers $0$).
+R: Notons $R_1$ le rayon de convergence de $\sum(k+1)u_{k+1}x^k$. On montre deux inégalités.
+**$R_1\leq R$.** Soit $x\geq0$ tel que la suite $\left((k+1)|u_{k+1}|x^k\right)_k$ soit majorée par un réel $M$. Pour tout $k\in\N$, $|u_{k+1}|x^{k+1}\leq x\,(k+1)|u_{k+1}|x^k\leq Mx$. La suite $(|u_kx^k|)_k$ est donc majorée, donc $x\leq R$. En passant à la borne supérieure, $R_1\leq R$.
+**$R\leq R_1$.** Si $R=0$, c'est clair. Sinon, soit $x$ tel que $0<x<R$ et soit $r$ tel que $x<r<R$. D'après 2.a.i, $\sum u_kr^k$ converge absolument, donc $(|u_kr^k|)_k$ est majorée par un réel $M$. Pour tout $k\in\N$,
+$$(k+1)|u_{k+1}|x^k=\frac{1}{r}\,|u_{k+1}|r^{k+1}\,(k+1)\left(\frac xr\right)^k\leq\frac Mr\,(k+1)\left(\frac xr\right)^k.$$
+Comme $0<\frac xr<1$, $(k+1)\left(\frac xr\right)^k\to0$ : cette suite est majorée, donc $\left((k+1)|u_{k+1}|x^k\right)_k$ aussi. Donc $x\leq R_1$. Ceci vaut pour tout $x\in\,]0,R[$, donc $R\leq R_1$.
+**Conclusion.** $R_1=R$.
+J: Question peu traitée. Le critère de d'Alembert est **inapplicable** ici : le quotient $\left|\frac{u_{k+1}}{u_k}\right|$ peut ne pas avoir de limite, même si aucun $u_k$ n'est nul. Il n'y a pas non plus de « réciproque » de ce critère.
+
+Q: 2.d | $S$ est de classe $C^\infty$
+N: Montrer que $S$ est indéfiniment dérivable sur $]-R,R[$.
+C: $\frac1{1-x}=\sum x^k$ sur $]-1,1[$. On dérive terme à terme : $\frac1{(1-x)^2}=\sum(k+1)x^k$. C'est encore une série entière de rayon $1$ : on peut recommencer.
+L: Dérivation terme à terme : si les $f_k$ sont de classe $C^1$ sur un intervalle $J$, si $\sum f_k$ converge simplement sur $J$ et si $\sum f_k'$ converge **uniformément** sur tout segment de $J$, alors $\sum f_k$ est de classe $C^1$ sur $J$, de dérivée $\sum f_k'$.
+R: On suppose $R>0$.
+**Dérivabilité.** Les fonctions $f_k:x\mapsto u_kx^k$ sont de classe $C^1$ sur $]-R,R[$. La série $\sum f_k$ converge simplement sur $]-R,R[$ (2.a.i). La série des dérivées est $\sum_{k\geq1}ku_kx^{k-1}=\sum_{k\geq0}(k+1)u_{k+1}x^k$ : c'est une série entière de rayon $R$ (2.c), donc elle converge uniformément sur $[-R',R']$ pour tout $R'\in\,]0,R[$ (2.b), et tout segment de $]-R,R[$ est inclus dans un tel intervalle.
+D'après le théorème de dérivation terme à terme, $S$ est de classe $C^1$ sur $]-R,R[$ et
+$$\forall x\in\,]-R,R[,\quad S'(x)=\sum_{k=0}^{+\infty}(k+1)u_{k+1}x^k.$$
+**Récurrence.** Soit $\mathcal P(m)$ : « la somme de toute série entière de rayon de convergence $R$ est $m$ fois dérivable sur $]-R,R[$ ». $\mathcal P(1)$ vient d'être démontrée. Soit $m\geq1$ tel que $\mathcal P(m)$ soit vraie. Si $S$ est la somme d'une série entière de rayon $R$, alors $S'$ aussi, d'après ce qui précède ; d'après $\mathcal P(m)$, $S'$ est $m$ fois dérivable, donc $S$ est $m+1$ fois dérivable.
+**Conclusion.** $S$ est indéfiniment dérivable sur $]-R,R[$.
+J: Il s'agissait d'appliquer **soigneusement** les questions précédentes, ce qui n'a pratiquement jamais été fait.
+
+== Calcul de sommes et nombres de partitions
+
+Q: 3 | $\sum\frac{k^r}{k!}x^k$
+N: Soit $r$ un entier naturel non nul. Déterminer le rayon de convergence de la série entière de terme général $\frac{k^rx^k}{k!}$. Déterminer sa somme lorsque $r=1$ et lorsque $r=2$.
+C: On simplifie $\frac k{k!}=\frac1{(k-1)!}$ **pour $k\geq1$**. Pour $k^2$, on écrit $k^2=k(k-1)+k$, car $k(k-1)$ se simplifie avec $k!$.
+L: $e^x=\sum_{k=0}^{+\infty}\frac{x^k}{k!}$ pour tout $x\in\R$. Critère de d'Alembert (1.c), à appliquer à des termes non nuls.
+R: **Rayon.** Soit $x\in\R$, $x\neq0$. Pour $k\geq1$, posons $w_k=\frac{k^rx^k}{k!}\neq0$. Alors
+$$\left|\frac{w_{k+1}}{w_k}\right|=\left(\frac{k+1}k\right)^r\frac{|x|}{k+1}\longrightarrow0<1.$$
+D'après le critère de d'Alembert, $\sum w_k$ converge absolument, pour tout $x\neq0$. Donc le rayon de convergence est $+\infty$.
+**Cas $r=1$.** Soit $x\in\R$. Le terme $k=0$ est nul et, pour $k\geq1$, $\frac k{k!}=\frac1{(k-1)!}$. Avec $l=k-1$,
+$$\sum_{k=0}^{+\infty}\frac{k\,x^k}{k!}=\sum_{k=1}^{+\infty}\frac{x^k}{(k-1)!}=x\sum_{l=0}^{+\infty}\frac{x^l}{l!}=x\,e^x.$$
+**Cas $r=2$.** On écrit $k^2=k(k-1)+k$. Le terme $k(k-1)$ est nul pour $k=0$ et $k=1$ et, pour $k\geq2$, $\frac{k(k-1)}{k!}=\frac1{(k-2)!}$. Les deux séries convergent, donc
+$$\sum_{k=0}^{+\infty}\frac{k^2x^k}{k!}=\sum_{k=2}^{+\infty}\frac{x^k}{(k-2)!}+\sum_{k=0}^{+\infty}\frac{k\,x^k}{k!}=x^2e^x+xe^x=(x^2+x)\,e^x.$$
+J: Très bien réussie. Deux reproches : ne pas vérifier les hypothèses du critère de d'Alembert, et simplifier $\frac k{k!}=\frac1{(k-1)!}$ sans faire attention au cas $k=0$.
+
+Q: 4.a | Partitions : premières valeurs
+N: On note, pour tout entier $N\geq1$, $\alpha_N$ le nombre de partitions de l'ensemble $[\![1,N]\!]$ et on convient que $\alpha_0=1$. Calculer $\alpha_1$, $\alpha_2$ et $\alpha_3$.
+C: Une partition range les éléments dans des paquets non vides, sans ordre. Pour $\{1,2\}$ : tous ensemble, ou chacun seul.
+L: Une partition de $A$ est un ensemble de parties non vides de $A$, deux à deux disjointes, dont la réunion est $A$.
+R: • $\{1\}$ a une seule partition, $\{\{1\}\}$ : $\alpha_1=1$.
+• $\{1,2\}$ a deux partitions, $\{\{1,2\}\}$ et $\{\{1\},\{2\}\}$ : $\alpha_2=2$.
+• $\{1,2,3\}$ a pour partitions $\{\{1,2,3\}\}$ ; $\{\{1\},\{2,3\}\}$, $\{\{2\},\{1,3\}\}$, $\{\{3\},\{1,2\}\}$ ; et $\{\{1\},\{2\},\{3\}\}$ : $\alpha_3=5$.
+S: Range tes partitions par nombre de paquets ($1$, puis $2$, puis $3$) : c'est la façon la plus sûre de n'en oublier aucune.
+
+Q: 4.b | Relation de récurrence
+N: Montrer que pour tout entier $N\geq0$, $\alpha_{N+1}=\sum_{k=0}^N\binom Nk\alpha_k$.
+C: Pour $N+1=3$ : on regarde le paquet qui contient $3$. Les éléments qui ne sont **pas** avec $3$ sont au nombre de $k=0$, $1$ ou $2$. On les choisit ($\binom2k$ façons), puis on les partitionne ($\alpha_k$ façons) : $1\times1+2\times1+1\times2=5$.
+L: $\binom Nk$ est le nombre de parties à $k$ éléments d'un ensemble à $N$ éléments. Le nombre de partitions d'un ensemble ne dépend que de son cardinal. Convention : l'ensemble vide a une seule partition.
+R: Pour $N=0$, $\alpha_1=1=\binom00\alpha_0$. Soit $N\geq1$.
+Soit $\pi$ une partition de $[\![1,N+1]\!]$. L'élément $N+1$ appartient à un unique élément $B$ de $\pi$. Notons $K=[\![1,N+1]\!]\setminus B$ : c'est une partie de $[\![1,N]\!]$, et les autres éléments de $\pi$ forment une partition de $K$ (vide si $K=\emptyset$).
+Réciproquement, une partie $K$ de $[\![1,N]\!]$ et une partition de $K$ déterminent une unique partition $\pi$ : on lui ajoute le paquet $B=[\![1,N+1]\!]\setminus K$, qui contient $N+1$ et est donc non vide.
+On compte donc les partitions de $[\![1,N+1]\!]$ en les classant selon $K$. Pour $k\in[\![0,N]\!]$, il y a $\binom Nk$ parties $K$ à $k$ éléments et, pour chacune, $\alpha_k$ partitions. D'où
+$$\alpha_{N+1}=\sum_{k=0}^N\binom Nk\alpha_k.$$
+J: Question difficile. Ceux qui ont tenté une récurrence n'ont pas abouti : c'est un **dénombrement**.
+
+Q: 4.c | Majoration par $N!$
+N: Montrer que, pour tout $N\geq0$, $\alpha_N\leq N!$.
+C: $\alpha_3=5\leq6$. Dans la relation 4.b, si chaque $\alpha_k\leq k!$, alors $\binom Nk\alpha_k\leq\frac{N!}{(N-k)!}\leq N!$, et il y a $N+1$ termes.
+L: Récurrence **forte** : la relation 4.b fait intervenir tous les $\alpha_k$ pour $k\leq N$, pas seulement $\alpha_N$.
+R: Récurrence forte sur $N$. Soit $\mathcal P(N)$ : « $\alpha_N\leq N!$ ».
+**Initialisation.** $\alpha_0=1\leq0!$.
+**Hérédité.** Soit $N\in\N$ tel que $\mathcal P(k)$ soit vraie **pour tout $k\in[\![0,N]\!]$**. D'après 4.b,
+$$\alpha_{N+1}=\sum_{k=0}^N\binom Nk\alpha_k\leq\sum_{k=0}^N\frac{N!}{k!\,(N-k)!}\,k!=\sum_{k=0}^N\frac{N!}{(N-k)!}\leq\sum_{k=0}^NN!=(N+1)\,N!=(N+1)!.$$
+Donc $\mathcal P(N+1)$ est vraie.
+**Conclusion.** Pour tout $N\in\N$, $\alpha_N\leq N!$.
+J: Beaucoup savent mener une récurrence forte. Les autres confondent les indices : l'entier $N$ de l'hypothèse et l'indice $k$ de la somme. Une récurrence simple ne suffit pas.
+
+Q: 4.d | Convergence sur $]-1,1[$
+N: En déduire que la série entière de terme général $\frac{\alpha_Nx^N}{N!}$ converge pour tout $x$ réel tel que $|x|<1$. On note $f(x)$ sa somme.
+C: $\frac{\alpha_N}{N!}\leq1$, donc la série est dominée par $\sum|x|^N$.
+L: On majore $|u_N|$, **avec la valeur absolue**, car $x$ peut être négatif.
+R: Soit $x\in\R$ tel que $|x|<1$. Comme $0\leq\alpha_N\leq N!$ (4.c), pour tout $N\in\N$,
+$$\left|\frac{\alpha_Nx^N}{N!}\right|=\frac{\alpha_N}{N!}|x|^N\leq|x|^N.$$
+La série géométrique $\sum|x|^N$ converge, car $|x|<1$. Par comparaison de séries à termes positifs, $\sum\frac{\alpha_Nx^N}{N!}$ converge absolument, donc converge.
+En particulier, le rayon de convergence de cette série entière est au moins $1$.
+J: Beaucoup ont majoré **sans valeur absolue**, ce qui est insuffisant : c'est l'erreur de la question 1.b.
+
+Q: 4.e | Une équation différentielle
+N: Montrer que $f$ est dérivable sur $]-1,1[$ et que pour tout $x\in\,]-1,1[$, $f'(x)=e^xf(x)$. En déduire que pour tout $x\in\,]-1,1[$, $f(x)=e^{e^x-1}$.
+C: Le coefficient de $x^N$ dans $f'(x)$ est $\frac{\alpha_{N+1}}{N!}$. Avec 4.b, $\frac1{N!}\binom Nk\alpha_k=\frac1{(N-k)!}\times\frac{\alpha_k}{k!}$ : on reconnaît le produit de deux séries.
+L: • Produit de Cauchy : si $\sum a_N$ et $\sum b_N$ convergent absolument, $\left(\sum a_N\right)\left(\sum b_N\right)=\sum_N\sum_{k=0}^Na_{N-k}b_k$.
+• Les solutions de $y'=a(x)y$ sur un intervalle, avec $a$ continue de primitive $A$, sont les $x\mapsto C\,e^{A(x)}$ avec $C\in\R$.
+R: **Dérivabilité.** $f$ est la somme d'une série entière de rayon au moins $1$. D'après 2.d, elle est dérivable sur $]-1,1[$ et on dérive terme à terme : pour tout $x\in\,]-1,1[$,
+$$f'(x)=\sum_{N=0}^{+\infty}(N+1)\frac{\alpha_{N+1}}{(N+1)!}x^N=\sum_{N=0}^{+\infty}\frac{\alpha_{N+1}}{N!}x^N.$$
+D'après 4.b, $\frac{\alpha_{N+1}}{N!}=\sum_{k=0}^N\frac1{(N-k)!}\frac{\alpha_k}{k!}$. Donc
+$$f'(x)=\sum_{N=0}^{+\infty}\left(\sum_{k=0}^N\frac{x^{N-k}}{(N-k)!}\cdot\frac{\alpha_kx^k}{k!}\right).$$
+C'est le produit de Cauchy des séries $\sum\frac{x^N}{N!}$ et $\sum\frac{\alpha_Nx^N}{N!}$, **absolument convergentes** pour $|x|<1$. Donc $f'(x)=e^xf(x)$.
+**Résolution.** $f$ est solution sur l'intervalle $]-1,1[$ de l'équation différentielle linéaire homogène du premier ordre $y'=e^xy$. Une primitive de $x\mapsto e^x$ est elle-même, donc il existe $C\in\R$ tel que, pour tout $x\in\,]-1,1[$, $f(x)=C\,e^{e^x}$. Or $f(0)=\alpha_0=1$, donc $C\,e=1$ et $C=e^{-1}$.
+**Conclusion.** Pour tout $x\in\,]-1,1[$, $f(x)=e^{e^x-1}$.
+J: C'est une équation linéaire homogène du premier ordre : on **cite** la forme de ses solutions, sans la redémontrer. Diviser par $f$ et passer au logarithme sans connaître le signe de $f$ est douteux. La forme $e^{e^x+c}$ oublie la solution nulle et les solutions négatives.
+
+Q: 4.f | La formule de Dobinski
+N: En déduire que pour tout entier naturel $N$, $\alpha_N=\frac1e\sum_{k=0}^{+\infty}\frac{k^N}{k!}$.
+C: $e^{e^x}=\sum_k\frac{(e^x)^k}{k!}=\sum_k\frac{e^{kx}}{k!}$. On développe encore $e^{kx}=\sum_N\frac{k^Nx^N}{N!}$, puis on range selon les puissances de $x$.
+L: • Fubini pour les séries doubles : si $\sum_k\sum_N|a_{k,N}|<+\infty$, on peut échanger les deux sommes.
+• Unicité : si deux séries entières ont la même somme sur un intervalle $]-r,r[$ avec $r>0$, leurs coefficients sont égaux.
+• Ici, $0^0=1$.
+R: Soit $x\in\,]-1,1[$. En développant deux fois l'exponentielle,
+$$f(x)=\frac1e\,e^{e^x}=\frac1e\sum_{k=0}^{+\infty}\frac{e^{kx}}{k!}=\frac1e\sum_{k=0}^{+\infty}\sum_{N=0}^{+\infty}\frac{k^Nx^N}{k!\,N!}.$$
+**Échange des sommes.** On a
+$$\sum_{k=0}^{+\infty}\sum_{N=0}^{+\infty}\left|\frac{k^Nx^N}{k!\,N!}\right|=\sum_{k=0}^{+\infty}\frac{e^{k|x|}}{k!}=e^{e^{|x|}}<+\infty.$$
+D'après le théorème de Fubini, on peut intervertir les sommes :
+$$f(x)=\sum_{N=0}^{+\infty}\left(\frac1e\sum_{k=0}^{+\infty}\frac{k^N}{k!}\right)\frac{x^N}{N!}.$$
+Or $f(x)=\sum_{N=0}^{+\infty}\frac{\alpha_N}{N!}x^N$ pour tout $x\in\,]-1,1[$. Par **unicité du développement en série entière**, pour tout $N\in\N$,
+$$\alpha_N=\frac1e\sum_{k=0}^{+\infty}\frac{k^N}{k!}.$$
+S: Deux justifications à ne pas sauter : la sommabilité **avec les valeurs absolues** avant d'échanger, et l'unicité des coefficients pour conclure. Contrôle avec $N=1$ : $\frac1e\sum\frac k{k!}=\frac1e\times e=1=\alpha_1$.

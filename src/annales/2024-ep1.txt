@@ -1,0 +1,173 @@
+# 2024 · Épreuve 1 | Représentations des groupes finis | 24-ep1 | Première partie : diagonalisation et groupes abéliens (questions 1 à 9)
+
+== Exercice 1 : vrai ou faux sur les endomorphismes
+$E$ désigne un $\C$-espace vectoriel de dimension finie.
+
+Q: 1.a | Tout endomorphisme est-il diagonalisable ?
+N: Vrai ou faux ? « Tout endomorphisme de $E$ est diagonalisable. » La réponse devra être soigneusement justifiée.
+C: Sur $\C$, il y a toujours des valeurs propres, mais pas toujours assez de vecteurs propres. Essaie $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ : sa seule valeur propre est $0$. Si $A$ était diagonalisable, elle serait semblable à la matrice nulle, donc nulle.
+L: • $f$ est diagonalisable si et seulement si $E$ possède une base formée de vecteurs propres de $f$.
+• Si $f$ est diagonalisable avec une seule valeur propre $\lambda$, alors $f=\lambda\,\mathrm{Id}_E$.
+R: **L'affirmation est fausse.** Prenons $E=\C^2$, de base canonique $(e_1,e_2)$, et $f$ l'endomorphisme défini par $f(e_1)=0$ et $f(e_2)=e_1$. Sa matrice **dans la base canonique** est $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$.
+Son polynôme caractéristique est $\chi_f=X^2$, donc $0$ est la seule valeur propre de $f$.
+Supposons $f$ diagonalisable. Il existe alors une base de $E$ formée de vecteurs propres, tous associés à la valeur propre $0$ : $f$ est nul sur une base, donc $f=0$. C'est absurde, car $f(e_2)=e_1\neq0$.
+**Conclusion :** $f$ n'est pas diagonalisable, et l'affirmation est fausse.
+J: Question réussie par moins de $40\,\%$ de ceux qui l'ont abordée. Ne pas confondre diagonalisable et inversible. « Le polynôme caractéristique n'est pas à racines simples » ne prouve pas que $f$ n'est pas diagonalisable. Le contre-exemple doit fonctionner sur $\C$ : une matrice réelle sans valeur propre réelle ne répond pas à la question. Préciser la base dans laquelle on écrit la matrice.
+
+Q: 1.b | Un supplémentaire stable ?
+N: Vrai ou faux ? « Soient $f$ un endomorphisme de $E$ et $F$ un sous-espace vectoriel de $E$ stable par $f$. Il existe un sous-espace vectoriel $F'$ de $E$ stable par $f$ tel que $E=F\oplus F'$. »
+C: Reprends $f$ de 1.a : $f(e_1)=0$, $f(e_2)=e_1$. La droite $F=\C e_1$ est stable. Un supplémentaire est une autre droite, par exemple $\C e_2$, mais $f(e_2)=e_1\notin\C e_2$ : elle n'est pas stable.
+L: Une droite $\C x$ (avec $x\neq0$) est stable par $f$ si et seulement si $x$ est un vecteur propre de $f$.
+R: **L'affirmation est fausse.** Prenons $E=\C^2$, $f$ défini par $f(e_1)=0$, $f(e_2)=e_1$, et $F=\C e_1$. Comme $f(e_1)=0\in F$, $F$ est stable par $f$.
+Supposons qu'il existe $F'$ stable par $f$ tel que $E=F\oplus F'$. Alors $\dim F'=2-1=1$ : $F'=\C x$ avec $x\neq0$. Comme $F'$ est stable, $f(x)\in\C x$, donc $x$ est un vecteur propre de $f$.
+Or $0$ est la seule valeur propre de $f$ (question 1.a) et $\mathrm{Ker}\,f=\C e_1=F$ : en effet, $f(ae_1+be_2)=be_1$ est nul si et seulement si $b=0$. Donc $x\in F$, et $F\cap F'\neq\{0\}$ : c'est absurde.
+**Conclusion :** $F$ n'a pas de supplémentaire stable par $f$, et l'affirmation est fausse.
+J: La **stabilité** du supplémentaire est oubliée dans la plupart des copies : la base incomplète donne un supplémentaire, pas forcément stable. On dit « un » supplémentaire, pas « le ». Le noyau et l'image ne sont pas toujours supplémentaires.
+
+Q: 1.c | $f$ diagonalisable, et $f^2$ ?
+N: Vrai ou faux ? « Soit $f$ un endomorphisme de $E$ diagonalisable. Alors $f^2$ est diagonalisable. »
+C: Si $f$ a pour matrice $\begin{pmatrix}2&0\\0&-3\end{pmatrix}$ dans une base, alors $f^2$ a pour matrice $\begin{pmatrix}4&0\\0&9\end{pmatrix}$ dans la **même** base.
+L: $x\neq0$ est un vecteur propre de $f$ s'il existe $\lambda\in\C$ tel que $f(x)=\lambda x$.
+R: **L'affirmation est vraie.** Soit $f$ diagonalisable et $(e_1,\dots,e_n)$ une base de $E$ formée de vecteurs propres de $f$ : pour tout $i$, il existe $\lambda_i\in\C$ tel que $f(e_i)=\lambda_ie_i$.
+Alors, pour tout $i\in[\![1,n]\!]$, $f^2(e_i)=f(\lambda_ie_i)=\lambda_if(e_i)=\lambda_i^2e_i$. Comme $e_i\neq0$, $e_i$ est un vecteur propre de $f^2$.
+**Conclusion :** $(e_1,\dots,e_n)$ est une base de vecteurs propres de $f^2$, donc $f^2$ est diagonalisable. L'affirmation est vraie.
+S: Pour « vrai », il faut une preuve générale : un exemple ne suffit pas.
+
+Q: 1.d | $f^2$ diagonalisable, et $f$ ?
+N: Vrai ou faux ? « Soit $f$ un endomorphisme de $E$ tel que $f^2$ est diagonalisable. Alors $f$ est diagonalisable. »
+C: Encore le même $f$ : $f^2(e_1)=0$ et $f^2(e_2)=f(e_1)=0$. Donc $f^2=0$, qui est diagonalisable.
+L: L'endomorphisme nul est diagonalisable : sa matrice est nulle, donc diagonale, dans toute base.
+R: **L'affirmation est fausse.** Reprenons $E=\C^2$ et $f$ défini par $f(e_1)=0$, $f(e_2)=e_1$. Alors $f^2(e_1)=f(0)=0$ et $f^2(e_2)=f(e_1)=0$, donc $f^2=0$ : $f^2$ est diagonalisable.
+Mais $f$ n'est pas diagonalisable, d'après 1.a.
+**Conclusion :** l'affirmation est fausse.
+J: La plupart des contre-exemples proposés ne marchent que sur $\R$, alors qu'on travaille sur $\C$. Si $D^2$ est la matrice de $f^2$ dans une base, $D$ n'est pas forcément la matrice de $f$ dans cette base.
+
+Q: 1.e | Trace de $f\circ g$
+N: Vrai ou faux ? « Soient $f$ et $g$ deux endomorphismes de $E$. Alors $\mathrm{Tr}(f\circ g)=\mathrm{Tr}(g\circ f)$. »
+C: $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ : $AB=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ et $BA=\begin{pmatrix}0&0\\0&1\end{pmatrix}$. Les produits sont différents, les traces sont égales.
+L: Le coefficient $(i,k)$ de $AB$ est $\sum_{j=1}^na_{i,j}b_{j,k}$. La trace d'un endomorphisme est la trace de sa matrice dans n'importe quelle base.
+R: **L'affirmation est vraie.** Soit $\mathcal B$ une base de $E$, $n=\dim E$, et $A=(a_{i,j})$, $B=(b_{i,j})$ les matrices de $f$ et $g$ **dans $\mathcal B$**. Les matrices de $f\circ g$ et de $g\circ f$ dans $\mathcal B$ sont $AB$ et $BA$. Donc
+$$\mathrm{Tr}(f\circ g)=\sum_{i=1}^n\sum_{j=1}^na_{i,j}b_{j,i}=\sum_{j=1}^n\sum_{i=1}^nb_{j,i}a_{i,j}=\mathrm{Tr}(g\circ f),$$
+où l'on a échangé deux sommes finies.
+**Conclusion :** l'affirmation est vraie.
+J: Dans tout l'exercice, beaucoup évoquent « la matrice de $f$ » sans dire dans quelle base. Une réponse limitée à « c'est vrai » ne rapporte aucun point.
+
+== Exercice 2 : diagonalisation simultanée
+$E$ est un $\C$-espace vectoriel de dimension finie et $f$ un endomorphisme de $E$.
+
+Q: 2 | Question de cours
+N: Montrer que les assertions suivantes sont équivalentes : (a) $f$ est diagonalisable ; (b) $f$ est annulé par un polynôme $P$ dont les racines sont toutes de multiplicité $1$ ; (c) les racines du polynôme minimal de $f$ sont toutes de multiplicité $1$.
+C: Si $f$ a pour valeurs propres $1,1,2$ et est diagonalisable, alors $(X-1)(X-2)$ annule $f$ : sur chaque vecteur propre, l'un des deux facteurs donne $0$. Le facteur $X-1$ n'a pas besoin d'être répété.
+L: • Le polynôme minimal divise tout polynôme annulateur.
+• Lemme des noyaux : si $P=P_1\cdots P_k$ avec des $P_i$ deux à deux premiers entre eux, alors $\mathrm{Ker}\,P(f)=\bigoplus_i\mathrm{Ker}\,P_i(f)$.
+• Des polynômes en $f$ commutent entre eux.
+R: On montre $(a)\Rightarrow(b)\Rightarrow(c)\Rightarrow(a)$. On suppose $E\neq\{0\}$.
+**$(a)\Rightarrow(b)$.** Supposons $f$ diagonalisable. Soient $\lambda_1,\dots,\lambda_k$ ses valeurs propres **deux à deux distinctes** et $P=(X-\lambda_1)\cdots(X-\lambda_k)$, dont les racines sont simples. Soit $x$ un vecteur propre, associé à $\lambda_i$. Les facteurs de $P(f)$ commutent, donc on peut appliquer $f-\lambda_i\mathrm{Id}_E$ en premier : $P(f)(x)=\Bigl(\prod_{j\neq i}(f-\lambda_j\mathrm{Id}_E)\Bigr)(f(x)-\lambda_ix)=0$. Ainsi $P(f)$ est nul sur une base de vecteurs propres, donc $P(f)=0$.
+**$(b)\Rightarrow(c)$.** Soit $P$ un polynôme annulateur de $f$ à racines simples. Le polynôme minimal $\mu_f$ divise $P$. Si $\lambda$ était racine au moins double de $\mu_f$, alors $(X-\lambda)^2$ diviserait $\mu_f$, donc $P$ : absurde. Les racines de $\mu_f$ sont donc simples.
+**$(c)\Rightarrow(a)$.** Comme $\mu_f\in\C[X]$ est unitaire, il est scindé (d'Alembert-Gauss) et, ses racines étant simples, $\mu_f=(X-\lambda_1)\cdots(X-\lambda_k)$ avec les $\lambda_i$ deux à deux distincts. Les polynômes $X-\lambda_i$ sont deux à deux premiers entre eux. D'après le lemme des noyaux,
+$$E=\mathrm{Ker}\,\mu_f(f)=\bigoplus_{i=1}^k\mathrm{Ker}(f-\lambda_i\mathrm{Id}_E).$$
+En réunissant des bases de ces sous-espaces, on obtient une base de $E$ formée de vecteurs propres de $f$ : $f$ est diagonalisable.
+**Conclusion.** Les trois assertions sont équivalentes.
+J: Le théorème de d'Alembert-Gauss ne dit **pas** que tout polynôme est scindé à racines simples sur $\C$ : il dit scindé. Et le polynôme caractéristique annule toujours $f$ (Cayley-Hamilton), diagonalisable ou non : cet argument ne prouve donc rien ici.
+
+Q: 3 | Restriction à un sous-espace stable
+N: Soit $F$ un sous-espace vectoriel de $E$ stable par $f$ et $f_{|F}:F\to F$, $x\mapsto f(x)$. Montrer que si $f$ est diagonalisable, alors $f_{|F}$ est diagonalisable.
+C: Le piège : dans $\C^2$ avec $f=\mathrm{Id}$, la droite dirigée par $e_1+e_2$ est stable, mais ne contient ni $e_1$ ni $e_2$. On ne peut donc pas « prendre les vecteurs de la base qui sont dans $F$ ». On passe par un polynôme annulateur.
+L: Pour tout polynôme $P$ et tout $x\in F$, $P(f_{|F})(x)=P(f)(x)$.
+R: Supposons $f$ diagonalisable. D'après la question 2, $(a)\Rightarrow(b)$, il existe un polynôme $P$ à racines simples tel que $P(f)=0$.
+Comme $F$ est stable par $f$, on a $(f_{|F})^k(x)=f^k(x)$ pour tout $x\in F$ et tout $k\in\N$, donc $P(f_{|F})(x)=P(f)(x)=0$ pour tout $x\in F$. Ainsi $P(f_{|F})=0$.
+L'endomorphisme $f_{|F}$ de $F$ est donc annulé par un polynôme à racines simples. D'après la question 2, $(b)\Rightarrow(a)$, appliquée à $F$ et $f_{|F}$, $f_{|F}$ est diagonalisable.
+S: Le jury de 2021 rappelle, sur la même question, que d'une base de $E$ on ne peut pas toujours extraire une base de $F$. Le bon outil est le polynôme annulateur.
+
+Q: 4.a | Un sous-espace propre est stable
+N: Soient $f_1,\dots,f_k$ des endomorphismes de $E$ diagonalisables qui commutent deux à deux. On suppose $k\geq2$. Soit $F$ un sous-espace propre de $f_k$. Montrer que $F$ est stable par $f_1,\dots,f_{k-1}$.
+C: Si $f_k(x)=5x$, alors $f_k(f_1(x))=f_1(f_k(x))=f_1(5x)=5f_1(x)$ : le vecteur $f_1(x)$ vérifie la même relation que $x$.
+L: $F=\mathrm{Ker}(f_k-\lambda\,\mathrm{Id}_E)$ est l'ensemble des $x\in E$ tels que $f_k(x)=\lambda x$. Le nombre $\lambda$ est fixé une fois pour toutes, avant $x$.
+R: Soit $\lambda\in\C$ la valeur propre associée à $F$ : $F=\{x\in E:f_k(x)=\lambda x\}$. Soient $i\in[\![1,k-1]\!]$ et $x\in F$. Comme $f_i$ et $f_k$ commutent,
+$$f_k(f_i(x))=f_i(f_k(x))=f_i(\lambda x)=\lambda f_i(x).$$
+Donc $f_i(x)\in F$. Ceci vaut pour tout $x\in F$ et tout $i\in[\![1,k-1]\!]$ : $F$ est stable par $f_1,\dots,f_{k-1}$.
+J: Erreur de **quantificateur** relevée plusieurs fois : « si $x\in F$, il existe $\lambda$ tel que $f_k(x)=\lambda x$ ». Le nombre $\lambda$ ne dépend pas de $x$ : il faut le fixer avant.
+
+Q: 4.b | L'endomorphisme induit
+N: Avec les mêmes hypothèses, montrer que pour tout $i\in[\![1,k-1]\!]$, l'endomorphisme de $F$ induit par $f_i$ est diagonalisable.
+C: On a tout : 4.a donne la stabilité, la question 3 donne la conclusion.
+L: Question 3 : la restriction d'un endomorphisme diagonalisable à un sous-espace **stable** est diagonalisable.
+R: Soit $i\in[\![1,k-1]\!]$. D'après 4.a, $F$ est stable par $f_i$, donc $f_i$ induit un endomorphisme de $F$. Comme $f_i$ est diagonalisable, la question 3 montre que cet endomorphisme induit est diagonalisable.
+S: Deux lignes suffisent, à condition de citer les deux questions et de dire à quoi sert chacune.
+
+Q: 4.c | Une base commune
+N: Montrer qu'il existe une base de $E$ formée de vecteurs propres communs à $f_1,\dots,f_k$.
+C: Pour $k=2$ : on découpe $E$ en sous-espaces propres de $f_2$. Dans chaque morceau, $f_2$ est une homothétie : **tout** vecteur non nul y est propre pour $f_2$. On choisit donc, dans chaque morceau, une base qui convient à $f_1$.
+L: Si $f$ est diagonalisable de sous-espaces propres $F_1,\dots,F_r$, alors $E=F_1\oplus\dots\oplus F_r$, et la réunion de bases des $F_j$ est une base de $E$.
+R: Pour $k\geq1$, soit $\mathcal P(k)$ : « pour tout $\C$-espace vectoriel $E$ de dimension finie et tous endomorphismes $f_1,\dots,f_k$ de $E$ diagonalisables et commutant deux à deux, il existe une base de $E$ formée de vecteurs propres communs à $f_1,\dots,f_k$ ».
+**Initialisation.** $\mathcal P(1)$ est la définition de « $f_1$ est diagonalisable ».
+**Hérédité.** Soit $k\geq2$ tel que $\mathcal P(k-1)$ soit vraie. Soient $E$ et $f_1,\dots,f_k$ comme dans l'énoncé, et $F_1,\dots,F_r$ les sous-espaces propres de $f_k$. Comme $f_k$ est diagonalisable, $E=F_1\oplus\dots\oplus F_r$.
+Soit $j\in[\![1,r]\!]$. D'après 4.a et 4.b, $f_1,\dots,f_{k-1}$ induisent sur $F_j$ des endomorphismes diagonalisables, qui commutent encore deux à deux. D'après $\mathcal P(k-1)$ appliquée à l'espace $F_j$, il existe une base $\mathcal B_j$ de $F_j$ formée de vecteurs propres communs à $f_1,\dots,f_{k-1}$. Ces vecteurs sont non nuls et dans $F_j$ : ce sont aussi des vecteurs propres de $f_k$.
+La réunion de $\mathcal B_1,\dots,\mathcal B_r$ est une base de $E=F_1\oplus\dots\oplus F_r$, formée de vecteurs propres communs à $f_1,\dots,f_k$. Donc $\mathcal P(k)$ est vraie.
+**Conclusion.** Par récurrence, le résultat est vrai pour tout $k\geq1$.
+S: La propriété doit commencer par « **pour tout** espace $E$ » : on l'applique ensuite à $F_j$, pas à $E$.
+
+== Exercice 3 : exposant d'un groupe abélien fini
+$(G,\cdot)$ est un groupe abélien fini, d'élément neutre $e$. L'exposant $\exp(G)$ est le PPCM des ordres des éléments de $G$. But : montrer que $G$ possède un élément d'ordre $\exp(G)$.
+
+Q: 5 | Ordre de $g^d$ quand $d$ divise $n$
+N: Soit $g$ un élément de $G$, dont l'ordre est noté $n$, et soit $d\in\N$ divisant $n$. Déterminer l'ordre de $g^d$.
+C: $g$ d'ordre $12$, $d=3$ : $(g^3)^4=g^{12}=e$, et $(g^3)^1,(g^3)^2,(g^3)^3$ valent $g^3,g^6,g^9$, tous différents de $e$. L'ordre est $4=\frac{12}3$.
+L: Si $g$ est d'ordre $n$, alors pour tout $N\in\Z$ : $g^N=e\iff n$ divise $N$. L'ordre de $h$ est le plus petit entier $N\geq1$ tel que $h^N=e$.
+R: Soit $N\in\N^*$. On a les équivalences :
+$$(g^d)^N=e\iff g^{dN}=e\iff n\mid dN\iff\frac nd\mid N,$$
+la dernière en divisant par $d\neq0$ ($d$ divise $n\geq1$).
+Le plus petit entier $N\geq1$ divisible par $\frac nd$ est $\frac nd$ lui-même. Donc $g^d$ est d'ordre $\frac nd$.
+J: La plupart écrivent « $(g^d)^{n/d}=e$ donc $g^d$ est d'ordre $\frac nd$ » **sans vérifier que c'est le plus petit**. Les équivalences règlent les deux points à la fois.
+
+Q: 6 | Ordre de $g^d$, cas général
+N: Soit $g$ un élément de $G$, dont l'ordre est noté $n$, et soit $d\in\N$. Déterminer l'ordre de $g^d$.
+C: $g$ d'ordre $12$, $d=8$ : $g^8,g^{16}=g^4,g^{24}=e$. L'ordre est $3=\frac{12}{4}$, avec $4=\mathrm{pgcd}(12,8)$.
+L: Si $\delta=\mathrm{pgcd}(n,d)$, on écrit $n=\delta n'$ et $d=\delta d'$ avec $n'$ et $d'$ premiers entre eux. Théorème de Gauss : si $n'$ divise $d'N$ et $n'\wedge d'=1$, alors $n'$ divise $N$.
+R: Posons $\delta=\mathrm{pgcd}(n,d)$, $n=\delta n'$ et $d=\delta d'$ ; alors $n'$ et $d'$ sont premiers entre eux. Pour tout $N\in\N^*$ :
+$$(g^d)^N=e\iff n\mid dN\iff n'\mid d'N\iff n'\mid N.$$
+La dernière équivalence vient du théorème de Gauss dans le sens direct ; la réciproque est immédiate.
+Donc $g^d$ est d'ordre $n'=\dfrac n{\mathrm{pgcd}(n,d)}$.
+S: Vérifie ta formule sur les cas connus : si $d$ divise $n$, on retrouve $\frac nd$ ; si $d$ est premier avec $n$, on trouve $n$.
+
+Q: 7.a | Intersection de deux sous-groupes
+N: Soient $g$ et $h$ deux éléments de $G$, d'ordres respectifs $k$ et $l$ premiers entre eux. Montrer que $\langle g\rangle\cap\langle h\rangle$ est réduit à l'élément neutre de $G$.
+C: Si $k=4$ et $l=9$ : le cardinal de l'intersection divise $4$ et divise $9$, donc il vaut $1$.
+L: Le sous-groupe $\langle g\rangle$ a pour cardinal l'ordre de $g$. Théorème de Lagrange : le cardinal d'un sous-groupe divise celui du groupe.
+R: $H=\langle g\rangle\cap\langle h\rangle$ est une intersection de sous-groupes de $G$ : c'est un sous-groupe de $\langle g\rangle$, de cardinal $k$, et de $\langle h\rangle$, de cardinal $l$. D'après le théorème de Lagrange, $|H|$ divise $k$ et $l$. Comme $k$ et $l$ sont premiers entre eux, $|H|=1$. Donc $H=\{e\}$.
+S: Cite le théorème de Lagrange et dis que l'intersection est un sous-groupe : c'est ce qui permet de l'appliquer.
+
+Q: 7.b | Ordre de $gh$
+N: En déduire l'ordre de $g\cdot h$.
+C: Dans $\Z/6\Z$ (noté additivement), $\overline3$ est d'ordre $2$, $\overline2$ d'ordre $3$, et leur somme $\overline5$ est d'ordre $6=2\times3$.
+L: Dans un groupe **abélien**, $(gh)^N=g^Nh^N$. Si $k$ et $l$ sont premiers entre eux et divisent $N$, alors $kl$ divise $N$.
+R: Notons $N$ l'ordre de $gh$.
+**$N$ divise $kl$.** Comme $G$ est abélien, $(gh)^{kl}=(g^k)^l(h^l)^k=e$. Donc $N$ divise $kl$.
+**$kl$ divise $N$.** On a $e=(gh)^N=g^Nh^N$, donc $g^N=h^{-N}\in\langle g\rangle\cap\langle h\rangle=\{e\}$ d'après 7.a. Donc $g^N=e$ et $h^N=e$ : $k$ divise $N$ et $l$ divise $N$. Comme $k$ et $l$ sont **premiers entre eux**, $kl$ divise $N$.
+Ces entiers sont positifs, donc $N=kl$ : l'ordre de $gh$ est $kl$.
+J: Écrire « $g$ et $h$ sont premiers entre eux » n'a pas de sens : ce sont leurs **ordres** qui le sont. Et si $k$ et $l$ sont premiers entre eux, les diviseurs de $kl$ ne sont pas seulement $1,k,l,kl$.
+
+Q: 8 | Plusieurs éléments
+N: Soient $g_1,\dots,g_n$ des éléments de $G$, d'ordres respectifs $k_1,\dots,k_n$ deux à deux premiers entre eux. Montrer que l'ordre de $g_1\cdots g_n$ est $k_1\cdots k_n$.
+C: Ordres $4$, $9$ et $5$ : $g_1g_2$ est d'ordre $36$, et $36$ est premier avec $5$, donc $g_1g_2g_3$ est d'ordre $180$.
+L: Si $k_n$ est premier avec chacun des entiers $k_1,\dots,k_{n-1}$, il est premier avec leur produit.
+R: Récurrence sur $n\geq1$. Soit $\mathcal P(n)$ : « pour tous $g_1,\dots,g_n\in G$ d'ordres $k_1,\dots,k_n$ deux à deux premiers entre eux, $g_1\cdots g_n$ est d'ordre $k_1\cdots k_n$ ».
+**Initialisation.** $\mathcal P(1)$ est immédiate : $g_1$ est d'ordre $k_1$.
+**Hérédité.** Soit $n\geq2$ tel que $\mathcal P(n-1)$ soit vraie, et $g_1,\dots,g_n$ comme dans l'énoncé. D'après $\mathcal P(n-1)$, $g=g_1\cdots g_{n-1}$ est d'ordre $k=k_1\cdots k_{n-1}$. Comme $k_n$ est premier avec $k_1,\dots,k_{n-1}$, il est premier avec leur produit $k$. D'après 7.b, $g\cdot g_n$ est d'ordre $k\,k_n=k_1\cdots k_n$ : $\mathcal P(n)$ est vraie.
+**Conclusion.** Le résultat est vrai pour tout $n\geq1$.
+J: Ne pas écrire $|g|$ pour l'ordre d'un élément sans avoir introduit cette notation : ne pas confondre l'ordre d'un élément et l'ordre d'un groupe.
+
+Q: 9.a | Un élément d'ordre $p_i^{\alpha_i}$
+N: On écrit $\exp(G)=p_1^{\alpha_1}\cdots p_n^{\alpha_n}$ avec $p_1,\dots,p_n$ premiers deux à deux distincts et $\alpha_1,\dots,\alpha_n\geq1$. Soit $i\in\{1,\dots,n\}$. Montrer que $G$ possède un élément d'ordre un multiple de $p_i^{\alpha_i}$, puis que $G$ possède un élément d'ordre $p_i^{\alpha_i}$.
+C: Si les ordres présents dans $G$ sont $1,2,4,3,6,12$, leur PPCM est $12=2^2\times3$. Le facteur $2^2$ vient forcément d'un ordre divisible par $4$, par exemple $12$. Et si $h$ est d'ordre $12$, $h^3$ est d'ordre $4$.
+L: L'exposant de $p$ dans le PPCM de plusieurs entiers est le **maximum** des exposants de $p$ dans ces entiers. Question 5 : si $h$ est d'ordre $N$ et $d\mid N$, $h^d$ est d'ordre $\frac Nd$.
+R: L'exposant de $p_i$ dans $\exp(G)$ est le maximum des exposants de $p_i$ dans les ordres des éléments de $G$. Ces ordres sont en nombre fini, donc ce maximum est atteint : il existe $h_i\in G$ dont l'ordre $N_i$ est divisible par $p_i^{\alpha_i}$.
+Écrivons $N_i=p_i^{\alpha_i}m_i$ avec $m_i\in\N^*$. Comme $m_i$ divise $N_i$, la question 5 montre que $g_i=h_i^{m_i}$ est d'ordre $\frac{N_i}{m_i}=p_i^{\alpha_i}$.
+S: Dis pourquoi le maximum est atteint (ensemble fini d'ordres) : c'est l'argument de la première moitié.
+
+Q: 9.b | Un élément d'ordre $\exp(G)$
+N: Montrer que $G$ a un élément d'ordre $\exp(G)$.
+C: Avec $\exp(G)=12$ : un élément d'ordre $4$ multiplié par un élément d'ordre $3$ donne un élément d'ordre $12$.
+L: Des puissances de nombres premiers distincts sont deux à deux premières entre elles.
+R: Si $\exp(G)=1$, l'élément neutre convient. Sinon, d'après 9.a, pour tout $i\in[\![1,n]\!]$ il existe $g_i\in G$ d'ordre $p_i^{\alpha_i}$. Les $p_i$ étant premiers et deux à deux distincts, les entiers $p_i^{\alpha_i}$ sont deux à deux premiers entre eux. D'après la question 8, $g_1\cdots g_n$ est d'ordre $p_1^{\alpha_1}\cdots p_n^{\alpha_n}=\exp(G)$.
+S: C'est la synthèse de l'exercice : cite 9.a, puis 8, en vérifiant l'hypothèse « deux à deux premiers entre eux ».
